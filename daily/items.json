@@ -1,5 +1,138 @@
 [
   {
+    "id": "lumi-2026-11-29-fluidaudio-streaming-asr",
+    "date": "2026-11-29",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "FluidAudio：流式 ASR 会在空窗之后丢掉句首，句末标点迟到也会吞掉前一词；Kokoro ANE v3 在 48 token 时会崩",
+    "summary": "FluidAudio 在主分支合入了流式 ASR 修复：空窗之后会丢掉句首，句末标点迟到也会吞掉前一词；Kokoro ANE v3 在 48 token 时会崩。尚未打新版本号，最新正式版仍是 v0.18.4；数字均为仓库自报，测试机是 Mac，不是 iPhone，也不是中文车载语音。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "若 Luna 的流式 ASR 也按滑动窗口出字，不要假设“第一个出字的窗口就是录音开头”：VAD 切出来的块前面若有一段空识别，句首路名、门牌或确认语可能被吃掉；窗口衔接也不要把句号、问号算进前一词的结束时间，否则司机话还没说完，下一句开头会把上一词挤掉。如果要用 FluidAudio 的 Kokoro ANE v3 做端上 TTS，先避开 48 token 附近的崩溃，或等到带 #1198 的正式版；先在 iPhone 上用导航常用句长复现，不要只看 Mac 桌面路由。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音识别 ASR",
+      "语音合成 TTS",
+      "端侧"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "端上语音",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "FluidAudio",
+      "handle": "",
+      "identity": "FluidInference/FluidAudio  Swift + Core ML 的端上 ASR / VAD / TTS SDK；本窗口没有对应的 X 原帖，内容来自我读取的提交说明与测试描述。"
+    },
+    "links": [
+      {
+        "label": "流式句首",
+        "url": "https://github.com/FluidInference/FluidAudio/commit/ceb3b7e7b0b383af05585fd14b552b24537fc2ef"
+      },
+      {
+        "label": "句缝标点",
+        "url": "https://github.com/FluidInference/FluidAudio/commit/e51d027471358492ade19bf0a499ee59515c7b0a"
+      },
+      {
+        "label": "Kokoro Alignment",
+        "url": "https://github.com/FluidInference/FluidAudio/commit/39af81aab694d3dc4fd77bf7e8f8416d6b9aeccf"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-11-29/",
+    "posted_at": "2026-11-29"
+  },
+  {
+    "id": "lumi-2026-11-29-voice-isolator-sustain",
+    "date": "2026-11-29",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "Voice Isolator：门控增加“持续偏低置信”的打开条件；voicebot 等待登记时可关掉它",
+    "summary": "这是 Voice Isolator v2 主叫门控的后续，不是新模型，也没有新的误打断数字：门控增加了“持续偏低置信”的打开条件，voicebot 等待登记时可关掉它。评测场景仍是电话线，不是车舱中文，未复测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "车里引擎、风噪和乘客讲话，都可能让目标说话人的存在头长期达不到开门阈值，只靠瞬时高置信会漏掉司机整轮。可以在门控里加一条“较低置信但持续若干帧再打开”的慢路径，并单独测它会不会把乘客或收音机当成司机。若 Luna 会先开口（导航播报、主动提醒），在司机声纹登记完成前，应关掉这条慢路径，避免播报阶段被持续噪声打开隔离器，把输出送给 VAD。"
+    },
+    "relevance": 4,
+    "domains": [
+      "打断与轮次",
+      "端侧",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "话轮控制",
+      "唤醒与声纹",
+      "端上语音"
+    ],
+    "source": {
+      "name": "Husein Zolkepli",
+      "handle": "@huseinzol05",
+      "identity": "@huseinzol05  Husein Zolkepli，马来西亚语音 / LLM 工程师；本窗口没有新的说明帖，改动在昨日已收入关注名单的 Scicom LiveKit 插件仓库。"
+    },
+    "links": [
+      {
+        "label": "代码",
+        "url": "https://github.com/Scicom-AI-Enterprise-Organization/STT-API/commit/10979e42055e82efdb23bdba0ad57ca81fe2db27"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-11-29/",
+    "posted_at": "2026-11-28"
+  },
+  {
+    "id": "lumi-2026-11-29-audiocpp-talkinghead",
+    "date": "2026-11-29",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "audio.cpp：TalkingHead 可在音频尚未结束时流式出画；实验分支，Metal 问题未解决",
+    "summary": "audio.cpp 的 TalkingHead 可在音频尚未结束时流式出画，但是实验分支，Metal 问题未解决。实时版 F16 包 186.3 MiB，完整版 F16 为 262.5 MiB；速度对比是 RTX 5090 上的数字，不是 iPhone。没有观看演示视频，也没有复测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "驾驶导航助手一般不需要说话头像，这项对 Luna 的优先级很低。若以后要在车机屏幕上做口型同步，应等 Metal 路径稳定后再看 iPhone，不要用 RTX 5090 或 M4 Pro 的帧时外推；还要注意开画大约需要 3.9 秒音频垫片，以及自动手势在直播流里不可用。不要把它当成端上 TTS。"
+    },
+    "relevance": 2,
+    "domains": [
+      "端侧",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "模型发布"
+    ],
+    "tags": [
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "audio.cpp 作者",
+      "handle": "@0xShug0",
+      "identity": "@0xShug0  audio.cpp 作者，ggml 本地音频推理"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/0xShug0/status/2126833973267480755"
+      },
+      {
+        "label": "模型",
+        "url": "https://huggingface.co/audio-cpp/TalkingHead-GGUF"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/0xShug0/audio.cpp/tree/feature/talkinghead"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-11-29/",
+    "posted_at": "2026-11-29"
+  },
+  {
     "id": "lumi-2026-11-28-voice-isolator-v2",
     "date": "2026-11-28",
     "seq": 1,

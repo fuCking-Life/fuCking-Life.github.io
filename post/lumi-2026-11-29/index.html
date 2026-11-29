@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luna 全双工语音日报（2026-11-29） · Fucking Life</title>
+<meta name="description" content="时间窗口：2026-11-28 08:42 – 2026-11-29 08:45（新加坡时间） 本期 3 条：FluidAudio 修复了流式 ASR 在空窗之后丢掉句首、以及句末标点迟到吞掉前一词的问题，并绕开 Kokoro ANE v3 在 48 token 时的崩溃，尚未打新版本号；Voice Isolator 的主叫门控增加了“持续偏低置信”的打开条">
+<link rel="canonical" href="https://fuCking-Life.github.io/post/lumi-2026-11-29/">
+<meta property="og:title" content="Luna 全双工语音日报（2026-11-29）">
+<meta property="og:description" content="时间窗口：2026-11-28 08:42 – 2026-11-29 08:45（新加坡时间） 本期 3 条：FluidAudio 修复了流式 ASR 在空窗之后丢掉句首、以及句末标点迟到吞掉前一词的问题，并绕开 Kokoro ANE v3 在 48 token 时的崩溃，尚未打新版本号；Voice Isolator 的主叫门控增加了“持续偏低置信”的打开条">
+<meta property="og:url" content="https://fuCking-Life.github.io/post/lumi-2026-11-29/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fucking Life">
+<link rel="alternate" type="application/rss+xml" href="/index.xml" title="Fucking Life">
+<link rel="icon" href="/favicons/favicon.ico">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=3d7bb42cef">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Fucking<span>·</span>Life</a><nav class="nav" aria-label="栏目"><a href="/">首页</a><a class="on" aria-current="page" href="/daily/">日报</a><a href="/categories/每日交易资讯/">交易资讯</a><a href="/categories/agent-学习笔记/">学习笔记</a><a href="/learn/">学习进度</a><a href="/post/">归档</a></nav><button type="button" class="theme-btn" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></div></header>
+<main class="wrap">
+<header class="post-head"><div class="crumb"><a href="/categories/日报/" style="color:var(--c-daily)">日报</a> · <time datetime="2026-11-29T08:00:00+08:00">2026-11-29</time></div><h1>Luna 全双工语音日报（2026-11-29）</h1><div class="post-meta"><span>约 7 分钟</span><a class="tag" href="/tags/lumi/">#lumi</a></div></header>
+<article class="prose" style="--col:var(--c-daily)">
+<p class="digest-meta">时间窗口：2026-11-28 08:42 – 2026-11-29 08:45（新加坡时间）</p>
+<p>本期 3 条：FluidAudio 修复了流式 ASR 在空窗之后丢掉句首、以及句末标点迟到吞掉前一词的问题，并绕开 Kokoro ANE v3 在 48 token 时的崩溃，尚未打新版本号；Voice Isolator 的主叫门控增加了“持续偏低置信”的打开条件，voicebot 等待登记时可关掉它；audio.cpp 的 TalkingHead 可在音频尚未结束时流式出画，但是实验分支，Metal 问题未解决。</p>
+<nav class="toc" aria-label="本期目录"><div class="toc-head">本期 3 条</div><ol><li><a href="#fluidaudio流式-asr-会在空窗之后丢掉句首句末标点迟到也会吞掉前一词kokoro-ane-v3-在-48-token-时会崩">FluidAudio：流式 ASR 会在空窗之后丢掉句首，句末标点迟到也会吞掉前一词；Kokoro ANE v3 在 48 token 时会崩</a><span class="toc-rel hi" title="相关度 5/5">5</span></li><li><a href="#voice-isolator门控增加持续偏低置信的打开条件voicebot-等待登记时可关掉它">Voice Isolator：门控增加“持续偏低置信”的打开条件；voicebot 等待登记时可关掉它</a><span class="toc-rel" title="相关度 4/5">4</span></li><li><a href="#audiocpptalkinghead-可在音频尚未结束时流式出画实验分支metal-问题未解决">audio.cpp：TalkingHead 可在音频尚未结束时流式出画；实验分支，Metal 问题未解决</a><span class="toc-rel" title="相关度 2/5">2</span></li></ol></nav>
+<section class="item" id="fluidaudio流式-asr-会在空窗之后丢掉句首句末标点迟到也会吞掉前一词kokoro-ane-v3-在-48-token-时会崩">
+<h3 class="it-title"><span class="it-no">1</span><span>FluidAudio：流式 ASR 会在空窗之后丢掉句首，句末标点迟到也会吞掉前一词；Kokoro ANE v3 在 48 token 时会崩</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 5/5" aria-label="相关度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="it-chip">端上语音</span><span class="it-chip">语音 agent 工程</span></div>
+<p class="it-src">来源：FluidInference/FluidAudio  Swift &#43; Core ML 的端上 ASR / VAD / TTS SDK；本窗口没有对应的 X 原帖，内容来自我读取的提交说明与测试描述。发帖日期：2026-11-29（新加坡时间 02:00–07:30 合入）。</p>
+<p>FluidAudio 今天在主分支合入了几处流式 ASR 修复，没有打新版本号，最新正式版仍是 2026-11-19 的 v0.18.4，我没有复测。第一处（#1192）：当第一个真正出字的流式窗口不是首窗、前面都是空 token 时，解码状态已被这些空窗推进，句首会丢；最终窗原先已有保护，中间窗没有。现在 <code>transcribeChunk</code> 对每个窗口都从第 0 帧、全新 decoder 状态重解码。作者用 Parakeet v3、已有测试配置（1 秒块、11 秒左上下文、0.4 秒右上下文）自报：1 秒静音后再接西语片段时，修复前是 <code>como yo quiero y como yo pienso. Diff means…</code>，修复后补回了句首 <code>Lo estoy interpretando como yo quiero y como yo pienso. Diff means…</code>。第二处（#1195 / #1202）：<code>reconcileFinalWindowSeam</code> 把前一词量到最后一个 token；若句号晚于单词出现（例子：<code>einverstanden</code> 停在第 53 帧，句号在第 69 帧），下一说话人紧随其后的首词会被看成重叠，前一词被退役且重解码不会再读到。重叠检查现在停在前一词的最后一个非标点片段。另有一处与端上 TTS 相关：Kokoro ANE v3 的 Alignment 图在 <code>.cpuAndNeuralEngine</code> 上，输入恰好 48 个 token 时会 trap（作者在 M5、macOS 27.2.1 上复现，2–512 里只有 48 触发；把默认 shape 改成 60，陷阱就移到 60；<code>.cpuOnly</code> / <code>.cpuAndGPU</code> / <code>.all</code> 不触发）。现改为在 Swift 里按 duration 做对齐拷贝，不再把这一段交给 Core ML / BNNS。作者希望随 v0.18.5 或下一正式版发出。这些都是仓库自报，测试机是 Mac，不是 iPhone，也不是中文车载语音。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+若 Luna 的流式 ASR 也按滑动窗口出字，不要假设“第一个出字的窗口就是录音开头”：VAD 切出来的块前面若有一段空识别，句首路名、门牌或确认语可能被吃掉；窗口衔接也不要把句号、问号算进前一词的结束时间，否则司机话还没说完，下一句开头会把上一词挤掉。如果要用 FluidAudio 的 Kokoro ANE v3 做端上 TTS，先避开 48 token 附近的崩溃，或等到带 #1198 的正式版；先在 iPhone 上用导航常用句长复现，不要只看 Mac 桌面路由。</p></blockquote>
+<p class="it-links">原帖：<a href="https://github.com/FluidInference/FluidAudio/commit/ceb3b7e7b0b383af05585fd14b552b24537fc2ef">流式句首</a> · <a href="https://github.com/FluidInference/FluidAudio/commit/e51d027471358492ade19bf0a499ee59515c7b0a">句缝标点</a> · <a href="https://github.com/FluidInference/FluidAudio/commit/39af81aab694d3dc4fd77bf7e8f8416d6b9aeccf">Kokoro Alignment</a></p>
+</section>
+<section class="item" id="voice-isolator门控增加持续偏低置信的打开条件voicebot-等待登记时可关掉它">
+<h3 class="it-title"><span class="it-no">2</span><span>Voice Isolator：门控增加“持续偏低置信”的打开条件；voicebot 等待登记时可关掉它</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 4/5" aria-label="相关度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="it-chip">话轮控制</span><span class="it-chip">唤醒与声纹</span><span class="it-chip">端上语音</span></div>
+<p class="it-src">来源：@huseinzol05  Husein Zolkepli，马来西亚语音 / LLM 工程师；本窗口没有新的说明帖，改动在昨日已收入关注名单的 Scicom LiveKit 插件仓库。发帖日期：2026-11-28（新加坡时间 22:30 合入）。</p>
+<p>这是昨天 Voice Isolator v2 主叫门控的后续，不是新模型，也没有新的误打断数字。我读了提交说明、插件注释和单测，没有复测。原先关闭的门只在某帧存在概率达到 <code>theta</code> 时打开；今天增加可选的 <code>sus_theta</code> / <code>sus_n</code>：关闭的门也可以在连续 <code>sus_n</code> 帧都达到较低的 <code>sus_theta</code> 时打开——注释写的是“头对主叫只有中等把握、但持续了一段时间”，并举例嘈杂电话线上整轮都可能达不到 <code>theta</code>。单测里，门限 0.9、持续条件 0.6×3 帧时，一串从未到 0.9、只在后段连续三个 0.7 的分数会在第 3 个 0.7 打开；关掉该条件则始终不开。voicebot 模式在登记主叫之前会放一段诱饵、并告诉模型先不要把任何人当成主叫；新增的 <code>serve.wait_sustain</code> 默认为 1（诱饵期间仍允许这种持续条件开门），设为 0 则在首次登记前禁止它把门打开。注释写门控输出仍按 hop 与 Hann 窗混合，关闭区间是精确数字静音，不额外加延迟。评测场景仍是电话线，不是车舱中文。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+车里引擎、风噪和乘客讲话，都可能让目标说话人的存在头长期达不到开门阈值，只靠瞬时高置信会漏掉司机整轮。可以在门控里加一条“较低置信但持续若干帧再打开”的慢路径，并单独测它会不会把乘客或收音机当成司机。若 Luna 会先开口（导航播报、主动提醒），在司机声纹登记完成前，应关掉这条慢路径，避免播报阶段被持续噪声打开隔离器，把输出送给 VAD。</p></blockquote>
+<p class="it-links">原帖：<a href="https://github.com/Scicom-AI-Enterprise-Organization/STT-API/commit/10979e42055e82efdb23bdba0ad57ca81fe2db27">代码</a></p>
+</section>
+<section class="item" id="audiocpptalkinghead-可在音频尚未结束时流式出画实验分支metal-问题未解决">
+<h3 class="it-title"><span class="it-no">3</span><span>audio.cpp：TalkingHead 可在音频尚未结束时流式出画；实验分支，Metal 问题未解决</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 2/5" aria-label="相关度 2/5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="it-chip">端上语音</span><span class="it-chip">开源发布</span></div>
+<p class="it-src">来源：@0xShug0  audio.cpp 作者，ggml 本地音频推理。发帖日期：2026-11-29（新加坡时间 08:21）。</p>
+<p>作者宣布 TalkingHead 在 audio.cpp 里支持流式音频输入：按块送入尚未结束的语音，就可以在整段录音完成前不断得到动画帧。我读了 Hugging Face 上的 <code>audio-cpp/TalkingHead-GGUF</code> 模型卡，没有观看引用的演示视频，也没有复测。实验支持在 <code>feature/talkinghead</code> 分支，模型卡写明 Metal 性能问题尚未完全解决。这是肖像驱动模型，只根据语音动画人脸，不生成语音；实时版 F16 包 186.3 MiB，完整版 F16 为 262.5 MiB。初始运动窗大约需要 3.9 秒音频（含上下文）；自动韵律手势只在离线模式可用，脚本化的点头、侧头、扫视支持直播输入。演示里用 100 ms 音频包，并固定 4.2 秒客户端播放缓冲做音画同步，模型卡写这是演示设置，不是模型选项。模型卡给出的速度对比是 RTX 5090 上的实时渲染器（CUDA/cuDNN 约 8.15 ms/帧、RTF 0.204），不是 iPhone。引用的 Ampixa 原帖发布于 2026-11-27 13:17（新加坡时间），早于本窗口，称官方实现在 MacBook Pro M4 Pro 上 36.5 ms/帧、模型 169 MB；那是上游数字，不是这次 audio.cpp 流式端口的测量。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+驾驶导航助手一般不需要说话头像，这项对 Luna 的优先级很低。若以后要在车机屏幕上做口型同步，应等 Metal 路径稳定后再看 iPhone，不要用 RTX 5090 或 M4 Pro 的帧时外推；还要注意开画大约需要 3.9 秒音频垫片，以及自动手势在直播流里不可用。不要把它当成端上 TTS。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/0xShug0/status/2126833973267480755">原帖</a> · <a href="https://huggingface.co/audio-cpp/TalkingHead-GGUF">模型</a> · <a href="https://github.com/0xShug0/audio.cpp/tree/feature/talkinghead">代码</a></p>
+<p>窗口内 45 个关注账号中，11 个发了原创非转发帖（@0xShug0、@zcbenz、@ngxson、@tarush_agarwal_、@andimarafioti、@ataiiam、@CopilotKit、@_philschmid、@osanseviero、@neilzegh、@inokoj）。除 @0xShug0 已单列外，@zcbenz 介绍了 MLX PR #4953（水平 &#43; 垂直算子融合；作者写这对反向 / 训练更关键，对前向推理不关键。该 PR 于 2026-11-26 合入，早于本窗口，今日发帖说明）。其余多为 Home Assistant / Claude、融资建议、OpenBot 定价、引用数、Gemini 改博客、文学引用和照片，未单列。@tarush_agarwal_ 的 Voice AI 周报是二手汇总，其中 LiveKit Agents v1.9.0 发布于 11-25，通义相关条目此前已报道，均早于本窗口，未作为一手来源另列。本窗口没有新的 arXiv 论文：查询到的最新相关预印本仍是 11-25 的 μ-Bench（2611.34920）和 JOVE-ICE（2611.33735），均已在既有日报中出现。关注名单仓库没有新的正式发版。audio.cpp 主分支另合入 GigaAM-v4 ASR（俄语 / 英语，Zapformer 编码器；流式 160/320/640 ms 与 CTC 修订未移植，GGUF 尚未放入模型管理器）以及 Qwen3-TTS 0.6B CustomVoice（作者在 RTX 3070 上验证了离线、流式和长文本分块，不是 iPhone）。sherpa-onnx 合入了说话人分离配置在加载前的校验，并上传了 vosk ONNX 模型，未打新版本号。llama.cpp 为日常提交；wllama 修复了跨源存储下载续传；sophon-realtime 更新了 Mac 安装脚本与 4B 微调说明。专门的唤醒词模型没有新发布；端上意图、槽位和工具调用没有新的端上小模型；agent 与界面、前沿 speech-to-speech 基座没有新的开源权重。本窗口没有把新的账号或仓库写入关注名单。</p>
+</section>
+</article>
+<nav class="post-nav" aria-label="同栏目文章"><a class="prev" href="/post/lumi-2026-11-28/"><small>← 上一篇</small>Luna 全双工语音日报（2026-11-28）</a><span class="next none"><small>下一篇 →</small>没有了</span></nav>
+<section class="comments" id="comments" data-repo="fuCking-Life/fuCking-Life.github.io" data-issue-term="pathname"><h2>评论</h2></section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Ermao · <a href="/index.xml">RSS</a></span><span>交易资讯仅为信息整理，不构成投资建议</span></div></footer>
+<script src="/js/site.js?v=3d7bb42cef" defer></script>
+</body>
+</html>
