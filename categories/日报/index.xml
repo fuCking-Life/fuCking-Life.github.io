@@ -5,8 +5,16 @@
     <link>https://fuCking-Life.github.io/categories/日报/</link>
     <description>日报 栏目的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 28 Nov 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/categories/日报/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Luna 全双工语音日报（2026-11-29）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-11-29/</link>
+      <pubDate>Sun, 29 Nov 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-11-29/</guid>
+      <description>&lt;p&gt;时间窗口：2026-11-28 08:42 – 2026-11-29 08:45（新加坡时间）&lt;/p&gt;
+&lt;p&gt;本期 3 条：FluidAudio 修复了流式 ASR 在空窗之后丢掉句首、以及句末标点迟到吞掉前一词的问题，并绕开 Kokoro ANE v3 在 48 token 时的崩溃，尚未打新版本号；Voice Isolator 的主叫门控增加了“持续偏低置信”的打开条件，voicebot 等待登记时可关掉它；audio.cpp 的 TalkingHead 可在音频尚未结束时流式出画，但是实验分支，Metal 问题未解决。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Luna 全双工语音日报（2026-11-28）</title>
       <link>https://fuCking-Life.github.io/post/lumi-2026-11-28/</link>
