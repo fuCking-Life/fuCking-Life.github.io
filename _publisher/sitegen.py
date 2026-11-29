@@ -3,7 +3,8 @@
 Every post lives as a JSON record in ``_publisher/posts/<slug>.json``. A build
 reads all records and writes the homepage, post pages, column (category) and
 tag pages, the archive, RSS feeds, the sitemap, ``404.html``, and the
-``/daily/`` page. Nothing is spliced into existing HTML, so a build from the
+``/daily/`` page, and, when ``_publisher/gjd-home.json`` exists, the homepage
+追踪国家队 module. Nothing is spliced into existing HTML, so a build from the
 same records always gives the same files.
 
 ``publish.py`` is the command-line entry point; this module has no CLI.
@@ -28,6 +29,10 @@ GITHUB_URL = "https://github.com/fuCking-Life"
 EMAIL = "464514962@qq.com"
 COMMENTS_REPO = "fuCking-Life/fuCking-Life.github.io"
 DISCLAIMER = "交易资讯仅为信息整理，不构成投资建议"
+# Standing footnote under the homepage 追踪国家队 module. The day's file may
+# override it; omitting the field still prints this sentence.
+GJD_NOTE = "净流入为份额变动 × 当日均价，是近似值。大涨日无法区分汇金与追涨资金。不构成投资建议。"
+GJD_HOME_REL = "_publisher/gjd-home.json"
 TZ = ZoneInfo("Asia/Shanghai")
 
 HERE = Path(__file__).resolve().parent
@@ -587,6 +592,7 @@ class Shell:
 LEARN_NAV_KEY = "learn-progress"
 # 「追踪国家队」看板：/gjd/ 是 etf-tracker 每日推送的独立页面（index.html + echarts.min.js），
 # 不由本生成器生成，重建时也不会被清理（只清理 post/ categories/ tags/ 下的过期目录）。
+# 首页上的同名模块是另一件事：读 GJD_HOME_REL，写进 index.html 的左栏。
 GJD_NAV_KEY = "gjd"
 
 
@@ -717,10 +723,154 @@ def other_section(name: str, posts: list[PostRecord]) -> str:
     return "".join(parts)
 
 
+# ------------------------------------------------- homepage 追踪国家队 module
+
+
+_GJD_TONE = re.compile(r"^[a-z][a-z0-9-]{0,20}$")
+
+
+def _gjd_error(message: str) -> PublishError:
+    return PublishError(f"{GJD_HOME_REL}: {message}")
+
+
+def _gjd_text(value, label: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise _gjd_error(f"{label} must be a non-empty string")
+    return value
+
+
+def _gjd_objects(data: dict, key: str, fields: tuple[str, ...], optional: tuple[str, ...] = ()) -> list[dict]:
+    rows = data.get(key)
+    if not isinstance(rows, list) or not rows:
+        raise _gjd_error(f"{key} must be a non-empty list")
+    out = []
+    for index, row in enumerate(rows):
+        if not isinstance(row, dict):
+            raise _gjd_error(f"{key}[{index}] must be an object")
+        item = {}
+        for name in fields:
+            item[name] = _gjd_text(row.get(name), f"{key}[{index}].{name}")
+        for name in optional:
+            value = row.get(name, "")
+            if not isinstance(value, str):
+                raise _gjd_error(f"{key}[{index}].{name} must be a string")
+            item[name] = value
+        out.append(item)
+    return out
+
+
+def load_gjd_home(root: Path) -> dict | None:
+    """The current 追踪国家队 homepage module, or None when the file is absent.
+
+    Display strings are stored as written. A later day replaces this file and
+    rebuilds; the template does not format the underlying flow numbers.
+    """
+    path = root / GJD_HOME_REL
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise _gjd_error(f"not valid JSON ({exc})") from exc
+    if not isinstance(data, dict):
+        raise _gjd_error("must be an object")
+    try:
+        datetime.strptime(data.get("date"), "%Y-%m-%d")
+    except (TypeError, ValueError) as exc:
+        raise _gjd_error("date must be YYYY-MM-DD") from exc
+    tone = data.get("pill_tone", "")
+    if tone and (not isinstance(tone, str) or not _GJD_TONE.fullmatch(tone)):
+        raise _gjd_error("pill_tone must be a short lowercase token such as weak")
+    phase = data.get("phase", "盘后")
+    flows = _gjd_objects(data, "flows", ("name", "value", "dir"))
+    for index, row in enumerate(flows):
+        if row["dir"] not in ("up", "down"):
+            raise _gjd_error(f'flows[{index}].dir must be "up" or "down"')
+    watch = data.get("watch")
+    if not isinstance(watch, list) or not watch:
+        raise _gjd_error("watch must be a non-empty list")
+    lines = [_gjd_text(line, f"watch[{index}]") for index, line in enumerate(watch)]
+    note = data.get("note", "")
+    if note is None or note == "":
+        note = GJD_NOTE
+    else:
+        note = _gjd_text(note, "note")
+    return {
+        "date": data["date"],
+        "phase": _gjd_text(phase, "phase"),
+        "pill": _gjd_text(data.get("pill"), "pill"),
+        "pill_tone": tone or "",
+        "headline": _gjd_text(data.get("headline"), "headline"),
+        "why": _gjd_text(data.get("why"), "why"),
+        "calls": _gjd_objects(data, "calls", ("label", "verdict", "detail")),
+        "kpis": _gjd_objects(data, "kpis", ("label", "value"), ("note",)),
+        "flows_title": _gjd_text(data.get("flows_title", "资金在买什么"), "flows_title"),
+        "flows": flows,
+        "watch_title": _gjd_text(data.get("watch_title", "接下来盯什么"), "watch_title"),
+        "watch": lines,
+        "note": note,
+    }
+
+
+def render_gjd_home(data: dict | None) -> str:
+    """Homepage module. ``data`` is the normalized object from ``load_gjd_home``."""
+    if not data:
+        return ""
+    when = datetime.strptime(data["date"], "%Y-%m-%d").replace(tzinfo=TZ)
+    date_note = (
+        f'<span class="sec-date"><b>{month_day(when)}</b>{weekday_zh(when)}'
+        f' · {esc(data["phase"])}</span>'
+    )
+    pill_class = "gjd-pill" + (f' {data["pill_tone"]}' if data["pill_tone"] else "")
+    calls = "".join(
+        '<div class="gjd-call-item">'
+        f'<span class="k">{esc(item["label"])}</span>'
+        f'<b>{esc(item["verdict"])}</b>'
+        f'<em>{esc(item["detail"])}</em>'
+        "</div>"
+        for item in data["calls"]
+    )
+    kpis = "".join(
+        '<div class="gjd-kpi">'
+        f'<span class="lbl">{esc(item["label"])}</span>'
+        f'<b>{esc(item["value"])}</b>'
+        f'<em>{esc(item["note"])}</em>'
+        "</div>"
+        for item in data["kpis"]
+    )
+    flows = "".join(
+        "<li>"
+        f'<b>{esc(item["name"])}</b>'
+        f'<span class="{item["dir"]}">{esc(item["value"])}</span>'
+        "</li>"
+        for item in data["flows"]
+    )
+    watch = "".join(f"<li>{esc(line)}</li>" for line in data["watch"])
+    return (
+        '<section class="section gjd-home" id="追踪国家队">'
+        + section_head("追踪国家队", "gjd", [("/gjd/", "完整看板 →")], date_note)
+        + '<div class="gjd-verdict">'
+        + f'<div class="gjd-flags"><span class="{pill_class}">{esc(data["pill"])}</span></div>'
+        + f'<h3>{esc(data["headline"])}</h3>'
+        + f'<div class="gjd-call">{calls}</div>'
+        + f'<p class="gjd-why">{esc(data["why"])}</p>'
+        + "</div>"
+        + f'<div class="gjd-kpis">{kpis}</div>'
+        + '<div class="gjd-flows">'
+        + f'<div class="sub-h">{esc(data["flows_title"])}</div>'
+        + f"<ul>{flows}</ul></div>"
+        + '<div class="gjd-watch">'
+        + f'<div class="sub-h">{esc(data["watch_title"])}</div>'
+        + f"<ul>{watch}</ul></div>"
+        + f'<p class="gjd-note">{esc(data["note"])}</p>'
+        + "</section>"
+    )
+
+
 # ----------------------------------------------------------------------- pages
 
 
-def render_home(shell: Shell, posts: list[PostRecord]) -> str:
+def render_home(shell: Shell, posts: list[PostRecord], gjd: dict | None = None) -> str:
     intro = (
         '<section class="intro">'
         f'<img src="{PROFILE_IMAGE}" alt="{AUTHOR} 的头像" width="72" height="72">'
@@ -740,6 +890,10 @@ def render_home(shell: Shell, posts: list[PostRecord]) -> str:
     for column in COLUMNS:
         html = column_section(column, [p for p in posts if column.name in p.categories])
         (main if column.layout == "days" else side).append(html)
+    # Left column, directly under 日报. The right-hand panels are untouched.
+    gjd_html = render_gjd_home(gjd)
+    if gjd_html:
+        main.append(gjd_html)
     claimed = {column.name for column in COLUMNS}
     others: dict[str, list[PostRecord]] = {}
     for post in posts:
@@ -1046,7 +1200,7 @@ def build_site(root: Path, records: list[PostRecord], daily_dates: list[str] | N
     shell = Shell(asset_version=asset_version(root), year=year, nav=build_nav())
     files: dict[str, str] = {}
 
-    files["index.html"] = render_home(shell, posts)
+    files["index.html"] = render_home(shell, posts, load_gjd_home(root))
     files["404.html"] = render_404(shell)
     files["post/index.html"] = render_archive(shell, posts)
 

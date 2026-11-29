@@ -369,6 +369,143 @@ class PublisherTests(unittest.TestCase):
         self.assertIn("category", proc.stderr)
 
 
+class GjdHomeTests(unittest.TestCase):
+    """The homepage 追踪国家队 module is data, not a post and not a /daily/ item."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="site-gjd-"))
+        make_site(self.tmp)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def read(self, rel: str) -> str:
+        return (self.tmp / rel).read_text(encoding="utf-8")
+
+    def _write(self, data: dict) -> None:
+        path = self.tmp / "_publisher" / "gjd-home.json"
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    def _section(self, html: str, section_id: str) -> str:
+        marker = f'id="{section_id}"'
+        start = html.rindex("<section", 0, html.index(marker))
+        return html[start:html.index("</section>", start) + len("</section>")]
+
+    def test_seed_is_the_approved_2026_11_27_copy(self):
+        data = json.loads((SITE / "_publisher" / "gjd-home.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["date"], "2026-11-27")
+        self.assertEqual(data["phase"], "盘后")
+        self.assertEqual(data["pill"], "弱信号 · 64 分")
+        self.assertEqual(data["pill_tone"], "weak")
+        self.assertEqual(data["headline"], "更像追涨，不像护盘")
+        self.assertEqual(data["calls"][0]["verdict"], "可能，置信度低")
+        self.assertEqual(data["calls"][1]["label"], "跑路")
+        self.assertEqual(data["calls"][1]["verdict"], "暂未见")
+        self.assertEqual(
+            data["why"],
+            "全面暴涨日，资金大举申购中小盘 ETF，但小盘涨得远比大盘多。申购集中在中证1000、沪深300、中证500，都是汇金重仓品种；科创50 涨得最多，反而被赎回。",
+        )
+        self.assertEqual([row["value"] for row in data["kpis"]], ["+357 亿", "+1,040 亿", "+4,356 亿", "1.27 万亿"])
+        self.assertEqual(data["kpis"][2]["note"], "重心仍在沪深300")
+        self.assertEqual(data["flows"][-1], {"name": "科创50", "value": "−39.2 亿", "dir": "down"})
+        self.assertEqual(
+            data["watch"],
+            [
+                "若中证1000 回落时仍在申购，护盘判断升级为中等置信。",
+                "若 18 只合计连续两天净赎回，留意高位减持。",
+            ],
+        )
+        self.assertEqual(data["note"], sitegen.GJD_NOTE)
+        items = json.loads((SITE / "daily" / "items.json").read_text(encoding="utf-8"))
+        blob = json.dumps(items, ensure_ascii=False)
+        self.assertNotIn("追踪国家队", blob)
+        self.assertNotIn("更像追涨，不像护盘", blob)
+
+    def test_module_sits_under_daily_and_follows_the_file(self):
+        publish.rebuild_only(self.tmp)
+        before = self.read("index.html")
+        self.assertNotIn("gjd-home", before)
+        self.assertNotIn("追踪国家队", before.split("<main", 1)[1])
+
+        live = json.loads((SITE / "_publisher" / "gjd-home.json").read_text(encoding="utf-8"))
+        self._write(live)
+        self.assertEqual(publish.rebuild_only(self.tmp).count("index.html"), 1)
+        home = self.read("index.html")
+        main = home.split('<div class="home-main">', 1)[1].split('<aside class="home-side"', 1)[0]
+        self.assertLess(main.index('id="日报"'), main.index('id="追踪国家队"'))
+        self.assertNotIn('id="每日交易资讯"', main)
+        module = self._section(home, "追踪国家队")
+        self.assertIn('class="section gjd-home"', module)
+        self.assertIn('style="background:var(--c-gjd)"', module)
+        self.assertIn("<b>11-27</b>周五 · 盘后", module)
+        self.assertIn('class="gjd-pill weak">弱信号 · 64 分', module)
+        self.assertIn("<h3>更像追涨，不像护盘</h3>", module)
+        self.assertIn("<b>可能，置信度低</b>", module)
+        self.assertIn("<b>暂未见</b>", module)
+        self.assertIn("科创50 涨得最多，反而被赎回。", module)
+        self.assertIn("<b>+357 亿</b>", module)
+        self.assertIn("<b>+1,040 亿</b>", module)
+        self.assertIn("<b>+4,356 亿</b>", module)
+        self.assertIn("<b>1.27 万亿</b>", module)
+        self.assertIn('<span class="up">+191.5 亿</span>', module)
+        self.assertIn('<span class="down">−39.2 亿</span>', module)
+        self.assertIn("若中证1000 回落时仍在申购，护盘判断升级为中等置信。", module)
+        self.assertIn(f'<p class="gjd-note">{sitegen.GJD_NOTE}</p>', module)
+        self.assertIn('href="/gjd/">完整看板 →', module)
+        self.assertNotIn("file://", module)
+        self.assertNotIn("<style", home)
+        # The daily list and the right column are the same sections as before.
+        self.assertEqual(self._section(before, "日报"), self._section(home, "日报"))
+        self.assertEqual(self._section(before, "每日交易资讯"), self._section(home, "每日交易资讯"))
+        self.assertEqual(self._section(before, "agent-学习笔记"), self._section(home, "agent-学习笔记"))
+        side = home.split('<aside class="home-side"', 1)[1]
+        self.assertLess(side.index('id="每日交易资讯"'), side.index('id="agent-学习笔记"'))
+        self.assertIn("交易资讯仅为信息整理，不构成投资建议", home)
+
+        live["headline"] = "测试日<结论>"
+        live["date"] = "2026-11-28"
+        live.pop("note")
+        self._write(live)
+        publish.rebuild_only(self.tmp)
+        again = self.read("index.html")
+        module = self._section(again, "追踪国家队")
+        self.assertIn("<b>11-28</b>周六 · 盘后", module)
+        self.assertIn("<h3>测试日&lt;结论&gt;</h3>", module)
+        self.assertNotIn("测试日<结论>", module)
+        self.assertNotIn("更像追涨，不像护盘", again)
+        self.assertIn(f'<p class="gjd-note">{sitegen.GJD_NOTE}</p>', module)
+        self.assertEqual(publish.rebuild_only(self.tmp), [])
+
+    def test_bad_file_fails_the_build(self):
+        path = self.tmp / "_publisher" / "gjd-home.json"
+        path.write_text("{", encoding="utf-8")
+        with self.assertRaises(publish.PublishError):
+            publish.rebuild_only(self.tmp)
+        path.write_text(json.dumps({"date": "2026-11-27"}), encoding="utf-8")
+        with self.assertRaises(publish.PublishError):
+            sitegen.load_gjd_home(self.tmp)
+        good = json.loads((SITE / "_publisher" / "gjd-home.json").read_text(encoding="utf-8"))
+        good["flows"][0]["dir"] = "flat"
+        path.write_text(json.dumps(good, ensure_ascii=False), encoding="utf-8")
+        with self.assertRaises(publish.PublishError) as caught:
+            sitegen.load_gjd_home(self.tmp)
+        self.assertIn("dir", str(caught.exception))
+
+    def test_css_token_dark_variants_and_mobile_columns(self):
+        css = (SITE / "css" / "site.css").read_text(encoding="utf-8")
+        light, rest = css.split(':root[data-theme="dark"]', 1)
+        self.assertIn("--c-gjd: #5b4fc7;", light)
+        dark, pref = rest.split("@media (prefers-color-scheme: dark)", 1)
+        self.assertIn("--c-gjd: #9b93e8;", dark)
+        pref, mobile_rest = pref.split("@media (max-width: 900px)", 1)
+        self.assertIn("--c-gjd: #9b93e8;", pref)
+        mobile = mobile_rest.split("@media (max-width: 640px)", 1)[0]
+        self.assertIn(".gjd-kpis, .gjd-call, .gjd-flows ul { grid-template-columns: 1fr 1fr; }", mobile)
+        self.assertIn(".gjd-verdict h3 { font-size: 20px; }", mobile)
+        self.assertIn(".prose { font-size: 17px; line-height: 1.85;", css)
+        self.assertIn(".entry p { font-size: 15px;", css)
+
+
 class RecordTests(unittest.TestCase):
     def record(self, **kw):
         base = dict(
