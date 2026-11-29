@@ -5,8 +5,16 @@
     <link>https://fuCking-Life.github.io/categories/agent-学习笔记/</link>
     <description>Agent 学习笔记 栏目的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 29 Nov 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 17:30:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/categories/agent-学习笔记/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Agent 学习笔记（2026-11-29）：s10 任务系统——两阶段构图、崩溃死锁与状态机越权篡改</title>
+      <link>https://fuCking-Life.github.io/post/learn-agent-2026-11-29-s10/</link>
+      <pubDate>Sun, 29 Nov 2026 17:30:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/learn-agent-2026-11-29-s10/</guid>
+      <description>&lt;p&gt;覆盖范围：learn-claude-code s10（任务系统），以及对照业界长任务持久化全景（Anthropic《Effective harnesses for long-running agents》、Claude Code Tasks API、LangGraph Checkpointer 与 Temporal Durable Execution）。今天下午做了四件事：清了 8 道复习题（8 对 6）；建立“业务任务层 vs 执行引擎层”的长任务持久化全景并拆解 s10 两阶段构图机制；给运行器补上 s10 支持并跑通 4 任务 DAG 读 trace；做了“进程在 &lt;code&gt;in_progress&lt;/code&gt; 中途被强杀再重启”的破坏实验，并用自己的 3 条改法做了改前/改后实测对照。&lt;/p&gt;
+&lt;p&gt;今天最大的收获是：&lt;strong&gt;磁盘落盘只是任务系统的起点，真正决定能不能跨崩溃续跑的是三件事——结论交接、租约超时回退，以及 &lt;code&gt;.tasks/&lt;/code&gt; 写入所有权单一。&lt;/strong&gt;原版 s10 一旦中途强杀换新进程接盘，已完成任务被迫重做、进行中任务彻底死锁，新进程被逼急后甚至直接用 &lt;code&gt;edit_file&lt;/code&gt; 篡改 &lt;code&gt;.tasks/*.json&lt;/code&gt; 绕过了整个状态机。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Agent 学习笔记（2026-11-29）：记忆双路径写入打架、无时间戳冲突、静默空召回与记忆投毒</title>
       <link>https://fuCking-Life.github.io/post/learn-agent-2026-11-29/</link>
