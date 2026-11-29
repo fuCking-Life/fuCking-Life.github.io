@@ -585,11 +585,15 @@ class Shell:
 
 
 LEARN_NAV_KEY = "learn-progress"
+# 「追踪国家队」看板：/gjd/ 是 etf-tracker 每日推送的独立页面（index.html + echarts.min.js），
+# 不由本生成器生成，重建时也不会被清理（只清理 post/ categories/ tags/ 下的过期目录）。
+GJD_NAV_KEY = "gjd"
 
 
 def build_nav() -> list[tuple[str, str, str]]:
     nav = [("home", "首页", "/")]
     nav.extend((column.name, column.nav_label, column.nav_target) for column in COLUMNS)
+    nav.append((GJD_NAV_KEY, "追踪国家队", "/gjd/"))
     nav.append((LEARN_NAV_KEY, "学习进度", "/learn/"))
     nav.append(("archive", "归档", "/post/"))
     return nav
@@ -1121,6 +1125,7 @@ def build_site(root: Path, records: list[PostRecord], daily_dates: list[str] | N
         daily_newest = datetime.strptime(max(daily_dates), "%Y-%m-%d").replace(hour=8, tzinfo=TZ)
     sitemap.append(("/daily/", daily_newest))
     sitemap.append(("/learn/", None))
+    sitemap.append(("/gjd/", None))
     sitemap.append(("/categories/", newest))
     sitemap.extend((f"/categories/{urlize(name)}/", ps[0].when) for name, ps in categories)
     if tags:
