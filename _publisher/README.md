@@ -76,6 +76,8 @@ The columns are listed in `COLUMNS` in `sitegen.py`, in nav order:
 | `每日交易资讯` | 交易资讯 → `/categories/每日交易资讯/` | The 2 newest posts. |
 | `Agent 学习笔记` | 学习笔记 → `/categories/agent-学习笔记/` | The 3 newest posts. |
 
+Under 日报, still in the left column, the homepage shows 追踪国家队 when `_publisher/gjd-home.json` exists. That file is the current day's verdict (date, pill, headline, 吸筹/跑路 calls, KPIs, flows, and what to watch). It is not a post and not a `/daily/` item. Edit the file and run `--rebuild` to publish the next day. The link goes to `/gjd/`, which this generator does not build. If `note` is omitted, the page still prints: 净流入为份额变动 × 当日均价，是近似值。大涨日无法区分汇金与追涨资金。不构成投资建议。
+
 A post whose category is not a column still gets its own category page, and the homepage shows it in a section named after that category below the columns. Every category and tag has a page and an RSS feed.
 
 Listing summaries leave out opening lines that start with `时间窗口`, `覆盖范围`, or a date such as `2026年`; those lines show on the post page. A `日报` card adds `· N 条` when the summary says `本期 N 条`.
@@ -202,7 +204,7 @@ A publish writes only files whose text changed:
 | Path | What it is |
 | --- | --- |
 | `_publisher/posts/<slug>.json` | The post record: title, headline, date, categories, tags, description, summary HTML, body HTML. |
-| `index.html` | Homepage: intro and one section per column. |
+| `index.html` | Homepage: intro, one section per column, and the 追踪国家队 module when `_publisher/gjd-home.json` exists. |
 | `post/<slug>/index.html` | Each post page. |
 | `post/index.html` | 归档: every post by year. |
 | `categories/<slug>/`, `tags/<slug>/` | A page and an RSS feed for each category and tag. |
@@ -214,7 +216,7 @@ A publish writes only files whose text changed:
 
 A directory under `post/`, `categories/`, or `tags/` that no longer matches a post or term is removed when it holds only `index.html` / `index.xml`. If it holds anything else, it is left in place with a warning.
 
-Hand-written files the publisher reads but never writes: `css/site.css`, `js/site.js`, `daily/feed.css`, `daily/feed.js`, `images/profile.jpg`, `favicons/favicon.ico`, `robots.txt`.
+Hand-written files the publisher reads but never writes: `css/site.css`, `js/site.js`, `daily/feed.css`, `daily/feed.js`, `images/profile.jpg`, `favicons/favicon.ico`, `robots.txt`, `_publisher/gjd-home.json`.
 
 ## Limits
 
