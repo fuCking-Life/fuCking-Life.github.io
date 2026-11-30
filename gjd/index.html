@@ -175,6 +175,7 @@ footer{color:var(--faint);font-size:12.5px;margin-top:44px;border-top:1px solid 
 .lh-eye{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--live-mute);}
 .lh-eye .ph{color:var(--live-fg);font-weight:700;}
 .lh-eye .sp{flex:1;}
+.lh-lab{font-size:12.5px;color:var(--live-mute);margin-top:10px;}
 .lh-state{font-size:40px;font-weight:800;letter-spacing:1px;margin-top:10px;line-height:1.2;}
 .lh-state.s{color:#ff6b6b;} .lh-state.m{color:var(--live);} .lh-state.w{color:var(--live-fg);}
 .lh-why{color:var(--live-mute);font-size:15px;margin-top:6px;max-width:640px;}
@@ -268,13 +269,14 @@ footer{color:var(--faint);font-size:12.5px;margin-top:44px;border-top:1px solid 
     <div class="lh-eye"><span class="ldot" id="liveDot"></span><span class="ph" id="livePhase">—</span><span id="liveDate"></span>
       <span class="sp"></span><span id="liveClock" class="num"></span>
       <button type="button" class="lh-btn" id="liveBack" hidden>回到今天</button></div>
+    <div class="lh-lab">今日等级（按今天到目前的最高分）</div>
     <div class="lh-state w" id="liveState">读取中…</div>
     <div class="lh-why" id="liveWhy"></div>
     <div class="lh-meta" id="liveMeta"></div>
     <div class="lh-refresh"><span id="liveRefresh"></span><button type="button" class="lh-btn" id="liveNow">立即刷新</button></div>
   </div>
   <div class="lh-score">
-    <div class="k" id="liveScoreK">当前分（0–100）</div>
+    <div class="k" id="liveScoreK">此刻分（0–100）</div>
     <div class="v" id="liveScore">—</div>
     <div class="lscale"><i id="liveBar" style="width:0"></i><em style="left:65%"></em><em style="left:80%"></em></div>
     <div class="lscale-lab"><span style="left:0;transform:none">0</span><span style="left:65%">65</span><span style="left:80%">80</span><span style="left:100%;transform:translateX(-100%)">100</span></div>
@@ -1047,14 +1049,19 @@ function renderLiveDay(day, tl, breadth, phaseText, closed){
   document.getElementById('liveDot').className='ldot'+(live?' on':'');
   var st=document.getElementById('liveState'), lv=sm.level;
   st.className='lh-state '+lvCls(lv); st.textContent=tl.length?lv:'等待开盘';
-  document.getElementById('liveWhy').textContent=tl.length?LV_WHY[lv]||'':'开盘后第一个 5 分钟（09:35）走完才出分；基线 '+B.baseline_days[0]+' ~ '+B.baseline_days[1]+'。';
+  var P0=P, cs=cur?cur.s:null, nowLine='';
+  if(cs!==null){
+    var nowLv=cs>=P0.levels.rescue?'疑似护盘':cs>=P0.levels.alert?'资金异动':'平静';
+    nowLine=(closed?'收盘时 ':'此刻 ')+cs.toFixed(0)+' 分，'+(nowLv===lv?'仍在「'+lv+'」区间。':'已回落到「'+nowLv+'」区间；'+hmText(sm.t_max)+' 曾到 '+sm.max.toFixed(0)+' 分，所以今日等级仍是「'+lv+'」。');
+  }
+  document.getElementById('liveWhy').textContent=tl.length?nowLine+(LV_WHY[lv]||''):'开盘后第一个 5 分钟（09:35）走完才出分；基线 '+B.baseline_days[0]+' ~ '+B.baseline_days[1]+'。';
   renderExplain(day, tl, breadth, closed);
   document.getElementById('liveMeta').innerHTML=tl.length?(
     '全天最高<b>'+fmt(sm.max,0)+'</b>（'+hmText(sm.t_max)+'）'
     +'　首次 ≥65<b>'+hmText(sm.t_alert)+'</b>'
     +'　首次 ≥80<b>'+hmText(sm.t_rescue)+'</b>'):'';
   var v=closed?sm.close:(cur?cur.s:null);
-  document.getElementById('liveScoreK').textContent=closed?'收盘时的分（0–100）':'当前分（0–100）';
+  document.getElementById('liveScoreK').textContent=(closed?'收盘时的分':'此刻分')+'（0–100）'+(sm.max!==null&&sm.max!==undefined?' · 今日最高 '+sm.max.toFixed(0):'');
   document.getElementById('liveScore').textContent=v===null||v===undefined?'—':v.toFixed(0);
   document.getElementById('liveBar').style.width=(v||0)+'%';
   var f=cur||{};
@@ -1155,7 +1162,8 @@ function renderGroups(day){
     if(!tl||!tl.length) return '<button type="button" class="gcard'+(g.name===sel?' sel':'')+'" data-g="'+esc(g.name)+'">'+head+'<div class="gm">等待开盘后第一个 5 分钟</div>'+spark([],P)+'</button>';
     var sm=lSummary(tl,P), cur=tl[tl.length-1];
     return '<button type="button" class="gcard'+(g.name===sel?' sel':'')+'" data-g="'+esc(g.name)+'">'+head
-      +'<div class="gs"><b>'+cur.s.toFixed(0)+'</b><span class="lstate '+lvCls(sm.level)+'">'+sm.level+'</span></div>'
+      +'<div class="gs"><b>'+cur.s.toFixed(0)+'</b><span class="gm">此刻</span><span class="lstate '+lvCls(sm.level)+'">今日'+sm.level
+      +(sm.level!=='平静'&&cur.s<P.levels.alert?'·已回落':'')+'</span></div>'
       +'<div class="gm">最高 '+sm.max.toFixed(0)+'（'+hmText(sm.t_max)+'）· '+esc(B.names[g.px]||g.px)+' '+(cur.pct===null||cur.pct===undefined?'—':sgn(cur.pct,2)+'%')+'</div>'
       +spark(tl,P)+'</button>';
   }).join('');
