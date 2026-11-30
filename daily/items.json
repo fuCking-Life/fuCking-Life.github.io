@@ -53,6 +53,50 @@
     "posted_at": "2026-11-25"
   },
   {
+    "id": "lumi-2026-11-30-fluidaudio-v0185",
+    "date": "2026-11-30",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "FluidAudio v0.18.5 正式发布：48 token 崩溃与流式句缝已修复；主分支随后合入折叠 ANE 生成器与逐句流式 TTS",
+    "summary": "昨天日报里尚未发版的两处修复今天进了 v0.18.5：48 token 崩溃与流式句缝已修复；主分支随后合入 #1213 折叠 ANE 生成器与逐句流式 TTS，尚不在 v0.18.5 标签里。作者自报数字来自 M5 Pro / macOS，不是 iPhone 实测；发布说明中的越读探测我没有复测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "若已经在用或准备用 FluidAudio，先升到 v0.18.5，把昨天提到的 48 token 崩溃和流式句首/句缝问题落到正式版，再在 iPhone 上用导航常用句长做一次回归，不要只信 Mac 桌面路由。逐句流式 TTS 和折叠 ANE 生成器还要等下一正式版，或自行跟踪主分支；上车前先在目标 iPhone 上跑放置门控，确认折叠包真的留在 ANE，并测量首次编译和约 700 MB 资源对安装包与冷启动的影响。长播报（路况、多步导航）应走 `synthesizeStreaming`，让司机在整段合成完之前就听到第一句；同时要接受句间停顿可能和一次性合成不一样，需要用真实导航稿再听一遍衔接。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音识别 ASR",
+      "语音合成 TTS",
+      "端侧"
+    ],
+    "types": [
+      "开源",
+      "产品发布"
+    ],
+    "tags": [
+      "端上语音",
+      "语音 agent 工程",
+      "开源发布"
+    ],
+    "source": {
+      "name": "FluidAudio",
+      "handle": "",
+      "identity": "FluidInference/FluidAudio  Swift + Core ML 的端上 ASR / VAD / TTS SDK；本窗口没有对应的 X 原帖，内容来自我读取的 v0.18.5 发布说明与 #1213 提交说明。"
+    },
+    "links": [
+      {
+        "label": "v0.18.5",
+        "url": "https://github.com/FluidInference/FluidAudio/releases/tag/v0.18.5"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/FluidInference/FluidAudio/commit/c188bc10ff566905933f98dafa169cb57180e050"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-11-30/",
+    "posted_at": "2026-11-29"
+  },
+  {
     "id": "agent-app-2026-11-30-deepl-aure-v2",
     "date": "2026-11-30",
     "seq": 2,
@@ -95,6 +139,44 @@
     ],
     "archive_url": "/post/agent-app-2026-11-30/",
     "posted_at": "2026-11-26"
+  },
+  {
+    "id": "lumi-2026-11-30-livekit-dynamic-endpointing",
+    "date": "2026-11-30",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "LiveKit DynamicEndpointing：超过 max_delay 的停顿不再写入 min_delay",
+    "summary": "LiveKit Agents 合入 #7750：DynamicEndpointing 学习句间停顿并更新 min_delay 时，增加了 pause <= max_delay 的条件，超过上限的停顿不再写入 min_delay。这是服务端 Python 运行时的改动，不是 Turn Detector 模型，也没有新的端点基准数字；只读了测试，没有跑。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "Luna 若用“根据司机最近的句间停顿，自适应加长 end-of-turn 等待”，必须把明显过长的静音排除在学习之外。车里很常见：流式 ASR 丢掉一句很短的确认、司机看一眼路再说话、或乘客插了一句没被当成有效语音，中间会空出数秒；若把这段当作“他还在组织下一句”，助手会越等越久，导航确认也会变钝。学习规则里应加上与 LiveKit 类似的上限：只有短于本轮最大等待（以及打断场景下的合计停顿）的间隔，才能去更新最小等待。并用“STT 漏识别短句 + 长静音”和“助手刚开口就被打断”两条用例做回归。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音 Agent",
+      "打断与轮次"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "话轮控制",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "livekit/agents",
+      "handle": "",
+      "identity": "livekit/agents  开源语音 agent 框架；本窗口没有对应的 X 原帖，内容来自我读取的提交说明、补丁和单测。"
+    },
+    "links": [
+      {
+        "label": "代码",
+        "url": "https://github.com/livekit/agents/commit/d9604834977ce017fe765b4699a70eb7803aed46"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-11-30/",
+    "posted_at": "2026-11-30"
   },
   {
     "id": "agent-app-2026-11-30-hy-mt3-gguf",
@@ -162,6 +244,62 @@
     "posted_at": "2026-11-27"
   },
   {
+    "id": "lumi-2026-11-30-sophon-realtime",
+    "date": "2026-11-30",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "Sophon-Realtime：1.6.3 重测首包更快，并给出 LiveKit / Pipecat 接入与框架侧延迟",
+    "summary": "Sophon-Realtime 作者公布 1.6.3 在同一张 H100 上重测的更快首包数字，并给出 LiveKit / Pipecat 接入与框架侧延迟；核心不是新权重。没有复测，也没有观看演示视频；这些都不是 iPhone 端侧数字。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "Luna 仍应坚持级联 + 端上小模型，不要把 4B/32B 全双工基座直接搬进导航 App：4B 不调工具，32B 需要服务器 GPU，首包数字还要分清 `/v1/chat/completions` 与全双工实时路径。若以后用自建 GPU 做云端兜底，可以按这份指南把 Sophon 接到现有 LiveKit / Pipecat 代码，只改 base URL，并单独测中文车载、笑声/口头禅结尾、以及函数工具发出的时间。更值得立刻借用的是文档里的分工：实时话轮留给语音模型，慢工具走 Live/delegation，由导航后端执行再让语音层读出；以及把“以笑声或语气词收尾的句子会被等得更久”写成评测用例，避免司机一句带笑的确认被助手干等两秒。"
+    },
+    "relevance": 4,
+    "domains": [
+      "语音 Agent",
+      "端到端语音",
+      "打断与轮次"
+    ],
+    "types": [
+      "评测结果",
+      "技术解读"
+    ],
+    "tags": [
+      "前沿语音模型",
+      "话轮控制",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "BK Jin",
+      "handle": "@BKJinAI",
+      "identity": "@BKJinAI  BK Jin，Adventists AI，Sophon-Realtime 作者"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/BKJinAI/status/2127034987031728221"
+      },
+      {
+        "label": "框架接入",
+        "url": "https://x.com/BKJinAI/status/2127014855920239066"
+      },
+      {
+        "label": "速度重测",
+        "url": "https://x.com/BKJinAI/status/2126957852602572804"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/adventists-ai/sophon-realtime/blob/main/docs/frameworks.md"
+      },
+      {
+        "label": "模型",
+        "url": "https://huggingface.co/adventists-ai/Sophon-Realtime-4B-Flash"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-11-30/",
+    "posted_at": "2026-11-29"
+  },
+  {
     "id": "agent-app-2026-11-30-transcribe-turbo",
     "date": "2026-11-30",
     "seq": 4,
@@ -200,6 +338,53 @@
     ],
     "archive_url": "/post/agent-app-2026-11-30/",
     "posted_at": "2026-11-25"
+  },
+  {
+    "id": "lumi-2026-11-30-audiocpp-fluid-speech-pro",
+    "date": "2026-11-30",
+    "seq": 4,
+    "source_brief": "lumi",
+    "title": "audio.cpp：接入 Fluid Speech Pro（25 种欧洲语言的 Parakeet 微调），并新增私有 ANE 推理引擎",
+    "summary": "audio.cpp 把 Fluid Speech Pro（25 种欧洲语言的 Parakeet 微调，语言列表里没有中文）接到已有运行时，并合入一套独立的私有 ANE 推理引擎；引擎尚未接到某个 ASR/TTS 模型上。文档未提及 iPhone 或 Metal 速度，没有在 Apple 设备上复测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "Fluid Speech Pro 目前没有中文，不能当 Luna 的主 ASR；它更像一条可对照的欧语 Parakeet 分支。若以后要在端上做“去掉口头禅、保留路名原词”的清洁转写，不要把清洁模式做成隐式后处理，最好像这里一样做成可切换的独立权重，并分别评测导航专有名词会不会被洗掉。私有 ANE 接口不能进 App Store 里的导航应用，Luna 应继续走 Core ML / FluidAudio 这类公开路径；可以把这次提交当成“ANE 上固定形状 fp16、编译一次再复用”的参考，而不是可集成的引擎。"
+    },
+    "relevance": 3,
+    "domains": [
+      "语音识别 ASR",
+      "端侧",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "产品发布"
+    ],
+    "tags": [
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "audio.cpp",
+      "handle": "",
+      "identity": "0xShug0/audio.cpp  ggml 本地音频推理；本窗口没有对应这两项改动的 X 原帖，内容来自我读取的提交说明、`engine.h` / `engine.mm` 与 `docs/models/fluid_speech.md`。"
+    },
+    "links": [
+      {
+        "label": "Fluid Speech Pro",
+        "url": "https://github.com/0xShug0/audio.cpp/commit/9d5ff62d2098424cb9072222581f0d8e6fb04d44"
+      },
+      {
+        "label": "ANE 引擎",
+        "url": "https://github.com/0xShug0/audio.cpp/commit/1cffad9909ca6fe81472d2755fe09a0bd57255c7"
+      },
+      {
+        "label": "文档",
+        "url": "https://github.com/0xShug0/audio.cpp/blob/main/docs/models/fluid_speech.md"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-11-30/",
+    "posted_at": "2026-11-30"
   },
   {
     "id": "lumi-2026-11-29-fluidaudio-streaming-asr",

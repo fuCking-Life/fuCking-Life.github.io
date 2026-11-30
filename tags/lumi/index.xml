@@ -5,8 +5,16 @@
     <link>https://fuCking-Life.github.io/tags/lumi/</link>
     <description>带 #lumi 标签的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 29 Nov 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/tags/lumi/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Luna 全双工语音日报（2026-11-30）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-11-30/</link>
+      <pubDate>Mon, 30 Nov 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-11-30/</guid>
+      <description>&lt;p&gt;时间窗口：11-29 08:45 – 11-30 08:44（新加坡时间）&lt;/p&gt;
+&lt;p&gt;本期 4 条：FluidAudio v0.18.5 正式发布，修复了 48 token 崩溃与流式句缝，主分支随后合入折叠 ANE 生成器与逐句流式 TTS；LiveKit DynamicEndpointing 把超过 max_delay 的停顿排除在 min_delay 学习之外；Sophon-Realtime 1.6.3 重测首包更快，并给出 LiveKit / Pipecat 接入与框架侧延迟；audio.cpp 接入 Fluid Speech Pro（25 种欧洲语言的 Parakeet 微调），并新增私有 ANE 推理引擎。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Luna 全双工语音日报（2026-11-29）</title>
       <link>https://fuCking-Life.github.io/post/lumi-2026-11-29/</link>
