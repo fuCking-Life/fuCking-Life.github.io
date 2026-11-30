@@ -5,8 +5,17 @@
     <link>https://fuCking-Life.github.io/categories/日报/</link>
     <description>日报 栏目的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 29 Nov 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/categories/日报/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>每日 AI 与移动端智能体简报（2026-11-30）</title>
+      <link>https://fuCking-Life.github.io/post/agent-app-2026-11-30/</link>
+      <pubDate>Mon, 30 Nov 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/agent-app-2026-11-30/</guid>
+      <description>&lt;p&gt;时间窗口：2026-11-27 08:39 – 2026-11-30 08:37（新加坡时间）
+（附：Draw Things 的 Local Code Mobile 公开测试、DeepL Aure v2，以及 Amazon Transcribe Turbo 发布于此前窗口，上次简报未收录，故一并补入。腾讯混元 Hy-MT3 模型族于 11 月 24 日开源，当时亦未收录；本窗口内官方发布了其 GGUF 本地权重。）&lt;/p&gt;
+&lt;p&gt;本期 4 条：Draw Things 将 Local Code Mobile 开放 TestFlight 公测，可在 iPhone 上本地运行 Inkling 2 Mini，并带执行环境；DeepL 发布端到端语音翻译模型 Aure v2，官方称翻译延迟中位数比上一代降低 50%；腾讯混元为 Hy-MT3-30B-A3B 提供官方 GGUF，可在 llama.cpp 本地运行，同系列还有约 1.35 GB 的 1.8B 量化版；Amazon Transcribe Turbo 进入公开预览，为语音智能体增加语义轮次检测和运行时识别提示。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Luna 全双工语音日报（2026-11-29）</title>
       <link>https://fuCking-Life.github.io/post/lumi-2026-11-29/</link>
