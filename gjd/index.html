@@ -179,6 +179,10 @@ footer{color:var(--faint);font-size:12.5px;margin-top:44px;border-top:1px solid 
 .lh-state.s{color:#ff6b6b;} .lh-state.m{color:var(--live);} .lh-state.w{color:var(--live-fg);}
 .lh-why{color:var(--live-mute);font-size:15px;margin-top:6px;max-width:640px;}
 .lh-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--live-mute);}
+.lh-refresh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--live-line);font-size:12.5px;color:var(--live-mute);}
+.lh-refresh b{color:var(--live-fg);font-weight:600;}
+.close-asof{margin:0 0 12px;font-size:13px;color:var(--muted);}
+.close-asof b{color:var(--text);}
 .lh-meta b{color:var(--live-fg);font-family:var(--f-num);font-size:15px;font-weight:600;margin-left:4px;}
 .lh-score{background:var(--live-bg2);border-left:1px solid var(--live-line);padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:6px;}
 .lh-score .k{font-size:13px;color:var(--live-mute);}
@@ -251,6 +255,7 @@ footer{color:var(--faint);font-size:12.5px;margin-top:44px;border-top:1px solid 
     <div class="lh-state w" id="liveState">读取中…</div>
     <div class="lh-why" id="liveWhy"></div>
     <div class="lh-meta" id="liveMeta"></div>
+    <div class="lh-refresh"><span id="liveRefresh"></span><button type="button" class="lh-btn" id="liveNow">立即刷新</button></div>
   </div>
   <div class="lh-score">
     <div class="k" id="liveScoreK">当前分（0–100）</div>
@@ -303,6 +308,7 @@ footer{color:var(--faint);font-size:12.5px;margin-top:44px;border-top:1px solid 
 </main>
 
 <main class="wrap" id="view-close">
+<p class="close-asof" id="closeAsof"></p>
 
 <section id="s-lead" class="lead">
   <div class="lead-main">
@@ -940,11 +946,23 @@ async function lFetch(code){
   return {code:code, date:ds.slice(0,4)+'-'+ds.slice(4,6)+'-'+ds.slice(6), rows:d.data.data,
           name:q[1], price:+q[3], prec:+q[4], pct:+q[32], amountYi:(+q[37])/1e4};
 }
+/* 刷新状态说明：分数只在 5 分钟走完后变，行情每 60 秒刷新——写在页面上，免得被当成「刷新没反应」 */
+function updRefresh(ok){
+  var n=bjNow(), B=DATA.intraday.base, el=document.getElementById('liveRefresh');
+  if(ok) LIVE.fetchedAt=n.clock;
+  var last=LIVE.fetchedAt?'上次取数 <b>'+LIVE.fetchedAt+'</b>':'尚未取到数据';
+  if(!sessionOpen(n)){ el.innerHTML='非交易时段，不自动刷新 · '+last; return; }
+  var done=LIVE.last&&!LIVE.last.stale?LIVE.last.done:0, nxt=done<48?B.slots[done]:null;
+  el.innerHTML='分数每 5 分钟更新一次'+(nxt?'，下一次在 <b>'+hmText(nxt)+'</b> 这根走完后':'')
+    +' · 行情每 60 秒自动刷新 · '+last+(ok===false?'（这次失败，下分钟重试）':'');
+}
 async function liveTick(){
   var B=DATA.intraday.base, P=B.params, n=bjNow(), codes=Object.keys(B.symbols), res;
+  LIVE.tickAt=Date.now();
   document.getElementById('liveClock').textContent='北京时间 '+n.clock;
   try{ res=await Promise.all(codes.map(lFetch)); document.getElementById('liveErr').hidden=true; }
   catch(e){
+    updRefresh(false);
     var el=document.getElementById('liveErr'); el.hidden=false;
     el.textContent='腾讯行情暂时取不到（'+e.message+'），下面显示的是最近一次成功的数据或上一交易日回放。';
     if(!LIVE.last) showReplay(DATA.intraday.recent[0]&&DATA.intraday.recent[0].date, '行情暂不可用 · ');
@@ -954,7 +972,7 @@ async function liveTick(){
   var day=by[B.px_code].date;
   if(day<=B.asof){                                    // 还没有新交易日的数据（开盘前）：回放上一交易日
     LIVE.last={quotes:by, day:day, stale:true};
-    renderLiveTable(by);
+    renderLiveTable(by); updRefresh(true);
     if(!LIVE.replay) showReplay(DATA.intraday.recent[0]&&DATA.intraday.recent[0].date, phaseOf(n)+' · ');
     return;
   }
@@ -972,6 +990,7 @@ async function liveTick(){
   LIVE.last={quotes:by, day:day, tl:tl, breadth:breadth, done:done, stale:false};
   renderLiveTable(by);
   if(!LIVE.replay) renderLiveDay(day, tl, breadth, phaseOf(n)+(n.date===day?'':' · '+day), done===48);
+  updRefresh(true);
 }
 function showReplay(day, prefix){
   var T=day&&DATA.intraday.timelines[day]; if(!T) return;
@@ -1132,7 +1151,7 @@ function buildLive(){
 function startLive(){
   stopLive();
   var tick=function(){ liveTick(); }; tick();
-  LIVE.timer=setInterval(function(){ if(sessionOpen(bjNow())) tick(); else document.getElementById('liveClock').textContent='北京时间 '+bjNow().clock; }, 60000);
+  LIVE.timer=setInterval(function(){ if(sessionOpen(bjNow())) tick(); else { document.getElementById('liveClock').textContent='北京时间 '+bjNow().clock; updRefresh(); } }, 60000);
   document.getElementById('tabDot').className='ldot'+(sessionOpen(bjNow())?' on':'');
 }
 function stopLive(){ if(LIVE.timer) clearInterval(LIVE.timer); LIVE.timer=null; }
@@ -1152,7 +1171,23 @@ function initialView(){
   if(h==='live'||h==='close') return h;
   var n=bjNow(); return (n.dow>=1&&n.dow<=5&&n.hm>='0915'&&n.hm<='1530')?'live':'close';
 }
+/* 切回标签页时立即取一次（浏览器会放慢后台标签页的定时器）；「立即刷新」按钮 5 秒内不重复请求 */
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='visible'&&LIVE.view==='live'&&(!LIVE.tickAt||Date.now()-LIVE.tickAt>20000)) liveTick();
+});
+function bindNow(){
+  var b=document.getElementById('liveNow'); if(!b) return;
+  b.onclick=function(){ if(LIVE.tickAt&&Date.now()-LIVE.tickAt<5000) return; b.textContent='刷新中…'; liveTick().then(function(){ b.textContent='立即刷新'; }); };
+}
+function closeAsof(){
+  var el=document.getElementById('closeAsof'); if(!el) return;
+  var n=bjNow(), d=DATA.updated, wk=n.dow>=1&&n.dow<=5;
+  var txt='盘后数据截至 <b>'+d+'</b> 收盘（交易所当晚公布份额），每个交易日 23:30 和次日 08:45 自动更新。';
+  if(wk&&d<n.date) txt+=n.hm<'2330'?'今天（'+n.date.slice(5)+'）的数据今晚 23:30 之后出来；盘中情况看「盘中实时」。':'今天的数据正在更新，稍后刷新。';
+  el.innerHTML=txt;
+}
 function bindViews(){
+  bindNow(); closeAsof();
   document.querySelectorAll('.views button').forEach(function(b){
     b.onclick=function(){ history.replaceState(null,'','#'+b.dataset.v); setView(b.dataset.v); };
   });
