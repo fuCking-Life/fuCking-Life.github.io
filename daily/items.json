@@ -1,5 +1,207 @@
 [
   {
+    "id": "agent-app-2026-11-30-draw-things-local-code",
+    "date": "2026-11-30",
+    "seq": 1,
+    "source_brief": "agent-app",
+    "title": "Draw Things 将 Local Code Mobile 开放 TestFlight 公测：可在 iPhone 上本地运行 Inkling 2 Mini，并带执行环境",
+    "summary": "Draw Things 把 Local Code Mobile 提前开放 TestFlight 公测，可在 iPhone 上以约 14 GiB 的 3-bit S 量化本地运行 Inkling 2 Mini，并带执行环境、可持久化的 KV 缓存和浏览器工具；这是应用公测不是新发布的基础模型，作者没有安装或实测，也没有复核官方演示耗时。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "不必等模型小到 5 GB 才开始做 iOS 智能体。更可迁移的路径是：先把执行环境、工具和会话状态做完整，手机可以先当前端；一旦出现智力达标、又能做权重流式加载的开源模型，再把同一套 Python/Node、浏览器和持久 KV 搬回端上。约 14 GiB 的权重配 2.3 GiB 暂存，说明 iPhone 上跑 MoE 的关键往往是流式加载和关掉应用后不必重做 prefill，而不是把整份权重复制进内存。同时也要正视速度：官方自己的填表例子跑了约 3 小时。端侧 Agent 必须把「任务能跑完」和「用户愿意等」分开设计，长任务要可中断、可恢复、可在后台继续，并给出明确进度。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "iOS",
+      "个人 Agent",
+      "苹果生态"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "端侧 Agent",
+      "iOS",
+      "Inkling",
+      "本地推理"
+    ],
+    "source": {
+      "name": "Draw Things",
+      "handle": "@drawthingsapp",
+      "identity": "Draw Things 官方发布说明（作者 Liu Liu，@liuliu；维护 Draw Things 与 Local Code，曾在 Snapchat 从事 iOS 应用，并参与创办 Facebook Videos）；@drawthingsapp（Draw Things 官方账号）；@localcodeapp（Local Code 官方账号）"
+    },
+    "links": [
+      {
+        "label": "官方发布说明",
+        "url": "https://releases.drawthings.ai/p/inkling-2-mini-on-an-iphone-announcing"
+      },
+      {
+        "label": "TestFlight",
+        "url": "https://testflight.apple.com/join/X1RyBj9q"
+      },
+      {
+        "label": "官方帖 @drawthingsapp",
+        "url": "https://x.com/drawthingsapp/status/2125417474271375696"
+      },
+      {
+        "label": "官方演示 @localcodeapp",
+        "url": "https://x.com/localcodeapp/status/2125763999413489825"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-11-30/",
+    "posted_at": "2026-11-25"
+  },
+  {
+    "id": "agent-app-2026-11-30-deepl-aure-v2",
+    "date": "2026-11-30",
+    "seq": 2,
+    "source_brief": "agent-app",
+    "title": "DeepL 发布端到端语音翻译模型 Aure v2，官方称翻译延迟中位数比上一代降低 50%",
+    "summary": "DeepL 于 11 月 26 日在东京首届 Unmute Summit 上发布端到端语音翻译模型 Aure v2，官方称翻译延迟中位数比上一代降低 50%，并已即时提供给 DeepL Voice 客户；这些数字来自官方内部基准，且这是云端语音产品，不是可在手机上本地运行的端侧模型。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "实时语音翻译的体感，往往先败在「该不该开口」，而不是再堆一个识别分数。若要在端云语音助手里做同传或双语通话，应把开始输出的时机写成可优化目标，而不是等整句结束再级联转写、翻译和合成。端上可以用较小的模型先判断是否已听到足够上下文，再向云端请求生成；官方数字来自内部评测，接入前要用自己的语对、口音和噪声条件复测延迟和误译。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音 Agent",
+      "端到端语音"
+    ],
+    "types": [
+      "模型发布",
+      "产品发布"
+    ],
+    "tags": [
+      "语音助手",
+      "语音到语音",
+      "实时翻译",
+      "延迟"
+    ],
+    "source": {
+      "name": "DeepL",
+      "handle": "",
+      "identity": "DeepL 官方新闻稿；文中引用创始人兼 CEO Jarek Kutylowski，以及首席技术官 Sebastian Enderlein"
+    },
+    "links": [
+      {
+        "label": "官方新闻稿",
+        "url": "https://www.deepl.com/en/press-release/aure-v2"
+      },
+      {
+        "label": "Aure 产品页",
+        "url": "https://www.deepl.com/en/products/voice/aure"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-11-30/",
+    "posted_at": "2026-11-26"
+  },
+  {
+    "id": "agent-app-2026-11-30-hy-mt3-gguf",
+    "date": "2026-11-30",
+    "seq": 3,
+    "source_brief": "agent-app",
+    "title": "腾讯混元为 Hy-MT3-30B-A3B 提供官方 GGUF，可在 llama.cpp 本地运行；同系列还有约 1.35 GB 的 1.8B 量化版",
+    "summary": "腾讯混元为 Hy-MT3-30B-A3B 提供官方 GGUF，可在 llama.cpp 本地运行，同系列 1.8B 的 Q4_K_M 约 1.35 GB；该模型族覆盖 102 种语言，官方评测未经复现，30B 的 GGUF 不是手机可以轻松放下的体积。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "若要在 iOS 助手里做离线或隐私优先的翻译，应优先评估 1.8B（约 1.35–1.91 GB），而不是 13 GB 起的 30B-A3B。102 种语言，以及术语、格式和分隔符约束，对端上选词翻译和离线兜底很有用；但 8K 上下文和官方对比都是通用翻译评测，不代表口语、噪声或实时语音。更稳妥的分层是：1.8B 放在手机上做离线回退，30B 放到家用 Mac 或云端。官方数字未独立复核，接入前应用自己的语对复测。"
+    },
+    "relevance": 4,
+    "domains": [
+      "端侧",
+      "开源",
+      "大模型"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "本地翻译",
+      "小模型",
+      "GGUF",
+      "开源"
+    ],
+    "source": {
+      "name": "腾讯混元",
+      "handle": "@TencentHunyuan",
+      "identity": "腾讯混元官方账号，简介写明是腾讯的基础模型，覆盖文本、图像、视频和 3D；@TencentAI_News（腾讯全球 AI 新闻与开发者资源官方账号）；Hugging Face 模型卡与技术报告"
+    },
+    "links": [
+      {
+        "label": "官方帖 @TencentHunyuan（GGUF）",
+        "url": "https://x.com/TencentHunyuan/status/2126261924803535020"
+      },
+      {
+        "label": "开源公告 @TencentHunyuan",
+        "url": "https://x.com/TencentHunyuan/status/2125170622049485093"
+      },
+      {
+        "label": "官方帖 @TencentAI_News",
+        "url": "https://x.com/TencentAI_News/status/2125177755943960580"
+      },
+      {
+        "label": "30B GGUF 权重",
+        "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B-GGUF"
+      },
+      {
+        "label": "1.8B GGUF 权重",
+        "url": "https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF"
+      },
+      {
+        "label": "技术报告",
+        "url": "https://arxiv.org/abs/2611.27673"
+      },
+      {
+        "label": "GitHub 仓库",
+        "url": "https://github.com/Tencent-Hunyuan/Hy-MT3"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-11-30/",
+    "posted_at": "2026-11-27"
+  },
+  {
+    "id": "agent-app-2026-11-30-transcribe-turbo",
+    "date": "2026-11-30",
+    "seq": 4,
+    "source_brief": "agent-app",
+    "title": "Amazon Transcribe Turbo 进入公开预览，为语音智能体增加语义轮次检测和运行时识别提示",
+    "summary": "AWS 宣布 Amazon Transcribe Turbo 已在美国东部（俄亥俄）对批处理和流式转录开放公开预览，并为英语流式语音智能体新增语义轮次检测和运行时识别提示；这是云端语音识别服务，准确率和时延数字均来自 AWS 公告，未经独立复测。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "语音助手抢话或接得太慢，常常是因为用静音超时来切轮，而不是模型不够大。可迁移的是：用语义和韵律判断是否说完，并把当前轮的菜单项、人名和实体类型动态送给识别器。端上的小模型或系统语音识别也可以先做一层「短答立刻切、长句不要切断」的启发式，再把难例交给云端。官方的 615 毫秒、5% 打断率和 87%→97% 来自其英语客服数据，预览仅在俄亥俄且用于测试，进入生产前要在自己的口音和场景里复测。"
+    },
+    "relevance": 4,
+    "domains": [
+      "语音 Agent",
+      "语音识别 ASR",
+      "打断与轮次"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "语音助手",
+      "语音识别",
+      "轮次切换",
+      "云服务"
+    ],
+    "source": {
+      "name": "AWS",
+      "handle": "",
+      "identity": "AWS 官方 What's New"
+    },
+    "links": [
+      {
+        "label": "AWS 官方 What's New",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/transcribe-turbo-preview/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-11-30/",
+    "posted_at": "2026-11-25"
+  },
+  {
     "id": "lumi-2026-11-29-fluidaudio-streaming-asr",
     "date": "2026-11-29",
     "seq": 1,
