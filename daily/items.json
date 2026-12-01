@@ -52,6 +52,53 @@
     "posted_at": "2026-11-30"
   },
   {
+    "id": "lumi-2026-12-01-aa-mobile-lfm3",
+    "date": "2026-12-01",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "Artificial Analysis 更新手机端推理榜：iPhone 18 Pro 入列，LFM3-1.7B 成为 phone-scale 智力第一",
+    "summary": "Artificial Analysis 给手机推理榜补上了 iPhone 18 Pro、Pixel 11 Pro 以及 12 个新模型，官方帖称 LFM3-1.7B 成为新的 phone-scale 智力第一，平均分 69，在 iPhone 18 Pro 上短提示速度 80 tok/s、占用 1.5 GB 内存；这些是 llama.cpp 路径上的数字，不是 Core ML / ANE，作者没有复测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "选端上意图 / 工具调用小模型时，优先看能进约 8 GB 可用内存、并带 BFCL 这类函数调用子集的手机榜，而不是只看桌面或云端总分。LFM3-1.7B、MiniCPM5-1B、Ling 3.0 Tiny、Bonsai 2 2B 和 LFM2.5-1.2B-Thinking 值得列为候选，但必须在目标 iPhone 上用 Core ML 或 MLX 再跑一遍：这张榜是 llama.cpp 4-bit，路由和内存与 ANE 不同。评测集应加上导航常用的短指令、槽位和 App 工具调用，不要只信 1024+256 token 的端到端生成时间；车载回复通常更短，首 token 和工具发出时间更关键。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "iOS",
+      "评测与榜单"
+    ],
+    "types": [
+      "评测结果"
+    ],
+    "tags": [
+      "端上小模型",
+      "端上语音",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "Liquid AI",
+      "handle": "@liquidai",
+      "identity": "@liquidai  Liquid AI，端侧小模型公司；本条是它引用 @ArtificialAnlys 的官方更新帖。我另外打开了 Artificial Analysis 的手机推理页，核对了评测范围和方法说明；榜单本身是交互图表，页面正文里没有给出完整名次表，下面的具体分数只来自这条官方原帖。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/ArtificialAnlys/status/2127454247935762661"
+      },
+      {
+        "label": "转发",
+        "url": "https://x.com/liquidai/status/2127454682649862642"
+      },
+      {
+        "label": "榜单",
+        "url": "https://artificialanalysis.ai/hardware-inference-stack/mobile-phones"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-01/",
+    "posted_at": "2026-12-01"
+  },
+  {
     "id": "agent-app-2026-12-01-ai2-olmicro",
     "date": "2026-12-01",
     "seq": 2,
@@ -107,6 +154,44 @@
     ],
     "archive_url": "/post/agent-app-2026-12-01/",
     "posted_at": "2026-11-30"
+  },
+  {
+    "id": "lumi-2026-12-01-pipecat-assemblyai-manual",
+    "date": "2026-12-01",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "Pipecat：AssemblyAI 默认改走 manual 模式，由本机 VAD 结束每一轮",
+    "summary": "Pipecat 合入 #6996，为 AssemblyAISTTService 增加 mode=manual，关掉服务端话轮检测、只认客户端 ForceEndpoint，避免一句被拆成多个 final；后续在 vad_force_turn_endpoint=True 且未显式指定 mode 时对支持的模型自动启用。这是云端 STT 插件改动，不是端上 VAD 模型本身。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "Luna 的级联里，结束话轮的权利应只放在一层：端上 VAD / end-of-turn，而不是再让流式 ASR 用很短的静音自己切句。电话号码、路名门牌、连说的几个途经点，中间常有短停顿；若 ASR 先切成多个 final，意图和槽位会碎掉。若云端兜底 ASR 仍自带 endpoint，应像这次一样改成“只认客户端 ForceEndpoint”，并覆盖空 final、过短尾包这两类边界。回归用例至少包括：带连字符的长号码、短停顿后继续说、以及 VAD 停了但其实没说话。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音 Agent",
+      "打断与轮次"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "话轮控制",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "pipecat-ai/pipecat",
+      "handle": "",
+      "identity": "pipecat-ai/pipecat  开源实时语音 agent 框架；本窗口没有对应的 X 原帖，内容来自我读取的 PR #6996 说明和后续讨论。"
+    },
+    "links": [
+      {
+        "label": "代码",
+        "url": "https://github.com/pipecat-ai/pipecat/pull/6996"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-01/",
+    "posted_at": "2026-12-01"
   },
   {
     "id": "agent-app-2026-12-01-inkling-pi-adapter",
@@ -165,6 +250,53 @@
     "posted_at": "2026-11-30"
   },
   {
+    "id": "lumi-2026-12-01-mlx-audio-v069",
+    "date": "2026-12-01",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "mlx-audio v0.6.9：Moonshine 解码与下一步重叠，并修复流式卷积状态错位",
+    "summary": "mlx-audio v0.6.9 让 Moonshine 解码与下一步重叠，并修复 StreamingCausalConv1d 在分块不齐时的状态错位；作者自报数字来自 M4 Pro 上的离线 generate()，不是 iPhone，也不是流式首包，mlx-audio-swift 本窗口没有新提交，作者没有在 iPhone 上复测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "若端上 ASR 用 MLX，解码循环应把“组下一步”和“读出当前 token”重叠起来，而不是每步都同步等待；但要以 iPhone 上的流式首字延迟为准，不要直接搬 M4 Pro 的离线 `generate()` 数字。流式卷积必须在任意分块边界上保持状态，不能假定输入总是对齐步长——车载音频回调长度经常不整齐。导航播报常常标点很少、句子却很长（路况、多步提醒），若用 Kokoro 一类 TTS，应显式按句或按长度切开，而不是截断。Swift 封装要单独跟版本，不能假定 Python 包升到 0.6.9 就等于 iOS 侧已修好。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "语音识别 ASR",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "产品发布"
+    ],
+    "tags": [
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "mlx-audio",
+      "handle": "",
+      "identity": "Neywa-Labs/mlx-audio  Apple Silicon 上的 MLX 语音库（@lllucas / Lucas Newman 参与维护）；本窗口没有对应的 X 原帖，内容来自我读取的 v0.6.9 发布说明，以及 PR #1248、#1245。"
+    },
+    "links": [
+      {
+        "label": "v0.6.9",
+        "url": "https://github.com/Neywa-Labs/mlx-audio/releases/tag/v0.6.9"
+      },
+      {
+        "label": "Moonshine",
+        "url": "https://github.com/Neywa-Labs/mlx-audio/pull/1248"
+      },
+      {
+        "label": "流式卷积",
+        "url": "https://github.com/Neywa-Labs/mlx-audio/pull/1245"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-01/",
+    "posted_at": "2026-12-01"
+  },
+  {
     "id": "agent-app-2026-12-01-apple-siri-ai-news",
     "date": "2026-12-01",
     "seq": 4,
@@ -202,6 +334,106 @@
       }
     ],
     "archive_url": "/post/agent-app-2026-12-01/",
+    "posted_at": "2026-11-30"
+  },
+  {
+    "id": "lumi-2026-12-01-audiocpp-v097",
+    "date": "2026-12-01",
+    "seq": 4,
+    "source_brief": "lumi",
+    "title": "audio.cpp v0.9.7 正式发布：可选的全双工输出打断进入发行版；发版后修复长静音把 Parakeet 转写成空",
+    "summary": "audio.cpp v0.9.7 把此前已合入的可选全双工输出打断等改动收进发行版；发版后主分支又合入 #1465，修复 Parakeet 在含长静音的文件上转写出空白，该修复尚不在 v0.9.7 标签里。作者只读了说明和测试描述，没有在 Apple 设备上复测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "若跟踪 audio.cpp，先升到 v0.9.7 做一次回归，再单独跟 #1465：车里录音常有数秒安静（看路、等导航提示），流式 ASR 不应把长静音后的话转成空结果。全双工打断不要把“停播”做成取消整次推理——应像这里一样，丢掉未播放的音频，同时继续听，恢复时接着说而不是重放已弃片段。播放光标、队列清理和推理必须串行，并在 iPhone 上用“刚开口播报就被司机打断、再接着回答”做用例。新的 TTS / ASR 包大多不是中文车载主路径，不要因为进了发行版就直接换上；ANE 说话头像也不是导航 App 的优先事项。"
+    },
+    "relevance": 4,
+    "domains": [
+      "端侧",
+      "全双工",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "产品发布"
+    ],
+    "tags": [
+      "端上语音",
+      "话轮控制",
+      "开源发布"
+    ],
+    "source": {
+      "name": "audio.cpp",
+      "handle": "",
+      "identity": "0xShug0/audio.cpp  ggml 本地音频推理；本窗口没有对应的 X 原帖，内容来自我读取的 v0.9.7 发布说明、#1408 说明，以及发版后合入的 #1465 提交说明。"
+    },
+    "links": [
+      {
+        "label": "v0.9.7",
+        "url": "https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.7"
+      },
+      {
+        "label": "打断 API",
+        "url": "https://github.com/0xShug0/audio.cpp/pull/1408"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/0xShug0/audio.cpp/commit/d124868b89b98fd4d835d63e899bc6130f2ffd3d"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-01/",
+    "posted_at": "2026-12-01"
+  },
+  {
+    "id": "lumi-2026-12-01-sophon-4b-compare",
+    "date": "2026-12-01",
+    "seq": 5,
+    "source_brief": "lumi",
+    "title": "Sophon-Realtime-4B 公布与 Haru-4B、PersonaPlex-7B、Moshi 的同题口语对比",
+    "summary": "Sophon-Realtime 作者公布与 Haru-4B、PersonaPlex-7B、Moshi 的同题口语对比，Sophon-Realtime-4B 在多项口语和话轮任务上自报领先；这些是作者用自己的管线做的对比，不是 iPhone 端侧数字，作者没有复测，也没有观看那条 75 秒视频。昨天日报已写过：4B 不调工具。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "仍不要把 4B 全双工基座直接放进导航 App：它不调工具，数字来自 GPU 服务端，而且是作者用自己的管线做的对比。可立刻借用的是评测设计：每个问题单独开一轮、等开场白结束再提问、用“安静 4 秒”截取回答，并单独看话轮四任务，而不是只看知识题。中文车载还要把“参考音色/角色卡是否把模型锁进错误语言”写成回归，避免英语参考音导致中文指令被用英语回，或反过来。若以后用云端全双工做兜底，优先核对工具调用是否可用，以及中文开放题和话轮分，而不是只看 Big Bench Audio 的英语推理准确率。"
+    },
+    "relevance": 4,
+    "domains": [
+      "全双工",
+      "语音 Agent",
+      "评测与榜单"
+    ],
+    "types": [
+      "评测结果",
+      "论文"
+    ],
+    "tags": [
+      "前沿语音模型",
+      "话轮控制",
+      "论文"
+    ],
+    "source": {
+      "name": "BK Jin",
+      "handle": "@BKJinAI",
+      "identity": "@BKJinAI  BK Jin，Adventists AI，Sophon-Realtime 作者"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/BKJinAI/status/2127410199644520743"
+      },
+      {
+        "label": "演示题",
+        "url": "https://x.com/BKJinAI/status/2127553159426138454"
+      },
+      {
+        "label": "说明",
+        "url": "https://github.com/adventists-ai/sophon-realtime/blob/main/bench/compare_4b/README.md"
+      },
+      {
+        "label": "评测页",
+        "url": "https://www.adventists.ai/research/sophon-4b-compare/"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-01/",
     "posted_at": "2026-11-30"
   },
   {
