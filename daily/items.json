@@ -1,5 +1,210 @@
 [
   {
+    "id": "agent-app-2026-12-01-tencent-chatterfly",
+    "date": "2026-12-01",
+    "seq": 1,
+    "source_brief": "agent-app",
+    "title": "腾讯发布跨平台语音助手 Chatterfly：把口述整理成稿，并可在输入时直接下指令执行",
+    "summary": "腾讯在 11 月 30 日发布跨平台语音助手 Chatterfly，官网和第一财经都写明已覆盖 macOS、Windows、iOS 和 Android，可把口述整理成稿并在输入时下指令执行；作者没有安装或实测，官网和报道都没有把它写成可在手机上完全离线运行的端侧模型。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "语音助手不必做成又一个只能在自己窗口里聊天的应用。更可迁移的是「跟着用户跨应用」：听写和下指令用不同的唤起方式分开，避免在微信或邮件里分不清这句话是说给对方还是说给模型。端上可以先做低延迟的人声检测、可选声纹隔离和个人词库，把整理成稿、翻译和联网执行放到云端。同时要正视「说完再出字」的取舍——长录音必须给明确的进行中反馈，否则用户会担心什么也没录上。这是云端语音产品，不要写成 iPhone 本地语音模型。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音 Agent",
+      "iOS",
+      "个人 Agent"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "语音助手",
+      "iOS",
+      "输入即执行",
+      "跨平台"
+    ],
+    "source": {
+      "name": "腾讯 Chatterfly",
+      "handle": "",
+      "identity": "腾讯 Chatterfly 官网；第一财经；36氪对产品负责人肖进的采访；TechNode"
+    },
+    "links": [
+      {
+        "label": "官网",
+        "url": "https://chatterfly.tencent.com/"
+      },
+      {
+        "label": "第一财经",
+        "url": "https://www.yicai.com/news/103459684.html"
+      },
+      {
+        "label": "36氪采访",
+        "url": "https://eu.36kr.com/zh/p/4092456360837892"
+      },
+      {
+        "label": "TechNode",
+        "url": "https://technode.com/2026/11/30/tencent-launches-chatterfly-voice-assistant-for-writing-and-editing/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-01/",
+    "posted_at": "2026-11-30"
+  },
+  {
+    "id": "agent-app-2026-12-01-ai2-olmicro",
+    "date": "2026-12-01",
+    "seq": 2,
+    "source_brief": "agent-app",
+    "title": "Ai2 开源 Olmicro：五款 275M–2.7B 的混合架构小模型，官方称 64K 上下文下可显著降低缓存占用",
+    "summary": "Ai2 于 11 月 30 日宣布开源 Olmicro，一套 275M 到 2.7B 的五档混合架构基础模型，官方估计 2.7B 在 65,536 个 token 时只需约 1.55 GiB 的上下文内存；这些都是未经指令微调的基座模型，官方没有提供 iOS 或 iPhone 运行时，分数和内存数字均来自官方材料，作者没有复现。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "端侧真正吃紧的，往往是长上下文的 KV 缓存，而不只是参数量。Olmicro 把五分之四的层改成大小固定的循环状态，使 2.7B 在 64K 上的上下文内存估计只有约 1.55 GiB。做 iOS 助手时，275M 到 1.4B 更适合先做端上草稿、路由或短工具规划，2.7B 可以放在内存更大的设备或家用 Mac。它们是基座模型，要先做面向对话和语音场景的后训练，不能直接当助手用。官方对比面向消费级 GPU 和笔记本，不是 iPhone 实测；接入前应用自己的上下文长度和后台内存预算复测。"
+    },
+    "relevance": 5,
+    "domains": [
+      "大模型",
+      "开源",
+      "端侧"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "小模型",
+      "混合架构",
+      "长上下文",
+      "开源"
+    ],
+    "source": {
+      "name": "Ai2",
+      "handle": "@allen_ai",
+      "identity": "@allen_ai（Ai2 / Allen Institute for AI 官方账号）；Ai2 官方博客与技术报告；Hugging Face 模型卡"
+    },
+    "links": [
+      {
+        "label": "官方帖 @allen_ai",
+        "url": "https://x.com/allen_ai/status/2127440274473292054"
+      },
+      {
+        "label": "官方博客",
+        "url": "https://allenai.org/blog/olmicro"
+      },
+      {
+        "label": "技术报告",
+        "url": "https://allenai.org/papers/olmicro"
+      },
+      {
+        "label": "2.7B 模型卡",
+        "url": "https://huggingface.co/allenai/olmicro-2.7b-base"
+      },
+      {
+        "label": "训练代码",
+        "url": "https://github.com/allenai/olmicro"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-01/",
+    "posted_at": "2026-11-30"
+  },
+  {
+    "id": "agent-app-2026-12-01-inkling-pi-adapter",
+    "date": "2026-12-01",
+    "seq": 3,
+    "source_brief": "agent-app",
+    "title": "Hugging Face 发布 Inkling-2-Mini 的 Pi 适配器，官方称同样分数可从 60 分钟降到 25 分钟",
+    "summary": "Hugging Face 发布挂在 Inkling-2-Mini 上的 Pi 适配器，官方称在 Terminal-Bench 2.1 上适配器在 25 分钟时就达到基座模型 60 分钟时的分数，1 小时时限下 avg@3 从 44.2% 升到 56.9%；这些评测在 Pi 和 vLLM 上进行，GGUF 尚未用 llama.cpp 复评，也不是面向 Local Code Mobile 的发布，作者没有在手机上验证。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "在固定时限里，少调用工具、少生成无效 token，往往比再换一个更大的模型更划算。官方自己也写，时间充足时两者解题数量差不多，收益主要是效率。若要在端上继续用 Inkling 2 Mini 这类已经能在 iPhone 上跑的模型，应优先评估「为你自己的工具循环单独做一层 LoRA」，而不是指望通用权重自动变快。这组数字来自 Pi 套件和 vLLM 上的服务端评测，GGUF 尚未用 llama.cpp 复测，更不能直接当成 iPhone 或 Local Code Mobile 的速度。"
+    },
+    "relevance": 4,
+    "domains": [
+      "Agent 架构",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "评测结果"
+    ],
+    "tags": [
+      "智能体效率",
+      "Inkling",
+      "强化学习",
+      "本地推理"
+    ],
+    "source": {
+      "name": "Clem Delangue",
+      "handle": "@ClementDelangue",
+      "identity": "@ClementDelangue（Clem Delangue，Hugging Face 联合创始人兼 CEO）；Hugging Face 模型卡。官方帖中向 @yb2698 致谢"
+    },
+    "links": [
+      {
+        "label": "官方帖 @ClementDelangue",
+        "url": "https://x.com/ClementDelangue/status/2127438618348146891"
+      },
+      {
+        "label": "模型卡",
+        "url": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted"
+      },
+      {
+        "label": "GGUF 权重",
+        "url": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted-GGUF"
+      },
+      {
+        "label": "UltraTerminals 数据集",
+        "url": "https://huggingface.co/datasets/harness-hub/UltraTerminals"
+      },
+      {
+        "label": "方法说明",
+        "url": "https://huggingface.co/blog/harness-adapters-at-scale"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-01/",
+    "posted_at": "2026-11-30"
+  },
+  {
+    "id": "agent-app-2026-12-01-apple-siri-ai-news",
+    "date": "2026-12-01",
+    "seq": 4,
+    "source_brief": "agent-app",
+    "title": "苹果与多家新闻机构达成合作，Siri AI 回答将引用其报道并附上原文链接",
+    "summary": "苹果在 11 月 30 日宣布与多家新闻机构达成合作，以便在 Siri AI 的回答中使用其新闻内容并附上原文链接；Siri AI 仍是测试版，依赖服务端模型并受每日用量限制，在欧盟的 iOS、iPadOS 和 watchOS 上暂不可用，作者没有在自己的设备上验证这些引用是否已经生效。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "Siri 要回答「今天发生了什么」，关键往往不是再把端上模型做大，而是有许可的、可引用的实时消息源，并且能点进出版方页面。对做 iOS 语音助手的人来说，新闻类问题应优先走带引用的云端检索，把个人上下文、屏幕内容和系统操作留在端上或私有通路。官方已写明：Siri AI 仍在测试，依赖服务端模型并受每日用量限制，欧盟的 iPhone、iPad 和 Apple Watch 上暂不可用。不要把它写成完全在设备上完成的新闻问答。"
+    },
+    "relevance": 4,
+    "domains": [
+      "语音 Agent",
+      "苹果生态",
+      "iOS"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "Siri",
+      "语音助手",
+      "Apple Intelligence",
+      "新闻许可"
+    ],
+    "source": {
+      "name": "Apple Newsroom",
+      "handle": "",
+      "identity": "Apple Newsroom（苹果官方新闻稿）"
+    },
+    "links": [
+      {
+        "label": "苹果官方新闻稿",
+        "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-01/",
+    "posted_at": "2026-11-30"
+  },
+  {
     "id": "agent-app-2026-11-30-draw-things-local-code",
     "date": "2026-11-30",
     "seq": 1,
