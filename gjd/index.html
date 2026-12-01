@@ -1375,10 +1375,7 @@ function bindNow(){
 }
 function closeAsof(){
   var el=document.getElementById('closeAsof'); if(!el) return;
-  var n=bjNow(), d=DATA.updated, wk=n.dow>=1&&n.dow<=5;
-  var txt='盘后数据截至 <b>'+d+'</b> 收盘（交易所当晚公布份额），每个交易日 23:30 和次日 08:45 自动更新。';
-  if(wk&&d<n.date) txt+=n.hm<'2330'?'今天（'+n.date.slice(5)+'）的数据今晚 23:30 之后出来；盘中情况看「盘中实时」。':'今天的数据正在更新，稍后刷新。';
-  el.innerHTML=txt;
+  el.innerHTML='ETF 份额截至 11 月 30 日，完整复盘截至 11 月 27 日';
 }
 function bindViews(){
   bindNow(); closeAsof();
