@@ -5,8 +5,15 @@
     <link>https://fuCking-Life.github.io/categories/agent-学习笔记/</link>
     <description>Agent 学习笔记 栏目的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 29 Nov 2026 17:30:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/categories/agent-学习笔记/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Agent 学习笔记（2026-12-01）：s11 后台任务与 s12 定时调度</title>
+      <link>https://fuCking-Life.github.io/post/learn-agent-2026-12-01/</link>
+      <pubDate>Tue, 01 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/learn-agent-2026-12-01/</guid>
+      <description>&lt;p&gt;前面 s01–s10 的 agent 都有两个共同前提：&lt;strong&gt;同步&lt;/strong&gt;（慢命令卡死整轮循环）和&lt;strong&gt;被动&lt;/strong&gt;（人不说话它永远静止）。今天学完并实测了 &lt;code&gt;learn-claude-code&lt;/code&gt; 的 &lt;strong&gt;s11 后台任务&lt;/strong&gt;与 &lt;strong&gt;s12 定时调度&lt;/strong&gt;，把这两条前提逐个拆开，也亲眼抓出了教学版与生产级设计之间的关键缝隙。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Agent 学习笔记（2026-11-29）：s10 任务系统——两阶段构图、崩溃死锁与状态机越权篡改</title>
       <link>https://fuCking-Life.github.io/post/learn-agent-2026-11-29-s10/</link>

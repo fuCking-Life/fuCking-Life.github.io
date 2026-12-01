@@ -1,9 +1,9 @@
 {
  "review_due": {
-  "date": "2026-11-30",
-  "recall": 22,
-  "transfer": 8,
-  "think": 7
+  "date": "2026-12-02",
+  "recall": 41,
+  "transfer": 9,
+  "think": 8
  },
  "days": {
   "2026-11-19": {
@@ -278,6 +278,22 @@
     "transfer": 0,
     "think": 0
    }
+  },
+  "2026-12-01": {
+   "done": [
+    "20261204-1",
+    "20261204-2",
+    "20261204-3",
+    "20261204-5"
+   ],
+   "summary": "学完并实测 s11 后台任务与 s12 定时调度：拆清被动收集竞态、生命周期监控、双线程防重入、非主线程自动拒审与共享历史隐患（仅余旋钮 15 思考题回家补完）",
+   "points": [
+    "s11 后台任务靠显式 run_in_background + 占位 tool_result + 下一轮 <task_notification> 被动收集，实测暴露两大盲区：无主动唤醒导致收尾后结果滞留（且比最后一次调用早 1.39s 跑完仍错过）、PostToolUse 在占位符即触发看不到最终输出",
+    "仅在 agent_loop 退出前补查队列解决不了异步并发的同步依赖，可用方案须补齐显式生命周期工具（status/wait/read_output/kill + 输出落盘）与完成主动唤醒",
+    "s12 拆「看表员 + 派活员」双线程解耦对表与耗时模型调用，用 last_fired + pending_delivery 防重入、非阻塞 agent_lock 避让前台对话、非主线程自动拒绝需人工确认的危险命令（实测拦下 rm temp_old.txt）",
+    "s12 实测暴露过早 ack（第 1 次模型返回即从 .scheduled_tasks.json 删任务）与共享 session_history（定时巡检冲胀并稀释主对话），定时轮次应改用独立短会话 + 外部状态文件 + 异常通知"
+   ],
+   "note": "/post/learn-agent-2026-12-01/"
   }
  }
 }

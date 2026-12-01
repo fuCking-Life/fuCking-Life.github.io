@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 学习笔记（2026-12-01）：s11 后台任务与 s12 定时调度 · Fucking Life</title>
+<meta name="description" content="前面 s01–s10 的 agent 都有两个共同前提： 同步 （慢命令卡死整轮循环）和 被动 （人不说话它永远静止）。今天学完并实测了 learn-claude-code 的 s11 后台任务 与 s12 定时调度 ，把这两条前提逐个拆开，也亲眼抓出了教学版与生产级设计之间的关键缝隙。">
+<link rel="canonical" href="https://fuCking-Life.github.io/post/learn-agent-2026-12-01/">
+<meta property="og:title" content="Agent 学习笔记（2026-12-01）：s11 后台任务与 s12 定时调度">
+<meta property="og:description" content="前面 s01–s10 的 agent 都有两个共同前提： 同步 （慢命令卡死整轮循环）和 被动 （人不说话它永远静止）。今天学完并实测了 learn-claude-code 的 s11 后台任务 与 s12 定时调度 ，把这两条前提逐个拆开，也亲眼抓出了教学版与生产级设计之间的关键缝隙。">
+<meta property="og:url" content="https://fuCking-Life.github.io/post/learn-agent-2026-12-01/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fucking Life">
+<link rel="alternate" type="application/rss+xml" href="/index.xml" title="Fucking Life">
+<link rel="icon" href="/favicons/favicon.ico">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=83f9b8f293">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Fucking<span>·</span>Life</a><nav class="nav" aria-label="栏目"><a href="/">首页</a><a href="/daily/">日报</a><a href="/categories/每日交易资讯/">交易资讯</a><a class="on" aria-current="page" href="/categories/agent-学习笔记/">学习笔记</a><a href="/gjd/">追踪国家队</a><a href="/learn/">学习进度</a><a href="/post/">归档</a></nav><button type="button" class="theme-btn" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></div></header>
+<main class="wrap">
+<header class="post-head"><div class="crumb"><a href="/categories/agent-学习笔记/" style="color:var(--c-learn)">Agent 学习笔记</a> · <time datetime="2026-12-01T08:00:00+08:00">2026-12-01</time></div><h1>s11 后台任务与 s12 定时调度</h1><div class="post-meta"><span>约 4 分钟</span><a class="tag" href="/tags/learn-claude-code/">#learn-claude-code</a><a class="tag" href="/tags/后台任务/">#后台任务</a><a class="tag" href="/tags/定时调度/">#定时调度</a><a class="tag" href="/tags/上下文管理/">#上下文管理</a></div></header>
+<article class="prose" style="--col:var(--c-learn)">
+<p>前面 s01–s10 的 agent 都有两个共同前提：<strong>同步</strong>（慢命令卡死整轮循环）和<strong>被动</strong>（人不说话它永远静止）。今天学完并实测了 <code>learn-claude-code</code> 的 <strong>s11 后台任务</strong>与 <strong>s12 定时调度</strong>，把这两条前提逐个拆开，也亲眼抓出了教学版与生产级设计之间的关键缝隙。</p>
+<h2 id="课程版-vs-业界全景省掉了哪些关键机制">课程版 vs 业界全景：省掉了哪些关键机制？</h2>
+<ul><li><p><strong>s11（后台任务）</strong>：给 <code>bash</code> 加显式参数 <code>run_in_background=true</code>，主线程先跑 <code>PreToolUse</code> 再起后台线程 &#43; 独立进程组（用于退出清理，<strong>不是沙箱</strong>），主循环立刻拿到占位 <code>tool_result</code> 继续干别的；后台跑完把前 500 字摘要放进内存 <code>_ready</code> 队列，等下一次 <code>agent_loop</code> 调模型前再以 <code>&lt;task_notification&gt;</code> 被动注入。</p><ul><li><p><strong>业界省掉的关键机制</strong>：显式后台生命周期控制（如 <a href="https://code.claude.com/docs">Claude Code</a> 的输出落盘、状态查询、终止与 <code>Ctrl&#43;B</code> 切后台）、后台完成后的主动唤醒，以及跨服务异步句柄（<a href="https://modelcontextprotocol.io">MCP Async Tasks</a>、<a href="https://platform.openai.com/docs/guides/background">OpenAI Responses Background Mode</a>）。</p></li></ul></li><li><p><strong>s12（定时调度）</strong>：独立基于 s04 构建（未合并 s11），提供 <code>schedule_cron / list_crons / cancel_cron</code>，支持原子写盘 <code>.scheduled_tasks.json</code>；拆成「看表员」（1s 扫表投队列）和「派活员」（0.2s 试探非阻塞锁，空闲时跑一轮 <code>[Scheduled]</code>）两个后台线程，并用「非主线程自动拒绝交互审批」兜住无人值守安全。</p><ul><li><p><strong>业界省掉的关键机制</strong>：脱离本地进程的持久调度与错过补跑（Claude Code 云端 <code>/schedule</code>、<a href="https://docs.temporal.io/workflows#schedules">Temporal Schedules</a>）、定时轮次独立短会话 &#43; 外部状态文件（心跳模式），以及主动性准入分级（如 <code>off / observe / auto</code>）。</p></li></ul></li></ul>
+<h2 id="s11-实测不阻塞背后的竞态与审计盲区">s11 实测：不阻塞背后的竞态与审计盲区</h2>
+<p>在独立沙箱跑了两幕真实实验：</p>
+<ol><li><p><strong>场景 A（慢命令丢后台 &#43; 并发读文件写总结）</strong>：<code>t=6.49s</code> 并发发起 <code>bash(bg=True, sleep 3 &amp;&amp; 输出 626 字)</code> 和两次 <code>read_file</code>，两次读文件仅 0.01s 完成，确实没被 3 秒慢命令卡住。但紧接着暴露了两个真问题：</p><ul><li><p><strong><code>PostToolUse</code> 钩子盲区</strong>：在 <code>t=6.49s</code> 返回 79 字占位符 <code>&#34;[Background task bg_0001 started]...&#34;</code> 那一刻就触发完了，<strong>根本看不到后台命令最终的真实输出与真实耗时</strong>。</p></li><li><p><strong>真实竞态错过</strong>：<code>t=8.20s</code> 发起最后一次模型调用 Call 4（查队列仍空）；<strong><code>t=9.58s</code> 后台任务在模型思考半路上跑完了</strong>；<code>t=10.97s</code> Call 4 依然空手收尾退出 <code>agent_loop</code>（比后台完成还晚了 1.39 秒）。模型自己在 <code>thinking</code> 里直言：*&#34;There&#39;s no tool for that.&#34;*</p></li></ul></li><li><p><strong>场景 B（只派后台任务就收尾）</strong>：<code>t=13.30s</code> agent 确认启动后退出循环；<code>t=15.13s</code> 后台跑完进入 <code>_ready</code> 队列，系统静默 4.5s 毫无动静，直到模拟用户主动发一句 <code>&#34;Any updates?&#34;</code>，结果才被顺手捞出。</p></li></ol>
+<blockquote class="ln-key">
+<p><strong>要点：</strong> 异步后台任务不是“扔出去不管”。只在 <code>agent_loop</code> 退出前再补查一次队列，只能捡漏极少数刚好跑完的任务，解决不了异步并发必然带来的<strong>同步汇合（join/wait）</strong>与收尾后完成的问题。可用实现必须补齐两件事：<strong>显式生命周期控制工具</strong>（查状态 / 等完成 / 读落盘全量日志 / 终止）&#43; <strong>完成事件主动唤醒</strong>；若没有并行独立工作且下游立刻强依赖结果，就不该丢后台。</p></blockquote>
+<h2 id="s12-实测双线程防撞车非主线程拒审与两大隐患">s12 实测：双线程防撞车、非主线程拒审与两大隐患</h2>
+<p>同样在独立沙箱排定下一整分钟触发的 <code>durable=true</code> 单次定时任务，并在任务里同时放了安全步骤（读 <code>status.txt</code>、写 <code>heartbeat.log</code>）与危险步骤（<code>rm temp_old.txt</code>）：</p>
+<ul><li><p><strong>准点自动触发</strong>：主线程彻底空闲，到整点后 <code>cron-queue-processor</code> 拿到非阻塞 <code>agent_lock</code> 自动跑起 <code>[Scheduled]</code> 轮次；前两步安全操作顺利完成。</p></li><li><p><strong>防重入与避让设计</strong>：拆成「看表员」和「派活员」双线程解耦对表与耗时模型调用；靠 <code>last_fired</code>（同分钟不连响 60 次）&#43; <code>pending_delivery</code>（上一趟未签收不重复入队）防重入；派活员用 <code>agent_lock.acquire(blocking=False)</code> 避让正在聊天的用户主线程。</p></li><li><p><strong>无人值守安全兜底</strong>：当定时轮尝试 <code>rm temp_old.txt</code> 时，<code>request_permission()</code> 检测到<strong>当前不在主线程</strong>，直接返回 <code>&#34;Permission denied: scheduled turns cannot request interactive approval&#34;</code>，既没弹窗抢终端输入，也保住了目标文件。</p></li></ul>
+<p>同时 trace 里也标红了两个上线必改的隐患：</p>
+<ol><li><p><strong>过早 ack</strong>：定时轮一共跑了 5 次模型调用（Call 5–9），但 <code>cron_acknowledged</code> 在 Call 5 第一次返回就把 <code>.scheduled_tasks.json</code> 清空成 <code>[]</code>——若后续步骤崩溃，at-least-once 实际会丢任务。</p></li><li><p><strong>上下文混写</strong>：定时轮的 <code>[Scheduled]</code> 和全部工具记录直接追加进了主对话 <code>session_history</code>（跑一次就涨 10 条消息、2,965 token）。</p></li></ol>
+<blockquote class="ln-key">
+<p><strong>原则：</strong> 挂一个每 10 分钟巡检的循环闹钟，一天 144 次巡检废话灌进主对话，就算挂了压缩（compact），也会反复把主对话的重要约束挤进压缩并稀释信息。定时任务必须拥有<strong>独立的短会话上下文</strong>，跨次状态写进外部状态文件，平时一切正常就安静结束，只在发现异常时发简短通知。</p></blockquote>
+<h2 id="下一步">下一步</h2>
+<p>s11 与 s12 的机制与实测已经全部完成，只差收尾的一道思考题（对照设计评审清单旋钮 15：<strong>定时触发与主动式 agent 的边界在哪</strong>），回家补写这 3 行并清一轮复习后，就进入 <strong>s13 多 agent 团队</strong>。</p>
+</article>
+<nav class="post-nav" aria-label="同栏目文章"><a class="prev" href="/post/learn-agent-2026-11-29-s10/"><small>← 上一篇</small>s10 任务系统——两阶段构图、崩溃死锁与状态机越权篡改</a><span class="next none"><small>下一篇 →</small>没有了</span></nav>
+<section class="comments" id="comments" data-repo="fuCking-Life/fuCking-Life.github.io" data-issue-term="pathname"><h2>评论</h2></section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Ermao · <a href="/index.xml">RSS</a></span><span>交易资讯仅为信息整理，不构成投资建议</span></div></footer>
+<script src="/js/site.js?v=83f9b8f293" defer></script>
+</body>
+</html>
