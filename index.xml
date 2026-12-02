@@ -8,6 +8,13 @@
     <lastBuildDate>Wed, 02 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Luna 全双工语音日报（2026-12-02）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-12-02/</link>
+      <pubDate>Wed, 02 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-12-02/</guid>
+      <description>&lt;p&gt;FluidAudio：Phonon-2.5 默认改走 Neural Engine，作者自报能耗约为 GPU 路径的约 1/7&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>每日 AI 与移动端智能体简报（2026-12-02）</title>
       <link>https://fuCking-Life.github.io/post/agent-app-2026-12-02/</link>
       <pubDate>Wed, 02 Dec 2026 08:00:00 +0800</pubDate>
