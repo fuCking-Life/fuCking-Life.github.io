@@ -872,7 +872,11 @@ class HydHomeTests(unittest.TestCase):
         self.assertIn('href="/hyd/hyd.css?v=', home)
         for phrase in ("本环境实采", "本地预览", "不是线上", "本预览", "2026-12-03", "吸筹", "跑路", "弱信号", "温度计", "建仓", "抱团", "出货", "主力吸筹", "国家队买入"):
             self.assertNotIn(phrase, module)
-        page = (SITE / "hyd" / "index.html").read_text(encoding="utf-8")
+        review = (SITE / "hyd" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('class="on" aria-current="page" href="/hyd/">行业 ETF</a>', review)
+        self.assertIn('id="records"', review)
+        self.assertIn('href="/hyd/snapshot-2026-12-02.html"', review)
+        page = (SITE / "hyd" / "snapshot-2026-12-02.html").read_text(encoding="utf-8")
         self.assertIn(">2026-12-02</option>", page)
         self.assertNotIn("12/02/2026", page)
         self.assertNotIn("本地预览", page)
