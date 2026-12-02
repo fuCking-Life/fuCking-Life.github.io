@@ -5,8 +5,15 @@
     <link>https://fuCking-Life.github.io/</link>
     <description>做 Agent 和语音 AI，也研究 A 股短线。这里每天更新 AI 简报、交易资讯和学习笔记。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 01 Dec 2026 19:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>每日 AI 与移动端智能体简报（2026-12-02）</title>
+      <link>https://fuCking-Life.github.io/post/agent-app-2026-12-02/</link>
+      <pubDate>Wed, 02 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/agent-app-2026-12-02/</guid>
+      <description>&lt;p&gt;Mirai Labs 发布完全在 Apple 芯片上本地运行的 Mac 助手预览，并开放封闭测试申请&lt;/p&gt;</description>
+    </item>
     <item>
       <title>策略派量化｜上证整数关口穿越统计（2026-12-01）</title>
       <link>https://fuCking-Life.github.io/post/quant-celuepai-integer-gate-2026-12-01/</link>
