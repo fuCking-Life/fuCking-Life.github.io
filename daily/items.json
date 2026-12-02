@@ -1,5 +1,260 @@
 [
   {
+    "id": "agent-app-2026-12-02-mirai-labs-mac-assistant",
+    "date": "2026-12-02",
+    "seq": 1,
+    "source_brief": "agent-app",
+    "title": "Mirai Labs 发布完全在 Apple 芯片上本地运行的 Mac 助手预览，并开放封闭测试申请",
+    "summary": "Mirai Labs 宣布推出完全在 Apple 芯片上本地运行的 Mac 助手预览，要求 macOS 27.0 或更高版本，不向云端发送个人数据，并用系统操作而非截屏点击；官方在自建评测上称量化后的后训练 9B 模型平均提升约 15%，现已开放封闭测试，作者没有安装或试用，分数也未经复现。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "这再次说明，日常助手不一定要再堆一个更大的云端模型，关键是针对本机应用操作做后训练，并用系统 API 而不是「看屏幕再点击」。官方把第一阶段限定在短任务，长任务上与 GPT-6.1 Sol 的差距仍然很大，做 iPhone 助手时也应先把「打开文件、整理发票、回一封邮件」这类短流程做稳，而不是一上来挑战长程自主规划。9GB 的折中和「目前只支持原生应用」都说明，端上计算机使用仍然受内存和接口覆盖限制；迁移到 iOS 前，要用自己的机型和后台内存预算复测，不要把它写成已经可在 iPhone 上运行的系统级助手。"
+    },
+    "relevance": 5,
+    "domains": [
+      "个人 Agent",
+      "端侧",
+      "苹果生态"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "端侧 Agent",
+      "Mac 本地助手",
+      "计算机使用",
+      "Apple 芯片"
+    ],
+    "source": {
+      "name": "Mirai Labs",
+      "handle": "@trymirai",
+      "identity": "@trymirai（Mirai Labs 官方账号，简介写明是端侧 AI 实验室）；官方博客由研究负责人 Artur Chakhvadze 撰写"
+    },
+    "links": [
+      {
+        "label": "官方帖",
+        "url": "https://x.com/trymirai/status/2127795017045479852"
+      },
+      {
+        "label": "官方博客",
+        "url": "https://trymirai.com/blog/towards-ambient-ai"
+      },
+      {
+        "label": "申请页",
+        "url": "https://trymirai.com/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-02/",
+    "posted_at": "2026-12-02"
+  },
+  {
+    "id": "agent-app-2026-12-02-localcode-inkling-not-a-robot",
+    "date": "2026-12-02",
+    "seq": 2,
+    "source_brief": "agent-app",
+    "title": "Local Code 开发者展示：iPhone 上的 Inkling 2 Mini 连续跑了约 9 小时，压缩上下文 11 次后到达第 15 关",
+    "summary": "刘柳用 Local Code 在 iPhone 上运行 Inkling 2 Mini，挑战 neal.fun 的 Not a Robot，大约花了 9 小时，在 64K 上下文下压缩 11 次后到达第 15 关，最终因电池耗尽停止；这是开发者自己的单次演示，不是正式基准。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "能在 iPhone 上把一个已能量化的编码模型跑上数小时，说明端侧 Agent 的瓶颈往往不是「能不能启动」，而是长程循环里的上下文管理、发热和电量。64K 上下文仍要压缩 11 次，才能撑完约 9 小时；开发者自己也写，即便插着充电线，推理仍会把电池耗干。做手机助手时应把压缩、断点续跑、电量预算和中途状态提示当成一等能力，而不是等用户第二天回来才发现任务已经中断。这是开发者自己的演示，接入前要用目标机型和自己的任务复测时间和稳定性。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "iOS",
+      "个人 Agent"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "iPhone 本地推理",
+      "端侧 Agent",
+      "Inkling 2 Mini",
+      "Local Code"
+    ],
+    "source": {
+      "name": "刘柳",
+      "handle": "@liuliu",
+      "identity": "@liuliu（刘柳，Draw Things / Local Code 开发者，前 Snapchat iOS 工程师）"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/liuliu/status/2127822112643764572"
+      },
+      {
+        "label": "量化版本说明",
+        "url": "https://x.com/liuliu/status/2127847921639202907"
+      },
+      {
+        "label": "题目页面",
+        "url": "https://neal.fun/not-a-robot/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-02/",
+    "posted_at": "2026-12-02"
+  },
+  {
+    "id": "agent-app-2026-12-02-meta-mobilellm-r2",
+    "date": "2026-12-02",
+    "seq": 3,
+    "source_brief": "agent-app",
+    "title": "Meta 发布 2.5B 的 MobileLLM-R2：面向推理和多轮工具使用，并提供 llama.cpp 的 GGUF",
+    "summary": "Meta FAIR 发布从零训练的 2.5B MobileLLM-R2，面向长程推理和多轮工具调用，并提供 llama.cpp GGUF；官方称指令模型在 SWE-Bench Verified 上为 30.9%，Q4_K_M 约 1.67 GB，M4 Max 上 32K 峰值内存约 3.0 GiB，但这些不是 iPhone 实测，许可为 FAIR 非商业研究许可，作者没有复现。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "2.5B 量级、Q4_K_M 约 1.67 GB、32K 下约 3.0 GiB 峰值内存，已经进入「可以认真评估能否放进手机」的范围，但官方基准是 M4 Max 笔记本，不是 iPhone。对 iOS 助手来说，更值得看的是它把推理和多轮工具使用写进了同一套小模型配方，并同时给出 GGUF。接入前要用目标设备和自己的工具循环复测速度、发热和许可；非商业研究许可意味着目前不能直接装进要上架的 App。若用 llama.cpp，先分清要不要打补丁，不要把笔记本上的 137 token/s 当成手机成绩。"
+    },
+    "relevance": 5,
+    "domains": [
+      "大模型",
+      "端侧",
+      "开源"
+    ],
+    "types": [
+      "模型发布",
+      "论文"
+    ],
+    "tags": [
+      "端侧小模型",
+      "Agent",
+      "llama.cpp",
+      "GGUF"
+    ],
+    "source": {
+      "name": "Meta AI / FAIR",
+      "handle": "",
+      "identity": "Meta AI / FAIR 研究团队（模型卡与项目页）；论文作者包括 Changsheng Zhao、Ernie Chang、Zechun Liu 等"
+    },
+    "links": [
+      {
+        "label": "模型卡",
+        "url": "https://huggingface.co/facebook/MobileLLM-R2-2.5B"
+      },
+      {
+        "label": "GGUF",
+        "url": "https://huggingface.co/facebook/MobileLLM-R2-2.5B-GGUF"
+      },
+      {
+        "label": "项目页",
+        "url": "https://facebookresearch.github.io/MobileLLM/R2/"
+      },
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2611.39870"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-02/",
+    "posted_at": "2026-11-30"
+  },
+  {
+    "id": "agent-app-2026-12-02-ai2-dr-tulu-2",
+    "date": "2026-12-02",
+    "seq": 4,
+    "source_brief": "agent-app",
+    "title": "Ai2 发布 4B 的开放深度研究智能体 DR Tulu 2，用自建模拟搜索环境做强化学习",
+    "summary": "Ai2 发布 40 亿参数、未经蒸馏的开放深度研究智能体 DR-Tulu2-4B，用自建模拟搜索环境 DR-Anything 做强化学习，官方称在 10 项评测中的 9 项上达到其所列开放深度研究智能体最好成绩，许可为 Apache 2.0；官方没有提供 iPhone 或端侧运行时，对比数字未经复现。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "深度研究类 Agent 的成本，常常卡在训练时反复调用搜索 API，而不只是模型本身。用可复现的本地模拟环境先练搜索和引用，再迁移到真实网页，对手机助手里的「查资料再回答」很有参考价值。4B、Apache 2.0 也比更大的研究模型更容易放到内存更大的 Mac 或作为云端子代理。它仍然依赖检索和多轮阅读，不是一个可离线回答世界知识的端侧模型；不要把这些平均分写成 iPhone 本地成绩。"
+    },
+    "relevance": 4,
+    "domains": [
+      "大模型",
+      "Agent 架构",
+      "开源"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "开源 Agent",
+      "深度研究",
+      "小模型",
+      "强化学习"
+    ],
+    "source": {
+      "name": "Ai2",
+      "handle": "@allen_ai",
+      "identity": "@allen_ai（Ai2 / Allen Institute for AI 官方账号）；Ai2 官方博客"
+    },
+    "links": [
+      {
+        "label": "官方帖",
+        "url": "https://x.com/allen_ai/status/2127798089943556132"
+      },
+      {
+        "label": "官方博客",
+        "url": "https://allenai.org/blog/dr-tulu2"
+      },
+      {
+        "label": "模型卡",
+        "url": "https://huggingface.co/allenai/DR-Tulu2-4B"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/allenai/dr-tulu2"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-02/",
+    "posted_at": "2026-12-02"
+  },
+  {
+    "id": "agent-app-2026-12-02-amazon-ergo",
+    "date": "2026-12-02",
+    "seq": 5,
+    "source_brief": "agent-app",
+    "title": "Amazon 发布开放权重模型 Ergo：1.1 万亿参数的混合专家模型，面向编程和智能体工作流",
+    "summary": "Amazon Frontier Model Research 发布开放权重推理模型 Ergo，总参数 1.1 万亿、每 token 激活 550 亿，上下文 100 万 token，可按 Amazon Ergo Open-Weights License 用于商业产品；这些是服务端或自托管集群规模的模型，不能在手机上运行，作者没有复现基准或自行部署。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "这是云端和自托管侧的开放权重进展，不是端侧模型。对做 iOS 助手的人来说，更实际的用法是：把长程编程、大规模工具循环放到这类可自托管的开放模型上，手机端只保留路由、草稿和需要隐私的本地上下文。不要把每秒 400 或 2,200 个 token 的 Bedrock 速度，写成本地设备可以达到的速度。"
+    },
+    "relevance": 4,
+    "domains": [
+      "大模型",
+      "Agent 架构",
+      "开源"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "开放权重",
+      "编程智能体",
+      "Amazon",
+      "大模型"
+    ],
+    "source": {
+      "name": "Amazon Frontier Model Research",
+      "handle": "",
+      "identity": "Amazon Frontier Model Research 官方博客；@JeffBezos（杰夫·贝索斯）；@pabbeel（Pieter Abbeel，Berkeley & Amazon）"
+    },
+    "links": [
+      {
+        "label": "官方博客",
+        "url": "https://www.aboutamazon.com/amazon-ergo"
+      },
+      {
+        "label": "权重",
+        "url": "https://huggingface.co/Amazon-FMR/Ergo"
+      },
+      {
+        "label": "Bezos 帖",
+        "url": "https://x.com/JeffBezos/status/2127828099622695164"
+      },
+      {
+        "label": "Abbeel 帖",
+        "url": "https://x.com/pabbeel/status/2127825061734392161"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-02/",
+    "posted_at": "2026-12-02"
+  },
+  {
     "id": "agent-app-2026-12-01-tencent-chatterfly",
     "date": "2026-12-01",
     "seq": 1,
