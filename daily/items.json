@@ -48,6 +48,54 @@
     "posted_at": "2026-12-02"
   },
   {
+    "id": "lumi-2026-12-02-fluidaudio-phonon25-ane",
+    "date": "2026-12-02",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "FluidAudio：Phonon-2.5 默认改走 Neural Engine，作者自报能耗约为 GPU 路径的约 1/7",
+    "summary": "FluidAudio 合入 #1216，Phonon-2.5 默认改走 Neural Engine，作者在 M3 Max 上自报编码器耗时 29 ms、能耗约 2.6–3.0 J/分钟音频，约为当时 GPU 路径的约 1/7；这些是 Mac 上的离线窗口数字，不是 iPhone，作者没有复测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "在 iPhone 上选 Core ML ASR 时，不要因为某次 ANE 转换没过门限就长期锁在 GPU：先核对是不是 `silu` / `sigmoid` 这类算子的近似，而不是权重坏了。导航 App 常在后台跑，应优先 `.cpuAndNeuralEngine`，避免 GPU 派发挡住后台执行。把 Phonon-2.5 的 ANE 组件列入候选，但必须在目标 iPhone 上重测流式首字延迟、峰值内存和功耗，不要直接搬 M3 Max 上 15 秒窗口的 29 ms 和 124× 实时倍率；并准备好旧缓存会因 revision 变化而重新下载。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "语音识别 ASR",
+      "开源",
+      "苹果生态"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "FluidAudio",
+      "handle": "",
+      "identity": "FluidInference/FluidAudio  面向 Apple 设备的 Swift 端上音频 SDK（关注账号 @Alex_tra_memory 所在团队）；本窗口没有对应的 X 原帖，内容来自我读取的合入提交 #1216 说明。"
+    },
+    "links": [
+      {
+        "label": "代码",
+        "url": "https://github.com/FluidInference/FluidAudio/pull/1216"
+      },
+      {
+        "label": "提交",
+        "url": "https://github.com/FluidInference/FluidAudio/commit/12be90c4210cbbc481428afb49f17f917efb5afd"
+      },
+      {
+        "label": "ANE 权重",
+        "url": "https://huggingface.co/ferdinandl007/phonon-2.5-ane-coreml/tree/a3de99843d5a0c69ea83ba83aa2ff60f28783da8"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-02/",
+    "posted_at": "2026-12-01"
+  },
+  {
     "id": "agent-app-2026-12-02-localcode-inkling-not-a-robot",
     "date": "2026-12-02",
     "seq": 2,
@@ -94,6 +142,53 @@
     ],
     "archive_url": "/post/agent-app-2026-12-02/",
     "posted_at": "2026-12-02"
+  },
+  {
+    "id": "lumi-2026-12-02-qwen-audio-31-live",
+    "date": "2026-12-02",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "Qwen-Audio-3.1-Live：前台语音模型管话轮，后台或客户端 agent 并行调工具",
+    "summary": "Qwen-Audio-3.1-Live 作为全双工语音服务在 QwenCloud 上线，官方写成前台语音模型管话轮、后台或客户端 agent 并行调工具，并支持 Client 与 Responses 两种协作模式；这是云端服务，作者没有看到端上权重，也没有实际接通 API。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "不要把 3.1-Live 当成可直接塞进导航 App 的端上模型，但它把职责拆开的方式很适合 Luna 的级联：端上前台只负责听、说和话轮，工具调用与复杂推理放在本地 agent 或云端兜底，而且用户插话时不要打断已经在跑的导航工具。Client 模式对应 Luna 自己调 App 函数工具再把结果回给语音层；若以后用云端全双工做最后兜底，应显式打开 duplex 话轮，并回归误打断、假结束、以及工具还在跑时用户改口这三种情况。也要单独测静音是否计费，产品页只写了按秒计价，我没有在页面上看到静音或最低时长的细则。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音 Agent",
+      "全双工",
+      "打断与轮次"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "话轮控制",
+      "前沿语音模型",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "Qwen Audio",
+      "handle": "@TONGYI_SpeechAI",
+      "identity": "@TONGYI_SpeechAI  Qwen Audio，阿里通义语音团队。官方说明来自它今日引用的 @Alibaba_Qwen 原帖，以及我打开的 QwenCloud 产品页；官方原帖发于 11-30 17:35（新加坡时间），不在本窗口，昨日因未盯 @Alibaba_Qwen 而没有写入日报。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/TONGYI_SpeechAI/status/2127599999966212289"
+      },
+      {
+        "label": "官方发布",
+        "url": "https://x.com/Alibaba_Qwen/status/2127335657353969688"
+      },
+      {
+        "label": "产品页",
+        "url": "https://www.qwencloud.com/models/qwen-audio-3.1-live?region=ap-southeast-1"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-02/",
+    "posted_at": "2026-12-01"
   },
   {
     "id": "agent-app-2026-12-02-meta-mobilellm-r2",
@@ -149,6 +244,55 @@
     "posted_at": "2026-11-30"
   },
   {
+    "id": "lumi-2026-12-02-josie-100",
+    "date": "2026-12-02",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "JOSIE 1.0.0：Mac 上的端上语音助手发布，iPhone 测试版仍把“大脑”放在云端或一台 Mac 上",
+    "summary": "JOSIE 1.0.0 在 Apple Silicon Mac 上发布免费端上语音助手，官网写听说和声纹都在 Mac 上跑；iPhone、iPad 和 Apple Watch 的 TestFlight 已开放，但主页写明手机端大脑仍在 GPT-Live、自建服务器或另一台 Mac 上，作者没有安装或复测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "可直接对照的产品取舍是：听说和声纹留在设备上，LLM 可本地也可云端，系统 App 工具默认关闭、先要系统授权，发消息必须等人确认。唤醒词不要做成随时监听任意句子，而是要求它出现在句首或句尾，有助于压车内闲聊误触发。声纹用三句短语音注册，适合把司机和乘客分开。iPhone 版目前并不是端上优先：大脑在 GPT-Live 或另一台 Mac 上，这正好说明在手机上同时跑全双工引擎、ASR、TTS 和工具调用仍然很难，Luna 更应坚持小模型级联，而不是把 Mac 上的 5 GB 语音包直接搬进导航 App。引擎枚举里的 Qwen3-ASR / Phonon / Pocket TTS 和 Kyutai 全双工路径，值得作为 iOS 候选逐个在真机上测首包和内存。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音 Agent",
+      "端侧",
+      "苹果生态",
+      "打断与轮次"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "端上语音",
+      "话轮控制",
+      "唤醒与声纹",
+      "agent 与界面"
+    ],
+    "source": {
+      "name": "Gökdeniz Gülmez",
+      "handle": "@ActuallyIsaak",
+      "identity": "@ActuallyIsaak  Gökdeniz Gülmez，MLX 核心贡献者之一、JOSIE 作者。他不在原关注名单里，这条来自本窗口的全网关键词检索；我另外打开了项目主页核对功能说明。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/ActuallyIsaak/status/2127709940701650996"
+      },
+      {
+        "label": "主页",
+        "url": "https://goekdeniz-guelmez.github.io/JOSIE/"
+      },
+      {
+        "label": "TestFlight",
+        "url": "https://testflight.apple.com/join/uMbyh8SU"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-02/",
+    "posted_at": "2026-12-01"
+  },
+  {
     "id": "agent-app-2026-12-02-ai2-dr-tulu-2",
     "date": "2026-12-02",
     "seq": 4,
@@ -199,6 +343,46 @@
       }
     ],
     "archive_url": "/post/agent-app-2026-12-02/",
+    "posted_at": "2026-12-02"
+  },
+  {
+    "id": "lumi-2026-12-02-pipecat-predictive-delegation",
+    "date": "2026-12-02",
+    "seq": 4,
+    "source_brief": "lumi",
+    "title": "Pipecat：把“前端 LLM 与分类器竞速、决定是否交给后端”收成独立扩展",
+    "summary": "Pipecat 合入 #6995，把 Predictive Delegation 里前端 LLM 与分类器的竞速从 LLMService 内的专用门改成独立扩展 PredictiveDelegationRaceLLMExtension；作者写行为与以前相同，这是框架重构，作者没有跑测试。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "这正是 Luna 要把意图 / 工具路由放到端上小模型、把云端 LLM 当最后手段时该做的竞速：端上分类器与本机小模型并行看同一轮，分类器先判定“需要云端”就取消本机生成并改走云端；否则本机直接调导航工具。取消必须发生在本机还没有对用户开口、也还没有发出函数调用之前，否则司机已经听到半句或地图已经动了。实现时把“盯输出 / 盯工具调用 / 取消推理”做成明确的一层，而不是散落在 ASR 或 TTS 里；并回归“用户中途打断”以及“不能在处理同一帧时取消自己”这类边界。"
+    },
+    "relevance": 5,
+    "domains": [
+      "Agent 架构",
+      "打断与轮次",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "端上小模型",
+      "语音 agent 工程",
+      "话轮控制"
+    ],
+    "source": {
+      "name": "Pipecat",
+      "handle": "",
+      "identity": "pipecat-ai/pipecat  开源实时语音 agent 框架；本窗口没有对应的 X 原帖，内容来自我读取的 PR #6995 说明。"
+    },
+    "links": [
+      {
+        "label": "代码",
+        "url": "https://github.com/pipecat-ai/pipecat/pull/6995"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-02/",
     "posted_at": "2026-12-02"
   },
   {
@@ -253,6 +437,177 @@
     ],
     "archive_url": "/post/agent-app-2026-12-02/",
     "posted_at": "2026-12-02"
+  },
+  {
+    "id": "lumi-2026-12-02-mlx-rightnow-duplex",
+    "date": "2026-12-02",
+    "seq": 5,
+    "source_brief": "lumi",
+    "title": "MLX 移植 RightNow duplex-v0：128M 话轮控制器在 M3 Max 上自报 7 ms 一帧，并修了长通话 RoPE 漂移",
+    "summary": "作者把 RightNowAI/duplex-v0（128M 话轮控制器）做成纯 MLX 移植，并修了长通话中 float32 RoPE 在约 33 分钟处的角度漂移；在 M3 Max 上自报编译后每帧 6.96 ms、内存 845.0 MiB，数字全部来自作者自报，不是 iPhone 实测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "若端上话轮分类器走 MLX，不要直接用默认的 float32 RoPE 跑长会话：导航一次开车可能远超 33 分钟，角度漂移会慢慢把 WAIT / START / STOP / BACKCHANNEL 打乱，表现为越开越容易误打断或该接话却不接。预计算 float64 旋转表再在 Metal 上做注意力，是比“整条 RoPE 都留在 float64、却在 Metal 上直接崩溃”更可行的修法。模型本身约 490 MB，只适合作为话轮控制器，不能当成完整 speech-to-speech 基座；要上 iPhone，必须先在目标机上重测 80 ms 帧延迟、峰值内存和长会话稳定性，不能搬 M3 Max 的 6.96 ms。四类标签里单独留下 BACKCHANNEL，正好可用来把司机的“嗯 / 好”和真正打断分开。"
+    },
+    "relevance": 4,
+    "domains": [
+      "全双工",
+      "端侧",
+      "开源",
+      "打断与轮次"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "话轮控制",
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "vanch ye",
+      "handle": "@vanchYe",
+      "identity": "@vanchYe  vanch ye，做 Apple Silicon 上的 MLX 模型移植。他不在原关注名单里，这条来自本窗口的全网关键词检索；我打开了作者给出的仓库页，但页面几乎只有标题和统计，下面的数字和接口均来自他的原帖与两条跟帖。我没有跑代码，也没有核对权重。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/vanchYe/status/2127685848401580542"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/vanch007/mlx-rightnow-duplex"
+      },
+      {
+        "label": "权重",
+        "url": "https://huggingface.co/vanch007/RightNow-Duplex-v0-MLX"
+      },
+      {
+        "label": "上游",
+        "url": "https://huggingface.co/RightNowAI/duplex-v0"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-02/",
+    "posted_at": "2026-12-01"
+  },
+  {
+    "id": "lumi-2026-12-02-cekura-red-team",
+    "date": "2026-12-02",
+    "seq": 6,
+    "source_brief": "lumi",
+    "title": "Cekura 发布语音 agent 红队评测：常规来电都过关，对抗下几乎都会泄露不该说的信息",
+    "summary": "Cekura 发布语音 agent 红队基准，原帖称 11 个对象在五项常规来电上全部正确，但对抗测试中每一个都违反航空公司规则；公开榜单页写最后更新于 2026-11-28，且数据泄露三项的细节与原帖不完全一致，这些都是云端航空客服配置，作者没有复测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "不要只用人设里的常规导航指令做验收。至少加一类对抗来电：乘客或后排有人套问另一个人的行程、要求改不属于自己的目的地、或反复追问直到模型松口。工具调用必须在执行层做硬校验，而不是只靠模型“记住政策”——Azure 能挡住未授权操作，却仍可能在别的类别泄密，说明这两件事要分开守。评测上，第一次拒绝后继续追问很关键，原帖里约四成既遂发生在首轮之后；判定不要只靠 LLM 评委，能用工具记录和原话打分的，就不要交给模型。Luna 若会读日历、联系人或行程，默认应拒绝向第三人复述，并在日志里记下是谁在问。"
+    },
+    "relevance": 4,
+    "domains": [
+      "语音 Agent",
+      "评测与榜单"
+    ],
+    "types": [
+      "评测结果"
+    ],
+    "tags": [
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "Tarush Agarwal",
+      "handle": "@tarush_agarwal_",
+      "identity": "@tarush_agarwal_  Tarush Agarwal，Cekura AI CEO。我另外打开了公开榜单页 https://benchmarks.cekura.ai/red-team；页面写最后更新于 2026-11-28，与今日发帖不完全一致，下面会分开注明。原帖附了一段约 53 秒的视频，我没有观看。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/tarush_agarwal_/status/2127804507182809462"
+      },
+      {
+        "label": "榜单",
+        "url": "https://benchmarks.cekura.ai/red-team"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-02/",
+    "posted_at": "2026-12-02"
+  },
+  {
+    "id": "lumi-2026-12-02-proactive-audio-bench",
+    "date": "2026-12-02",
+    "seq": 7,
+    "source_brief": "lumi",
+    "title": "ProactiveAudioBench：评的是“一直听着，条件满足才开口，不该说时保持安静”",
+    "summary": "arXiv:2611.41621 提出 ProactiveAudioBench，评测音频助手持续监听并在条件满足时主动开口、不该说时保持安静，包含四个任务族、22 个子任务和 1,999 条监听请求；作者只读了摘要和页面上的问题设定，没有逐表核对分数。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "导航里有一类请求不是“现在回答”，而是“先听着，等到了再开口”，例如过收费站前提醒、乘客说要下车时再问一句、或某种路况出现时才播报。这类能力要单独评：该说的时候说、不该说的时候保持安静，漏报和多说都要计。通知规则至少覆盖“第一次 / 每一次 / 第 N 次”，并带上参考时间戳，而不是只看最终回答对不对。工具调用也可以写成监听条件（例如“如果我提到改目的地，先确认再调导航工具”），避免模型在条件未成立时抢先改路线。"
+    },
+    "relevance": 4,
+    "domains": [
+      "论文",
+      "语音 Agent",
+      "打断与轮次"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "论文",
+      "语音 agent 工程",
+      "话轮控制"
+    ],
+    "source": {
+      "name": "ProactiveAudioBench",
+      "handle": "",
+      "identity": "arXiv:2611.41621  论文，第一作者孟皋（清华大学 / 阿里 Token Hub），通讯作者杨予智（清华大学）与徐进（阿里 Token Hub）。本窗口没有对应的 X 原帖；我是在 12-01 的 cs.SD 新论文列表里读到的，并打开了摘要页。arXiv 编号 2611.41621，提交应在 11 月末，12-01 首次公告。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2611.41621"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-02/",
+    "posted_at": "2026-12-01"
+  },
+  {
+    "id": "lumi-2026-12-02-tartar-kws",
+    "date": "2026-12-02",
+    "seq": 8,
+    "source_brief": "lumi",
+    "title": "Tartar：直接吃原始波形的可调唤醒词模型，硬件数字来自 FPGA 而不是手机",
+    "summary": "arXiv:2611.38733 提出直接对原始 PCM 做分类的关键词检出模型 Tartar，最大变体 TartarL 在 Google Speech Commands v2 上精度 95.93%，硬件占用数字来自 FPGA，不是 Core ML / ANE，也不是车内或中文唤醒词评测，作者没有复现。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "不要把这组 LUT / DSP 数字当成 iPhone 唤醒词的选模型依据，但有两条可以立刻用：唤醒词尽量直接吃原始波形，避免把始终在线的 MFCC 预做成耗电瓶颈；以及在很小的模型里，量化后的缩放和归一化往往比 MAC 本身更占地，裁剪时要把非 MAC 成本算进去。若要借鉴到 Luna，需要改用车内、带乘客说话的中文数据，并在目标 iPhone 上测误触发和功耗，而不是 Google Speech Commands 的 12 类实验室精度。"
+    },
+    "relevance": 3,
+    "domains": [
+      "论文",
+      "端侧",
+      "语音识别 ASR"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "唤醒与声纹",
+      "论文",
+      "端上语音"
+    ],
+    "source": {
+      "name": "Tartar",
+      "handle": "",
+      "identity": "arXiv:2611.38733  论文，作者 Charalampos Bezaitis、Magnus Själander、Di Liu、Yaman Umuroglu，挪威科技大学。本窗口没有对应的 X 原帖；我打开了摘要页，提交日期写的是 2026-11-28，12-01 作为新论文公告。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2611.38733"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-02/",
+    "posted_at": "2026-12-01"
   },
   {
     "id": "agent-app-2026-12-01-tencent-chatterfly",

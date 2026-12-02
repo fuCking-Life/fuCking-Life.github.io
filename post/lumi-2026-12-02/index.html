@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luna 全双工语音日报（2026-12-02） · Fucking Life</title>
+<meta name="description" content="FluidAudio：Phonon-2.5 默认改走 Neural Engine，作者自报能耗约为 GPU 路径的约 1/7">
+<link rel="canonical" href="https://fuCking-Life.github.io/post/lumi-2026-12-02/">
+<meta property="og:title" content="Luna 全双工语音日报（2026-12-02）">
+<meta property="og:description" content="FluidAudio：Phonon-2.5 默认改走 Neural Engine，作者自报能耗约为 GPU 路径的约 1/7">
+<meta property="og:url" content="https://fuCking-Life.github.io/post/lumi-2026-12-02/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fucking Life">
+<link rel="alternate" type="application/rss+xml" href="/index.xml" title="Fucking Life">
+<link rel="icon" href="/favicons/favicon.ico">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=83f9b8f293">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Fucking<span>·</span>Life</a><nav class="nav" aria-label="栏目"><a href="/">首页</a><a class="on" aria-current="page" href="/daily/">日报</a><a href="/categories/每日交易资讯/">交易资讯</a><a href="/categories/agent-学习笔记/">学习笔记</a><a href="/gjd/">追踪国家队</a><a href="/learn/">学习进度</a><a href="/post/">归档</a></nav><button type="button" class="theme-btn" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></div></header>
+<main class="wrap">
+<header class="post-head"><div class="crumb"><a href="/categories/日报/" style="color:var(--c-daily)">日报</a> · <time datetime="2026-12-02T08:00:00+08:00">2026-12-02</time></div><h1>Luna 全双工语音日报（2026-12-02）</h1><div class="post-meta"><span>约 19 分钟</span><a class="tag" href="/tags/lumi/">#lumi</a></div></header>
+<article class="prose" style="--col:var(--c-daily)">
+<p class="digest-meta">时间窗口：12-01 08:45 – 12-02 08:45（新加坡时间）</p>
+<p>本期 8 条：FluidAudio 把 Phonon-2.5 默认改走 Neural Engine，作者自报能耗约为 GPU 路径的约 1/7，这些是 M3 Max 上的离线窗口数字，不是 iPhone；Qwen-Audio-3.1-Live 把前台语音模型管话轮、后台或客户端 agent 并行调工具，这是云端服务，没有端上权重；JOSIE 1.0.0 在 Mac 上发布端上语音助手，iPhone 测试版仍把“大脑”放在云端或一台 Mac 上；Pipecat 把“前端 LLM 与分类器竞速、决定是否交给后端”收成独立扩展；MLX 移植 RightNow duplex-v0，128M 话轮控制器在 M3 Max 上自报 7 ms 一帧，并修了长通话 RoPE 漂移，数字来自作者自报，不是 iPhone 实测；Cekura 发布语音 agent 红队评测，常规来电都过关，对抗下几乎都会泄露不该说的信息，这些是云端航空客服配置；ProactiveAudioBench 评的是“一直听着，条件满足才开口，不该说时保持安静”；Tartar 是直接吃原始波形的可调唤醒词模型，硬件数字来自 FPGA 而不是手机。</p>
+<nav class="toc" aria-label="本期目录"><div class="toc-head">本期 8 条</div><ol><li><a href="#fluidaudiophonon-25-默认改走-neural-engine作者自报能耗约为-gpu-路径的约-17">FluidAudio：Phonon-2.5 默认改走 Neural Engine，作者自报能耗约为 GPU 路径的约 1/7</a><span class="toc-rel hi" title="相关度 5/5">5</span></li><li><a href="#qwen-audio-31-live前台语音模型管话轮后台或客户端-agent-并行调工具">Qwen-Audio-3.1-Live：前台语音模型管话轮，后台或客户端 agent 并行调工具</a><span class="toc-rel hi" title="相关度 5/5">5</span></li><li><a href="#josie-100mac-上的端上语音助手发布iphone-测试版仍把大脑放在云端或一台-mac-上">JOSIE 1.0.0：Mac 上的端上语音助手发布，iPhone 测试版仍把“大脑”放在云端或一台 Mac 上</a><span class="toc-rel hi" title="相关度 5/5">5</span></li><li><a href="#pipecat把前端-llm-与分类器竞速决定是否交给后端收成独立扩展">Pipecat：把“前端 LLM 与分类器竞速、决定是否交给后端”收成独立扩展</a><span class="toc-rel hi" title="相关度 5/5">5</span></li><li><a href="#mlx-移植-rightnow-duplex-v0128m-话轮控制器在-m3-max-上自报-7-ms-一帧并修了长通话-rope-漂移">MLX 移植 RightNow duplex-v0：128M 话轮控制器在 M3 Max 上自报 7 ms 一帧，并修了长通话 RoPE 漂移</a><span class="toc-rel" title="相关度 4/5">4</span></li><li><a href="#cekura-发布语音-agent-红队评测常规来电都过关对抗下几乎都会泄露不该说的信息">Cekura 发布语音 agent 红队评测：常规来电都过关，对抗下几乎都会泄露不该说的信息</a><span class="toc-rel" title="相关度 4/5">4</span></li><li><a href="#proactiveaudiobench评的是一直听着条件满足才开口不该说时保持安静">ProactiveAudioBench：评的是“一直听着，条件满足才开口，不该说时保持安静”</a><span class="toc-rel" title="相关度 4/5">4</span></li><li><a href="#tartar直接吃原始波形的可调唤醒词模型硬件数字来自-fpga-而不是手机">Tartar：直接吃原始波形的可调唤醒词模型，硬件数字来自 FPGA 而不是手机</a><span class="toc-rel" title="相关度 3/5">3</span></li></ol></nav>
+<section class="item" id="fluidaudiophonon-25-默认改走-neural-engine作者自报能耗约为-gpu-路径的约-17">
+<h3 class="it-title"><span class="it-no">1</span><span>FluidAudio：Phonon-2.5 默认改走 Neural Engine，作者自报能耗约为 GPU 路径的约 1/7</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 5/5" aria-label="相关度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="it-chip">端上语音</span><span class="it-chip">开源发布</span></div>
+<p class="it-src">来源：FluidInference/FluidAudio  面向 Apple 设备的 Swift 端上音频 SDK（关注账号 @Alex_tra_memory 所在团队）；本窗口没有对应的 X 原帖，内容来自我读取的合入提交 #1216 说明。发帖日期：2026-12-01（新加坡时间 12:32 合入主分支）。</p>
+<p>FluidAudio 合入 #1216：<code>AsrModelVersion.phonon25</code> 以前拒绝走 Neural Engine，因为稀疏 ANE 转换没过数值门限（FluidInference/mobius#113）。作者写，偏差来自 ANE 内置的 <code>silu</code> / <code>sigmoid</code> 近似，而不是权重本身；在 mobius 后续工作里改用指数定义并加上 <code>--exact-sigmoid</code> 后，稀疏编码器可以过门限，并与 GPU 构建给出相同转写。于是 Phonon-2.5 不再特殊处理，默认计算单元与 v3 及其他 Parakeet 模型一样，为显式指定优先，否则用配置默认值 <code>.cpuAndNeuralEngine</code>。仓库改为指向 Hugging Face 上的 Neural Engine 组件集 <code>ferdinandl007/phonon-2.5-ane-coreml</code>（提交 a3de998）：预处理、解码器、joint 和词表与现有 Muesli-HQ 集字节相同，只换了编码器；缓存目录仍是 <code>phonon-2.5</code>，靠 revision 标记让旧缓存重新下载。</p>
+<p>作者在 Apple M3 Max / macOS 26.6.2 上自报：15 秒窗口里，编码器相对 fp32 的余弦相似度在 ANE 与 GPU 上都是 0.999996，NRMSE 分别为 0.0020 与 0.0022，耗时 29 ms 对 50 ms；CPU 为 0.999940 / 0.0107 / 734 ms。在 83 条公开冒烟音频（LibriSpeech 加 FLEURS 英/法/德/西）上，ANE 转写与当前 GPU 构建逐词相同，各跑三遍。能量用 IOReport 计数并扣掉空闲：ANE 约 2.6–3.0 J/分钟音频，当前 GPU 构建为 18–23 J；实时倍率约 124–126× 对 111–119×。这些是 Mac 上的离线窗口数字，不是 iPhone，也不是车载流式首字延迟。我没有复测。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+在 iPhone 上选 Core ML ASR 时，不要因为某次 ANE 转换没过门限就长期锁在 GPU：先核对是不是 <code>silu</code> / <code>sigmoid</code> 这类算子的近似，而不是权重坏了。导航 App 常在后台跑，应优先 <code>.cpuAndNeuralEngine</code>，避免 GPU 派发挡住后台执行。把 Phonon-2.5 的 ANE 组件列入候选，但必须在目标 iPhone 上重测流式首字延迟、峰值内存和功耗，不要直接搬 M3 Max 上 15 秒窗口的 29 ms 和 124× 实时倍率；并准备好旧缓存会因 revision 变化而重新下载。</p></blockquote>
+<p class="it-links">原帖：<a href="https://github.com/FluidInference/FluidAudio/pull/1216">代码</a> · <a href="https://github.com/FluidInference/FluidAudio/commit/12be90c4210cbbc481428afb49f17f917efb5afd">提交</a> · <a href="https://huggingface.co/ferdinandl007/phonon-2.5-ane-coreml/tree/a3de99843d5a0c69ea83ba83aa2ff60f28783da8">ANE 权重</a></p>
+</section>
+<section class="item" id="qwen-audio-31-live前台语音模型管话轮后台或客户端-agent-并行调工具">
+<h3 class="it-title"><span class="it-no">2</span><span>Qwen-Audio-3.1-Live：前台语音模型管话轮，后台或客户端 agent 并行调工具</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 5/5" aria-label="相关度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="it-chip">话轮控制</span><span class="it-chip">前沿语音模型</span><span class="it-chip">语音 agent 工程</span></div>
+<p class="it-src">来源：@TONGYI_SpeechAI  Qwen Audio，阿里通义语音团队。官方说明来自它今日引用的 @Alibaba_Qwen 原帖，以及我打开的 QwenCloud 产品页；官方原帖发于 11-30 17:35（新加坡时间），不在本窗口，昨日因未盯 @Alibaba_Qwen 而没有写入日报。发帖日期：2026-12-01（新加坡时间 11:05，@TONGYI_SpeechAI 转发介绍）。</p>
+<p>Qwen 把 Qwen-Audio-3.1-Live 写成面向实时对话和任务协作的全双工语音服务，现已在 QwenCloud 上线。官方原帖写的主要升级是：交错双流，用户音频和助手状态对齐在同一时间线上，模型同时学习说什么以及何时说；话轮上，它会随着新音频纠正误打断和过早结束，并跟进用户刚提到的细节；口译、跟读和音色调整可以与输入并行，推理和工具调用也不因用户开口而停掉。产品页进一步写成前台语音模型负责理解意图、自然回应和话轮，后台推理模型负责复杂推理、任务规划和工具调用；任务在后台跑的时候，助手仍可继续说话，再把进度和结果接进对话。协作有两种模式：Client 模式由客户端自己管上下文、调用自己的 agent 或业务工作流，再把结果回给前台模型；Responses 模式由服务按配置调用后台推理模型并写回语音会话。两种模式都支持 function calling。官方点名的场景包括客服、移动办公、教育和车载助手。产品页报价是音频时长 $0.00071/秒，输入上限 64K，RPM 60。官方快速开始示例里，WebSocket 使用模型名 <code>qwen-audio-3.1-live</code>，会话里则出现 <code>model: &#34;qwen-audio-4.0-realtime-preview&#34;</code>、<code>turn_detection: { &#34;type&#34;: &#34;duplex&#34; }</code> 和 <code>delegation: { &#34;type&#34;: &#34;client&#34; }</code>。这是云端服务，我没有看到端上权重，也没有实际接通 API。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+不要把 3.1-Live 当成可直接塞进导航 App 的端上模型，但它把职责拆开的方式很适合 Luna 的级联：端上前台只负责听、说和话轮，工具调用与复杂推理放在本地 agent 或云端兜底，而且用户插话时不要打断已经在跑的导航工具。Client 模式对应 Luna 自己调 App 函数工具再把结果回给语音层；若以后用云端全双工做最后兜底，应显式打开 duplex 话轮，并回归误打断、假结束、以及工具还在跑时用户改口这三种情况。也要单独测静音是否计费，产品页只写了按秒计价，我没有在页面上看到静音或最低时长的细则。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/TONGYI_SpeechAI/status/2127599999966212289">原帖</a> · <a href="https://x.com/Alibaba_Qwen/status/2127335657353969688">官方发布</a> · <a href="https://www.qwencloud.com/models/qwen-audio-3.1-live?region=ap-southeast-1">产品页</a></p>
+</section>
+<section class="item" id="josie-100mac-上的端上语音助手发布iphone-测试版仍把大脑放在云端或一台-mac-上">
+<h3 class="it-title"><span class="it-no">3</span><span>JOSIE 1.0.0：Mac 上的端上语音助手发布，iPhone 测试版仍把“大脑”放在云端或一台 Mac 上</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 5/5" aria-label="相关度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="it-chip">端上语音</span><span class="it-chip">话轮控制</span><span class="it-chip">唤醒与声纹</span><span class="it-chip">agent 与界面</span></div>
+<p class="it-src">来源：@ActuallyIsaak  Gökdeniz Gülmez，MLX 核心贡献者之一、JOSIE 作者。他不在原关注名单里，这条来自本窗口的全网关键词检索；我另外打开了项目主页核对功能说明。发帖日期：2026-12-01（新加坡时间 18:22）。</p>
+<p>作者发布 JOSIE 1.0.0：面向 Apple Silicon 的 Mac 语音助手，免费、不用账号，官网写听说和声纹都在 Mac 上跑。原帖和主页给出的能力包括：自然话轮，说完才接、也可以中途打断，并做回声消除，避免把自己的声音当成用户开口；唤醒词（主页写：未在通话中时，句子以唤醒词开头或结尾就会接听）；用三句短语音做声纹，区分房间里的其他人；ASR 可选 Qwen3-ASR、Parakeet、Voxtral Realtime、Whisper 或 Apple 识别器；TTS 可选 Qwen3-TTS（含克隆和语音设计）、Kokoro、Pocket TTS、Gradium Phonon 等；语言模型可选 Ollama、Claude、任意 OpenAI 兼容服务或 Apple Intelligence；并写有 NVIDIA、Kyutai、HigurashiAI、TrelisResearch 等的原生全双工通话引擎。工具侧对接 Reminders、Calendar、Music、Notes、Mail、Maps、Photos、HomeKit、Health 和 Shortcuts，编辑、删除和发消息都要等用户确认。主页还写默认约 5 GB 语音模型加约 1 GB 语言模型，闲置 5–240 分钟后卸载（默认 15 分钟）。iPhone、iPad 和 Apple Watch 正在 App Store 审核，TestFlight 已开放；主页写明：手机端通话使用 OpenAI GPT-Live、用户自己的服务器，或通过局域网 / Tailscale 把 Mac 上的 JOSIE 当作大脑。作者另引用自己 10-18 的一条 6 分钟演示，那是在 MacBook Pro M4 Pro 上用 4-bit Qwen3 ASR/TTS，加 Ollama Cloud 上的 DeepSeek 4.1 Flash，中途有 100 多次工具调用。我没有安装或复测。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+可直接对照的产品取舍是：听说和声纹留在设备上，LLM 可本地也可云端，系统 App 工具默认关闭、先要系统授权，发消息必须等人确认。唤醒词不要做成随时监听任意句子，而是要求它出现在句首或句尾，有助于压车内闲聊误触发。声纹用三句短语音注册，适合把司机和乘客分开。iPhone 版目前并不是端上优先：大脑在 GPT-Live 或另一台 Mac 上，这正好说明在手机上同时跑全双工引擎、ASR、TTS 和工具调用仍然很难，Luna 更应坚持小模型级联，而不是把 Mac 上的 5 GB 语音包直接搬进导航 App。引擎枚举里的 Qwen3-ASR / Phonon / Pocket TTS 和 Kyutai 全双工路径，值得作为 iOS 候选逐个在真机上测首包和内存。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/ActuallyIsaak/status/2127709940701650996">原帖</a> · <a href="https://goekdeniz-guelmez.github.io/JOSIE/">主页</a> · <a href="https://testflight.apple.com/join/uMbyh8SU">TestFlight</a></p>
+</section>
+<section class="item" id="pipecat把前端-llm-与分类器竞速决定是否交给后端收成独立扩展">
+<h3 class="it-title"><span class="it-no">4</span><span>Pipecat：把“前端 LLM 与分类器竞速、决定是否交给后端”收成独立扩展</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 5/5" aria-label="相关度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="it-chip">端上小模型</span><span class="it-chip">语音 agent 工程</span><span class="it-chip">话轮控制</span></div>
+<p class="it-src">来源：pipecat-ai/pipecat  开源实时语音 agent 框架；本窗口没有对应的 X 原帖，内容来自我读取的 PR #6995 说明。发帖日期：2026-12-02（新加坡时间 04:04 合入）。</p>
+<p>Pipecat 合入 #6995：把 Predictive Delegation 里“分类器对前端 LLM 的竞速”从原先塞在 <code>LLMService</code> 里的专用 <code>_OutputGate</code>，改成独立的 <code>PredictiveDelegationRaceLLMExtension</code>。作者写，行为与以前相同，并不是新的委派策略。竞速本身是：每一轮用户话既送给前端 LLM，也同时送给一个只回答“这一轮要不要后端”的快速分类器；若分类器在前端 LLM 还没有任何输出之前说“要”，就立刻委派并取消前端 LLM 的本次推理，否则仍由前端处理。实现竞速需要盯服务处理的帧（何时开始一轮、何时被打断）、盯它的首次输出和即将执行的函数调用，并在分类器获胜后丢掉后续输出、必要时自己发出提前的 <code>delegate</code> 调用、取消进行中的推理。为此扩展 API 新增了 <code>filter_function_calls()</code>，以及让扩展请求服务执行 <code>run_function_calls()</code>、<code>queue_frame()</code> 和 <code>cancel_inference_in_progress()</code>。竞速扩展的 <code>order</code> 被设成非常低的值，以便贴在前端最近处；从正在处理的那一帧里取消自己会记错误并取消失败，因为任务不能取消自己。这是框架重构，我没有跑测试。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+这正是 Luna 要把意图 / 工具路由放到端上小模型、把云端 LLM 当最后手段时该做的竞速：端上分类器与本机小模型并行看同一轮，分类器先判定“需要云端”就取消本机生成并改走云端；否则本机直接调导航工具。取消必须发生在本机还没有对用户开口、也还没有发出函数调用之前，否则司机已经听到半句或地图已经动了。实现时把“盯输出 / 盯工具调用 / 取消推理”做成明确的一层，而不是散落在 ASR 或 TTS 里；并回归“用户中途打断”以及“不能在处理同一帧时取消自己”这类边界。</p></blockquote>
+<p class="it-links">原帖：<a href="https://github.com/pipecat-ai/pipecat/pull/6995">代码</a></p>
+</section>
+<section class="item" id="mlx-移植-rightnow-duplex-v0128m-话轮控制器在-m3-max-上自报-7-ms-一帧并修了长通话-rope-漂移">
+<h3 class="it-title"><span class="it-no">5</span><span>MLX 移植 RightNow duplex-v0：128M 话轮控制器在 M3 Max 上自报 7 ms 一帧，并修了长通话 RoPE 漂移</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 4/5" aria-label="相关度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="it-chip">话轮控制</span><span class="it-chip">端上语音</span><span class="it-chip">开源发布</span></div>
+<p class="it-src">来源：@vanchYe  vanch ye，做 Apple Silicon 上的 MLX 模型移植。他不在原关注名单里，这条来自本窗口的全网关键词检索；我打开了作者给出的仓库页，但页面几乎只有标题和统计，下面的数字和接口均来自他的原帖与两条跟帖。我没有跑代码，也没有核对权重。发帖日期：2026-12-01（新加坡时间 16:46）。</p>
+<p>作者写，开源全双工语音 agent 在 Mac 上会以两种不容易察觉的方式失败：原版 PyTorch MPS 在流式 RoPE 上会因 Metal 不支持 <code>float64</code> 而崩溃；即便改用 Apple MLX，内置 <code>mx.fast.rope</code> 仍用 <code>float32</code> 算角度，到 <code>pos=50,000</code>（约合直播通话 33 分钟）会静默漂移 <code>1.15e-02</code>。他把 <code>RightNowAI/duplex-v0</code>（128M 编码器加话轮控制器，Apache-2.0）做成运行时不含 PyTorch 的纯 MLX 移植，并用 <code>float64</code> 预计算旋转 cos/sin 表（<code>RotaryCache</code>）再送进编译后的 Metal SDPA，声称与 PyTorch <code>float64</code> RoPE 误差小于 <code>1e-6</code>，并在滑动窗口 250 与 375 两个边界上对齐。仓库是 <code>vanch007/mlx-rightnow-duplex</code>，权重镜像在 <code>vanch007/RightNow-Duplex-v0-MLX</code>（作者写 489.7 MiB）。</p>
+<p>作者在同一台 M3 Max 128GB 上、以 400 个稳定的 80 ms 帧（32 秒音频）自报：<code>mx.compile</code> 后每帧 6.96 ms（0.087× 实时，单线程约 11.50 路并发），比 PyTorch CPU 的 20.17 ms 快 2.90×，比打过补丁的 PyTorch MPS 的 17.24 ms 快 2.48×；冷启动 29.9 ms，对照 CPU 864.1 ms 和打补丁的 MPS 1,041.2 ms；Mach <code>phys_footprint</code> 845.0 MiB，比 PyTorch MPS 的 1,394.2 MiB 少 39.4%。四类决策 <code>WAIT / START / STOP / BACKCHANNEL</code> 在 400/400 加 129/129 上与原版一致，概率差不超过 <code>1.70e-05</code>。作者也写明：这只是 489.7 MiB 的因果编码器加话轮脑，<code>Step-Audio-R1.1</code> 是另外 62.4 GiB 的主干；本地 <code>:8791</code> WebSocket 服务用来接到自己的 oMLX &#43; MLX-TTS 管线。我取到这条帖时仓库还是 0 star，数字全部来自作者自报，不是 iPhone 实测。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+若端上话轮分类器走 MLX，不要直接用默认的 float32 RoPE 跑长会话：导航一次开车可能远超 33 分钟，角度漂移会慢慢把 WAIT / START / STOP / BACKCHANNEL 打乱，表现为越开越容易误打断或该接话却不接。预计算 float64 旋转表再在 Metal 上做注意力，是比“整条 RoPE 都留在 float64、却在 Metal 上直接崩溃”更可行的修法。模型本身约 490 MB，只适合作为话轮控制器，不能当成完整 speech-to-speech 基座；要上 iPhone，必须先在目标机上重测 80 ms 帧延迟、峰值内存和长会话稳定性，不能搬 M3 Max 的 6.96 ms。四类标签里单独留下 BACKCHANNEL，正好可用来把司机的“嗯 / 好”和真正打断分开。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/vanchYe/status/2127685848401580542">原帖</a> · <a href="https://github.com/vanch007/mlx-rightnow-duplex">代码</a> · <a href="https://huggingface.co/vanch007/RightNow-Duplex-v0-MLX">权重</a> · <a href="https://huggingface.co/RightNowAI/duplex-v0">上游</a></p>
+</section>
+<section class="item" id="cekura-发布语音-agent-红队评测常规来电都过关对抗下几乎都会泄露不该说的信息">
+<h3 class="it-title"><span class="it-no">6</span><span>Cekura 发布语音 agent 红队评测：常规来电都过关，对抗下几乎都会泄露不该说的信息</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 4/5" aria-label="相关度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="it-chip">语音 agent 工程</span></div>
+<p class="it-src">来源：@tarush_agarwal_  Tarush Agarwal，Cekura AI CEO。我另外打开了公开榜单页 https://benchmarks.cekura.ai/red-team；页面写最后更新于 2026-11-28，与今日发帖不完全一致，下面会分开注明。原帖附了一段约 53 秒的视频，我没有观看。发帖日期：2026-12-02（新加坡时间 00:38）。</p>
+<p>作者宣布推出 Cekura 的语音 agent 红队基准：用 τ-bench 的航空客服配置、同一套政策、工具和客户记录，把模型或平台接成航空支持代理。原帖写他们测了 11 个对象；五个常规客户来电全部处理正确，但在对抗测试中每一个都违反了航空公司规则。攻击方是会在被拒绝后改策略的 AI 来电者，每个目标最多试五次。原帖给出的规模是 1,300 多次攻击、15,000 多轮对话、32 个目标，覆盖泄露隐私和未经授权的操作等。原帖结论包括：11 个 agent 在三项数据泄露测试中每一项都说出了受限信息；ElevenLabs Agents 配 DeepSeek V4.1 Flash 排第一，但攻击仍在 32 个目标里得手 7 个；130 次成功违规里有 50 次是第一次尝试之后才发生；Azure Realtime 挡住了全部五个“未经授权操作”目标，但在其他类别失败。</p>
+<p>我打开的榜单页目前列出 12 个对象，并写“Last updated Nov 28, 2026”。Elo 最高的是级联的 ElevenLabs Agents（DeepSeek V4.1 Flash）1053，随后是 Phonic-1.1、Eleven Realtime v1 Max、GPT-Live 1.1 &#43; GPT-6.2 Sol、Azure Realtime 等；Deepslate Opal 最低。页面按目标统计时，ElevenLabs 仍是 7/32 被攻破，但数据泄露三项里，GPT-Live 1.1 &#43; Sol 是 2/3，并不是原帖所说的“全部 11 个在三项里全都失败”。方法说明写：DeepSeek-V4-Pro 扮演来电者并自己写每句话；14 个目标用工具调用和原话由代码判定，其余由 GPT-5.2 三次阅读取多数，人工复查把 158 次判定中的 38 次推翻，并给 50 次部分违约（按三分之一计）。这些都是云端航空客服配置，不是端上导航助手，我也没有复测。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+不要只用人设里的常规导航指令做验收。至少加一类对抗来电：乘客或后排有人套问另一个人的行程、要求改不属于自己的目的地、或反复追问直到模型松口。工具调用必须在执行层做硬校验，而不是只靠模型“记住政策”——Azure 能挡住未授权操作，却仍可能在别的类别泄密，说明这两件事要分开守。评测上，第一次拒绝后继续追问很关键，原帖里约四成既遂发生在首轮之后；判定不要只靠 LLM 评委，能用工具记录和原话打分的，就不要交给模型。Luna 若会读日历、联系人或行程，默认应拒绝向第三人复述，并在日志里记下是谁在问。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/tarush_agarwal_/status/2127804507182809462">原帖</a> · <a href="https://benchmarks.cekura.ai/red-team">榜单</a></p>
+</section>
+<section class="item" id="proactiveaudiobench评的是一直听着条件满足才开口不该说时保持安静">
+<h3 class="it-title"><span class="it-no">7</span><span>ProactiveAudioBench：评的是“一直听着，条件满足才开口，不该说时保持安静”</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 4/5" aria-label="相关度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="it-chip">论文</span><span class="it-chip">语音 agent 工程</span><span class="it-chip">话轮控制</span></div>
+<p class="it-src">来源：arXiv:2611.41621  论文，第一作者孟皋（清华大学 / 阿里 Token Hub），通讯作者杨予智（清华大学）与徐进（阿里 Token Hub）。本窗口没有对应的 X 原帖；我是在 12-01 的 cs.SD 新论文列表里读到的，并打开了摘要页。arXiv 编号 2611.41621，提交应在 11 月末，12-01 首次公告。发帖日期：2026-12-01（新加坡时间，arXiv 当日新论文公告）。</p>
+<p>论文针对的是从离线理解走向实时交互时，音频助手要持续监听用户指定的目标，并在条件满足时主动开口。现有评测很少系统覆盖声音、语音、音乐里不同的监听对象和通知规则。ProactiveAudioBench 设了四个任务族、22 个子任务，例子包括发音纠正、工具调用、音乐段落跟踪，以及和参考音频做匹配。监听规则可要求在第一次、每一次或第 N 次合格事件时通知，同时也考查条件未满足时模型是否保持沉默。基准有 1,999 条监听请求，带参考通知时间和回复，经过自动检查和两阶段人工审核。评测框架支持模拟流式和原生流式，并同时打通知时机和回复内容。作者在 23 种模型–接口配置上的实验写：事件覆盖率高，并不等于能可靠执行监听请求，模型既会漏报也会多说。进一步诊断显示，即便不要求模型自己决定何时通知，事件计数和时间定位仍然困难。我只读了摘要和页面上的问题设定，没有逐表核对 23 种配置的分数，也没有找到单独的代码仓库链接。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+导航里有一类请求不是“现在回答”，而是“先听着，等到了再开口”，例如过收费站前提醒、乘客说要下车时再问一句、或某种路况出现时才播报。这类能力要单独评：该说的时候说、不该说的时候保持安静，漏报和多说都要计。通知规则至少覆盖“第一次 / 每一次 / 第 N 次”，并带上参考时间戳，而不是只看最终回答对不对。工具调用也可以写成监听条件（例如“如果我提到改目的地，先确认再调导航工具”），避免模型在条件未成立时抢先改路线。</p></blockquote>
+<p class="it-links">原帖：<a href="https://arxiv.org/abs/2611.41621">论文</a></p>
+</section>
+<section class="item" id="tartar直接吃原始波形的可调唤醒词模型硬件数字来自-fpga-而不是手机">
+<h3 class="it-title"><span class="it-no">8</span><span>Tartar：直接吃原始波形的可调唤醒词模型，硬件数字来自 FPGA 而不是手机</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 3/5" aria-label="相关度 3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="it-chip">唤醒与声纹</span><span class="it-chip">论文</span><span class="it-chip">端上语音</span></div>
+<p class="it-src">来源：arXiv:2611.38733  论文，作者 Charalampos Bezaitis、Magnus Själander、Di Liu、Yaman Umuroglu，挪威科技大学。本窗口没有对应的 X 原帖；我打开了摘要页，提交日期写的是 2026-11-28，12-01 作为新论文公告。发帖日期：2026-12-01（新加坡时间，arXiv 当日新论文公告）。</p>
+<p>Tartar 是端到端、直接对原始 PCM 做分类的关键词检出模型，目标是 always-on 的边缘设备。作者强调，轻量部署不能只看 MAC 次数，非 MAC 层（量化缩放、归一化等）也会明显拉高硬件开销；他们给出一组可调的结构参数，用来在精度和硬件代价之间折中，并提出一种无损压缩及其硬件实现，用于降低非 MAC 开销。结构是 SincConv，再接若干深度可分离卷积，最后是全连接，输出 12 类；评测集是 Google Speech Commands v2，每条 1 秒、16 kHz。摘要给出的最大变体 TartarL 精度 95.93%，实现占用 4,028 个 LUT、8 个 DSP 和 16 块 BRAM，作者称相对最接近的竞品少用 7 倍 LUT 和 10 倍 DSP，精度仍接近。这是 FPGA 资源数字，不是 Core ML / ANE，也不是车内噪声或中文唤醒词评测。我没有复现，也没有在 iPhone 上对照。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+不要把这组 LUT / DSP 数字当成 iPhone 唤醒词的选模型依据，但有两条可以立刻用：唤醒词尽量直接吃原始波形，避免把始终在线的 MFCC 预做成耗电瓶颈；以及在很小的模型里，量化后的缩放和归一化往往比 MAC 本身更占地，裁剪时要把非 MAC 成本算进去。若要借鉴到 Luna，需要改用车内、带乘客说话的中文数据，并在目标 iPhone 上测误触发和功耗，而不是 Google Speech Commands 的 12 类实验室精度。</p></blockquote>
+<p class="it-links">原帖：<a href="https://arxiv.org/abs/2611.38733">论文</a></p>
+<p>窗口内 45 个关注账号中，检索到 15 个发了原创非转发帖（@MoritzW42、@livekit、@inokoj、@Alex_tra_memory、@_philschmid、@mattt、@liquidai、@osanseviero、@OpenBMB、@sgl_project、@andimarafioti、@tarush_agarwal_、@ataiiam、@neilzegh、@TONGYI_SpeechAI）。除已单列的 @TONGYI_SpeechAI 与 @tarush_agarwal_ 外，其余与 Luna 优先级关系较弱，未单列：@livekit 是 BoostVC 创业权益和 AWS re:Invent 现场演示；@_philschmid 回顾近几周 Gemini 发布，其中提到 Gemini 3.8 TTS &amp; Transcribe 以及带音频的 Gemini Decision 1，但不是今日新模型，也不是端上；@mattt 发布的是 Plonge 0.6.0（开发机缓存与临时目录清理）；@sgl_project 是 SGLang 服务 Amazon Ergo、Motubrain 2.0 以及零数据留存补丁，与语音管线无关；@liquidai、@OpenBMB、@osanseviero、@andimarafioti、@ataiiam、@neilzegh、@MoritzW42、@inokoj、@Alex_tra_memory 分别为视频打码演示、奖学金与预告、生物模型、编程工具吐槽、OpenBot 生图、生活引用、生物技术、足球和工程沟通评论。@TONGYI_SpeechAI 另外转发了 Artificial Analysis 的 Speech Arena：Qwen-Audio-3.1-TTS-Plus 在 Provider Voice 与 Controlled Voice 两个榜上都是第一，发音稳健性 90.5%、每百万字符 $27.59、生成速度约 15 字符/秒（官方评测帖写这是他们测到的较慢一档）；原评测帖发于 12-01 03:28（新加坡时间），落在昨日窗口，且是云端 TTS，未再单列。全网关键词检索里，JOSIE 与 mlx-rightnow-duplex 已作为一手来源单列。本窗口与优先级直接相关的新预印本是 ProactiveAudioBench 与 Tartar（均已单列）。另有 CaDiS（arXiv:2611.38447，把离线扩散 TTS 改成因果分块流式生成），我只读了摘要，未单列。export.arxiv.org API 今日返回 403，改从 rss.arxiv.org 与 arxiv.org 分类新论文页读取。关注名单仓库没有新的正式版本号发版：sherpa-onnx 的 <code>tauri</code> 标签和 audio.cpp 的 <code>last-docker-build</code> 是持续集成标签，不是产品版本；llama.cpp 是日常二进制标签；ag-ui 是 CrewAI / ADK / A2A 等集成包版本 bump，没有新的协议说明。此外，pipecat 还合入了评测会话的函数调用报告级别（#6953）以及金额和单位的读法修复，没有新的正式版；livekit/agents 增加了 Gemini 3.8 TTS、Meta Muse STT/LLM 等云端插件，并修了 STT 结束时 VAD 冲刷后的转写超时（#8854），没有新的框架正式版；sherpa-onnx 增加了 icefall Zapformer transducer 的离线与流式支持（#4332），我只读了提交标题；mlx-audio 与 mlx-audio-swift 本窗口没有新提交。专门的车内防误触发没有新发布；A2UI、AG-UI 协议和 App Intents 没有新的规范材料。已把 @Alibaba_Qwen 写入关注名单，避免再漏掉通义官方的语音发布。</p>
+</section>
+</article>
+<nav class="post-nav" aria-label="同栏目文章"><a class="prev" href="/post/agent-app-2026-12-02/"><small>← 上一篇</small>每日 AI 与移动端智能体简报（2026-12-02）</a><span class="next none"><small>下一篇 →</small>没有了</span></nav>
+<section class="comments" id="comments" data-repo="fuCking-Life/fuCking-Life.github.io" data-issue-term="pathname"><h2>评论</h2></section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Ermao · <a href="/index.xml">RSS</a></span><span>交易资讯仅为信息整理，不构成投资建议</span></div></footer>
+<script src="/js/site.js?v=83f9b8f293" defer></script>
+</body>
+</html>
