@@ -4,8 +4,10 @@ Every post lives as a JSON record in ``_publisher/posts/<slug>.json``. A build
 reads all records and writes the homepage, post pages, column (category) and
 tag pages, the archive, RSS feeds, the sitemap, ``404.html``, and the
 ``/daily/`` page, and, when ``_publisher/gjd-home.json`` exists, the homepage
-追踪国家队 module. Nothing is spliced into existing HTML, so a build from the
-same records always gives the same files.
+追踪国家队 module. When ``_publisher/hyd-home.json`` exists, the 行业 ETF 复盘
+module is written directly under that one. Nothing is spliced into existing
+HTML, so a build from the same records always gives the same files. ``/hyd/``
+is not generated here and is not cleaned: it is not listed in ``OWNED_DIRS``.
 
 ``publish.py`` is the command-line entry point; this module has no CLI.
 """
@@ -33,6 +35,17 @@ DISCLAIMER = "交易资讯仅为信息整理，不构成投资建议"
 # override it; omitting the field still prints this sentence.
 GJD_NOTE = "净流入为份额变动 × 当日均价，是近似值。大涨日无法区分汇金与追涨资金。不构成投资建议。"
 GJD_HOME_REL = "_publisher/gjd-home.json"
+# Homepage 行业 ETF 复盘 module. /hyd/ itself is static and is not rewritten.
+HYD_HOME_REL = "_publisher/hyd-home.json"
+# Phrases that belong to the local preview, not a public page.
+_HYD_INTERNAL = (
+    "本环境实采",
+    "本地预览",
+    "不是线上",
+    "不是日更",
+    "本预览",
+    "2026-12-03",
+)
 TZ = ZoneInfo("Asia/Shanghai")
 
 HERE = Path(__file__).resolve().parent
@@ -53,6 +66,8 @@ DISCLAIMER_LEAD = re.compile(r"^本文只做信息整理(?:[，,]?\s*不构成�
 
 # Directories a build owns. A subdirectory of these that holds only
 # index.html / index.xml and matches no current post or term is removed.
+# /hyd/ stays out of this tuple: the column page, hyd.css, and hyd.js are
+# static, and a rebuild must not regenerate or delete them.
 OWNED_DIRS = ("post", "categories", "tags")
 GENERATED_NAMES = {"index.html", "index.xml"}
 
@@ -538,6 +553,7 @@ class Shell:
         kind: str = "website",
         extra_body: str = "",
         wide: bool = False,
+        extra_head: str = "",
     ) -> str:
         full_title = title if title == SITE_TITLE else f"{title} · {SITE_TITLE}"
         v = self.asset_version
@@ -560,6 +576,7 @@ class Shell:
             f"{THEME_BOOT}\n"
             f"{FONT_LINKS}\n"
             f'<link rel="stylesheet" href="/{CSS_REL}?v={v}">\n'
+            f"{extra_head}"
             "</head>\n"
             + ('<body class="wide">\n' if wide else "<body>\n")
             + f"{self.header(current)}\n"
@@ -594,12 +611,16 @@ LEARN_NAV_KEY = "learn-progress"
 # 不由本生成器生成，重建时也不会被清理（只清理 post/ categories/ tags/ 下的过期目录）。
 # 首页上的同名模块是另一件事：读 GJD_HOME_REL，写进 index.html 的左栏。
 GJD_NAV_KEY = "gjd"
+# 「行业 ETF 复盘」：/hyd/ 是本栏目自己的静态页（index.html + hyd.css + hyd.js），
+# 同样不进 OWNED_DIRS。首页模块读 HYD_HOME_REL，紧挨在追踪国家队下面。
+HYD_NAV_KEY = "hyd"
 
 
 def build_nav() -> list[tuple[str, str, str]]:
     nav = [("home", "首页", "/")]
     nav.extend((column.name, column.nav_label, column.nav_target) for column in COLUMNS)
     nav.append((GJD_NAV_KEY, "追踪国家队", "/gjd/"))
+    nav.append((HYD_NAV_KEY, "行业 ETF", "/hyd/"))
     nav.append((LEARN_NAV_KEY, "学习进度", "/learn/"))
     nav.append(("archive", "归档", "/post/"))
     return nav
@@ -867,10 +888,197 @@ def render_gjd_home(data: dict | None) -> str:
     )
 
 
+# ---------------------------------------------- homepage 行业 ETF 复盘 module
+
+
+def _hyd_error(message: str) -> PublishError:
+    return PublishError(f"{HYD_HOME_REL}: {message}")
+
+
+def _hyd_text(value, label: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise _hyd_error(f"{label} must be a non-empty string")
+    for phrase in _HYD_INTERNAL:
+        if phrase in value:
+            raise _hyd_error(f"{label} contains internal wording {phrase!r}")
+    return value
+
+
+def _hyd_date(value, label: str) -> str:
+    try:
+        datetime.strptime(value, "%Y-%m-%d")
+    except (TypeError, ValueError) as exc:
+        raise _hyd_error(f"{label} must be YYYY-MM-DD") from exc
+    return value
+
+
+def _hyd_number(value, label: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise _hyd_error(f"{label} must be a number")
+    return float(value)
+
+
+def _hyd_count(value, label: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise _hyd_error(f"{label} must be an integer")
+    return value
+
+
+def _hyd_leaders(data: dict, key: str) -> list[dict]:
+    rows = data.get(key)
+    if not isinstance(rows, list) or not rows:
+        raise _hyd_error(f"{key} must be a non-empty list")
+    out = []
+    for index, row in enumerate(rows):
+        if not isinstance(row, dict):
+            raise _hyd_error(f"{key}[{index}] must be an object")
+        out.append(
+            {
+                "sector": _hyd_text(row.get("sector"), f"{key}[{index}].sector"),
+                "shares_yi": _hyd_number(row.get("shares_yi"), f"{key}[{index}].shares_yi"),
+            }
+        )
+    return out
+
+
+def _hyd_signed(value: float) -> tuple[str, str]:
+    """Two-decimal share change. The unit on the page is 亿份, never 亿元."""
+    rounded = round(float(value), 2)
+    if rounded == 0:
+        return "0.00", ""
+    if rounded > 0:
+        return f"+{rounded:.2f}", "hyd-up"
+    return f"−{abs(rounded):.2f}", "hyd-down"
+
+
+def load_hyd_home(root: Path) -> dict | None:
+    """The current 行业 ETF 复盘 homepage module, or None when the file is absent.
+
+    Display numbers are formatted here (two decimals, 亿份). The file stores
+    the unrounded share changes. A later day replaces the file and rebuilds.
+    """
+    path = root / HYD_HOME_REL
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise _hyd_error(f"not valid JSON ({exc})") from exc
+    if not isinstance(data, dict):
+        raise _hyd_error("must be an object")
+    focus = data.get("focus")
+    if not isinstance(focus, dict):
+        raise _hyd_error("focus must be an object")
+    sector = _hyd_text(focus.get("sector"), "focus.sector")
+    href = focus.get("href") or f"/hyd/#{sector}"
+    if not isinstance(href, str) or not href.strip():
+        raise _hyd_error("focus.href must be a string")
+    if href.startswith("detail.html"):
+        href = "/hyd/" + href[len("detail.html"):]
+    observations = data.get("observations")
+    if not isinstance(observations, list) or not observations:
+        raise _hyd_error("observations must be a non-empty list")
+    lines = []
+    for index, row in enumerate(observations):
+        if isinstance(row, str):
+            text = row
+        elif isinstance(row, dict):
+            text = row.get("text")
+        else:
+            raise _hyd_error(f"observations[{index}] must be an object")
+        lines.append(_hyd_text(text, f"observations[{index}].text"))
+    return {
+        "as_of": _hyd_date(data.get("as_of"), "as_of"),
+        "jisilu_session": _hyd_text(data.get("jisilu_session"), "jisilu_session"),
+        "sse_corresponding": _hyd_date(data.get("sse_corresponding"), "sse_corresponding"),
+        "sse_session": _hyd_text(data.get("sse_session"), "sse_session"),
+        "universe_count": _hyd_count(data.get("universe_count"), "universe_count"),
+        "full_sample": _hyd_count(data.get("full_sample"), "full_sample"),
+        "leaders_in": _hyd_leaders(data, "leaders_in"),
+        "leaders_out": _hyd_leaders(data, "leaders_out"),
+        "focus": {
+            "sector": sector,
+            "href": href,
+            "title": _hyd_text(focus.get("title"), "focus.title"),
+            "body": _hyd_text(focus.get("body"), "focus.body"),
+        },
+        "observations": lines,
+        "footnote": _hyd_text(data.get("footnote"), "footnote"),
+    }
+
+
+def render_hyd_home(data: dict | None) -> str:
+    """Homepage module. ``data`` is the normalized object from ``load_hyd_home``."""
+    if not data:
+        return ""
+    when = datetime.strptime(data["as_of"], "%Y-%m-%d").replace(tzinfo=TZ)
+    date_note = (
+        f'<span class="sec-date"><b>{month_day(when)}</b>{weekday_zh(when)}'
+        f' · 集思录{esc(data["jisilu_session"])}</span>'
+    )
+    desc = (
+        f'行业与主题 {data["universe_count"]} 只 · 净申赎份额（亿份）· '
+        "近 5 / 近 20 日为窗口首末日份额差，不是连续增减"
+    )
+
+    def column(title: str, rows: list[dict]) -> str:
+        items = []
+        for row in rows:
+            text, tone = _hyd_signed(row["shares_yi"])
+            klass = f"val {tone}" if tone else "val"
+            items.append(
+                "<li>"
+                f'<span class="name">{esc(row["sector"])}</span>'
+                f'<span class="{klass}">{text}<span class="unit"> 亿份</span></span>'
+                "</li>"
+            )
+        return f'<div class="hyd-col"><h3>{esc(title)}</h3><ol>{"".join(items)}</ol></div>'
+
+    facts = "".join(f"<li>{esc(line)}</li>" for line in data["observations"])
+    focus = data["focus"]
+    return (
+        '<section class="section hyd-home" id="行业ETF复盘">'
+        + '<div class="sec-head">'
+        + f"<h2>{dot('hyd')}<span class=\"hyd-sec-title\">行业 ETF 复盘</span>{date_note}</h2>"
+        + '<div class="sec-links"><a class="more" href="/hyd/">完整复盘 →</a></div>'
+        + "</div>"
+        + f'<p class="sec-desc">{esc(desc)}</p>'
+        + '<div class="hyd-lead">'
+        + column("净申购最多", data["leaders_in"])
+        + column("净赎回最多", data["leaders_out"])
+        + "</div>"
+        + '<div class="hyd-focus">'
+        + '<p class="kicker">值得点进去</p>'
+        + f'<h3><a href="{esc(focus["href"])}">{esc(focus["title"])}</a></h3>'
+        + f'<p>{esc(focus["body"])}</p>'
+        + "</div>"
+        + '<div class="hyd-facts">'
+        + '<div class="sub-h">可核对的观察</div>'
+        + f"<ul>{facts}</ul></div>"
+        + f'<p class="hyd-note">{esc(data["footnote"])}</p>'
+        + "</section>"
+    )
+
+
+def hyd_stylesheet(root: Path) -> str:
+    """Versioned href for the column stylesheet, or "" when the file is absent."""
+    path = root / "hyd" / "hyd.css"
+    if not path.is_file():
+        return ""
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+    return f"/hyd/hyd.css?v={digest}"
+
+
 # ----------------------------------------------------------------------- pages
 
 
-def render_home(shell: Shell, posts: list[PostRecord], gjd: dict | None = None) -> str:
+def render_home(
+    shell: Shell,
+    posts: list[PostRecord],
+    gjd: dict | None = None,
+    hyd: dict | None = None,
+    hyd_css: str = "",
+) -> str:
     intro = (
         '<section class="intro">'
         f'<img src="{PROFILE_IMAGE}" alt="{AUTHOR} 的头像" width="72" height="72">'
@@ -894,6 +1102,9 @@ def render_home(shell: Shell, posts: list[PostRecord], gjd: dict | None = None) 
     gjd_html = render_gjd_home(gjd)
     if gjd_html:
         main.append(gjd_html)
+    hyd_html = render_hyd_home(hyd)
+    if hyd_html:
+        main.append(hyd_html)
     claimed = {column.name for column in COLUMNS}
     others: dict[str, list[PostRecord]] = {}
     for post in posts:
@@ -912,6 +1123,7 @@ def render_home(shell: Shell, posts: list[PostRecord], gjd: dict | None = None) 
         + (f'<aside class="home-side" aria-label="其他栏目">{"".join(side)}</aside>' if side else "")
         + "</div>"
     )
+    extra_head = f'<link rel="stylesheet" href="{esc(hyd_css)}">\n' if hyd_html and hyd_css else ""
     return shell.page(
         title=SITE_TITLE,
         description=BIO,
@@ -919,6 +1131,7 @@ def render_home(shell: Shell, posts: list[PostRecord], gjd: dict | None = None) 
         body=intro + "\n" + grid,
         current="home",
         wide=True,
+        extra_head=extra_head,
     )
 
 
@@ -1200,7 +1413,8 @@ def build_site(root: Path, records: list[PostRecord], daily_dates: list[str] | N
     shell = Shell(asset_version=asset_version(root), year=year, nav=build_nav())
     files: dict[str, str] = {}
 
-    files["index.html"] = render_home(shell, posts, load_gjd_home(root))
+    hyd = load_hyd_home(root)
+    files["index.html"] = render_home(shell, posts, load_gjd_home(root), hyd, hyd_stylesheet(root))
     files["404.html"] = render_404(shell)
     files["post/index.html"] = render_archive(shell, posts)
 
@@ -1280,6 +1494,7 @@ def build_site(root: Path, records: list[PostRecord], daily_dates: list[str] | N
     sitemap.append(("/daily/", daily_newest))
     sitemap.append(("/learn/", None))
     sitemap.append(("/gjd/", None))
+    sitemap.append(("/hyd/", None))
     sitemap.append(("/categories/", newest))
     sitemap.extend((f"/categories/{urlize(name)}/", ps[0].when) for name, ps in categories)
     if tags:
