@@ -1,0 +1,295 @@
+/* 行业 ETF 复盘. Column stylesheet for the homepage module and /hyd/.
+   --c-hyd is also set in css/site.css so the dot still has a color. */
+:root {
+  --c-hyd: #3f6f64;
+}
+:root[data-theme="dark"] {
+  --c-hyd: #7fbfb0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --c-hyd: #7fbfb0;
+  }
+}
+
+.home-main .hyd-home {
+  border-top: 1px solid var(--rule);
+  margin-top: 12px;
+  padding: 28px 0 16px;
+}
+.hyd-lead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+.hyd-col {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 14px 16px 12px;
+}
+.hyd-col h3 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.hyd-col ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hyd-col li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+.hyd-col li:first-child { border-top: 0; padding-top: 0; }
+.hyd-col .name { font-weight: 600; white-space: nowrap; word-break: keep-all; }
+.hyd-col .val { font-weight: 650; font-size: 16.5px; letter-spacing: -0.2px; }
+.hyd-col .unit, .hyd-meta, .hyd-empty {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+.hyd-up { color: #c2413a; }
+.hyd-down { color: #2f7d5b; }
+
+.hyd-focus {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 14px 16px 12px;
+  margin: 0 0 14px;
+}
+.hyd-focus .kicker {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+.hyd-focus h3 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.35;
+}
+.hyd-focus p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+.hyd-focus a { color: var(--link); }
+.hyd-focus a:hover { text-decoration: underline; }
+
+.hyd-facts { margin: 0 0 8px; }
+.hyd-facts .sub-h { margin-bottom: 4px; }
+.hyd-facts ul {
+  margin: 4px 0 0;
+  padding-left: 1.15em;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.hyd-facts li { margin: 0 0 2px; }
+.hyd-note { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+
+.hyd-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: end;
+  margin: 0 0 18px;
+}
+.hyd-field label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.hyd-field input[type="date"] {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.hyd-tabs {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.hyd-tabs button {
+  font: inherit;
+  font-size: 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.hyd-tabs button[aria-selected="true"] {
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+.hyd-tabs button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: -2px;
+}
+
+.hyd-panel[hidden] { display: none; }
+
+.hyd-table-wrap { overflow-x: auto; margin: 0 0 22px; }
+.hyd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.hyd-table th, .hyd-table td {
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  padding: 8px 10px 8px 0;
+  vertical-align: top;
+}
+.hyd-table th { font-size: 12.5px; color: var(--muted); font-weight: 600; word-break: keep-all; line-break: strict; }
+.hyd-table td.num, .hyd-table th.num { text-align: right; padding-right: 0; }
+.hyd-table .sector-btn {
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.hyd-table .sector-btn::before {
+  content: "▸ ";
+  color: var(--muted);
+  font-weight: 400;
+}
+.hyd-table tr.is-open .sector-btn::before { content: "▾ "; }
+.hyd-table .funds td {
+  background: color-mix(in srgb, var(--code-bg) 70%, var(--surface));
+  border-bottom: 1px solid var(--rule);
+}
+.hyd-funds {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin: 4px 0 6px;
+}
+.hyd-funds th, .hyd-funds td {
+  padding: 5px 10px 5px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.hyd-funds th { word-break: keep-all; line-break: strict; }
+.hyd-empty { display: block; padding: 4px 0 2px; }
+
+.hyd-legend,
+.hyd-home .sec-desc,
+.hyd-page .sec-desc {
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+.page-head .hyd-date {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .hyd-lead, .hyd-kpis { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .hyd-focus h3 { font-size: 20px; }
+  .hyd-col .val { font-size: 15.5px; }
+}
+
+/* Title stays on one line; date moves under it on narrow screens. */
+.hyd-sec-title,
+.hyd-nowrap,
+.hyd-page .page-head h1 {
+  white-space: nowrap;
+}
+.hyd-home .sec-head h2 {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+/* ISO date list, not a native date input (which may show 12/02/2026). */
+.hyd-field select#trade-date,
+.hyd-date-select {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-width: 11.5em;
+}
+
+/* Sector / fund names must not wrap mid-word (e.g. 稀 / 有金 / 属). */
+.hyd-table .sector-btn,
+.hyd-table td.sector,
+.hyd-table th.sector {
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  line-break: strict;
+}
+.hyd-funds .code,
+.hyd-funds .name {
+  word-break: keep-all;
+  overflow-wrap: normal;
+  line-break: strict;
+}
+.hyd-funds .code { white-space: nowrap; }
+
+.hyd-cov {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.hyd-table td.cov, .hyd-table th.cov { font-size: 12.5px; color: var(--muted); }
+.hyd-legend code, .hyd-note code, .hyd-date code {
+  font-size: 0.95em;
+}
+
+@media (max-width: 640px) {
+  .hyd-home .sec-head {
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+  .hyd-home .sec-head h2 {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .hyd-home .sec-date {
+    flex: 1 0 100%;
+    margin-left: 19px; /* 9px dot + 10px gap, sits under the title */
+    white-space: nowrap;
+  }
+  .hyd-home .sec-links { flex: none; }
+  .hyd-page .page-head h1 { white-space: nowrap; }
+  .hyd-table .sector-btn,
+  .hyd-table td.sector {
+    white-space: nowrap;
+    word-break: keep-all;
+  }
+}

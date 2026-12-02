@@ -784,5 +784,129 @@ class DigestStructureTests(unittest.TestCase):
         self.assertEqual(rec.summary_text, "成交缩量。")
 
 
+class HydHomeTests(unittest.TestCase):
+    """行业 ETF 复盘 is a homepage module plus a static /hyd/ page."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="site-hyd-"))
+        make_site(self.tmp)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def test_nav_follows_gjd_and_hyd_is_not_owned(self):
+        self.assertEqual(sitegen.OWNED_DIRS, ("post", "categories", "tags"))
+        labels = [label for _key, label, _href in sitegen.build_nav()]
+        self.assertLess(labels.index("追踪国家队"), labels.index("行业 ETF"))
+        self.assertLess(labels.index("行业 ETF"), labels.index("学习进度"))
+
+    def test_rebuild_leaves_the_static_page_and_gjd_chart(self):
+        hyd = self.tmp / "hyd"
+        hyd.mkdir()
+        (hyd / "index.html").write_text("HYD-PAGE", encoding="utf-8")
+        (hyd / "hyd.css").write_text("/* hyd */", encoding="utf-8")
+        (hyd / "hyd.js").write_text("/* js */", encoding="utf-8")
+        gjd = self.tmp / "gjd"
+        gjd.mkdir()
+        (gjd / "index.html").write_text("GJD-PAGE", encoding="utf-8")
+        (gjd / "echarts.min.js").write_text("/* echarts */", encoding="utf-8")
+        publish.rebuild_only(self.tmp)
+        self.assertEqual((hyd / "index.html").read_text(encoding="utf-8"), "HYD-PAGE")
+        self.assertEqual((hyd / "hyd.css").read_text(encoding="utf-8"), "/* hyd */")
+        self.assertEqual((gjd / "index.html").read_text(encoding="utf-8"), "GJD-PAGE")
+        self.assertEqual((gjd / "echarts.min.js").read_text(encoding="utf-8"), "/* echarts */")
+        home = (self.tmp / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("hyd-home", home)
+        self.assertIn('href="/hyd/">行业 ETF</a>', home)
+        files = sitegen.build_site(self.tmp, [])
+        self.assertIn("https://fuCking-Life.github.io/hyd/", files["sitemap.xml"])
+
+    def test_module_matches_the_reconcile_and_sits_under_gjd(self):
+        data = json.loads((SITE / "_publisher" / "hyd-home.json").read_text(encoding="utf-8"))
+        self.assertEqual([row["sector"] for row in data["leaders_in"]], ["稀有金属", "机器人", "煤炭"])
+        self.assertEqual([row["shares_yi"] for row in data["leaders_in"]], [5.815, 4.26, 1.69])
+        self.assertEqual([row["sector"] for row in data["leaders_out"]], ["半导体", "通信", "人工智能"])
+        self.assertEqual([row["shares_yi"] for row in data["leaders_out"]], [-24.26, -8.7505, -7.87])
+        self.assertEqual(data["leaders_out"][0]["n"], 50)
+        self.assertEqual(data["leaders_out"][0]["cash_yi"], -17.9563)
+        self.assertEqual(data["focus"]["sector"], "半导体")
+        detail = json.loads((SITE / "_publisher" / "hyd-detail-2026-12-02.json").read_text(encoding="utf-8"))
+
+        def sector(window: str, name: str) -> dict:
+            return next(row for row in detail[window]["sectors"] if row["sector"] == name)
+
+        rare = sector("d1", "稀有金属")
+        self.assertEqual((rare["n"], rare["shares_yi"], rare["cash_yi"]), (17, 5.815, 5.8492))
+        robot = sector("d1", "机器人")
+        self.assertEqual((robot["n"], robot["shares_yi"], robot["cash_yi"]), (18, 4.26, 4.9238))
+        semi = sector("d1", "半导体")
+        self.assertEqual((semi["n"], semi["shares_yi"], semi["cash_yi"]), (50, -24.26, -17.9563))
+        self.assertEqual(sector("d5", "机器人")["shares_yi"], 22.1)
+        self.assertEqual((detail["d20"]["n_comparable"], detail["d20"]["n_total"]), (781, 790))
+
+        loaded = sitegen.load_hyd_home(SITE)
+        shell = sitegen.Shell(asset_version="test", year=2026, nav=sitegen.build_nav())
+        home = sitegen.render_home(
+            shell, [], gjd=sitegen.load_gjd_home(SITE), hyd=loaded, hyd_css=sitegen.hyd_stylesheet(SITE)
+        )
+        self.assertLess(home.index('id="追踪国家队"'), home.index('id="行业ETF复盘"'))
+        start = home.index('<section class="section hyd-home"')
+        module = home[start:home.index("</section>", start) + len("</section>")]
+        self.assertIn("+5.82<span class=\"unit\"> 亿份</span>", module)
+        self.assertIn("+4.26<span class=\"unit\"> 亿份</span>", module)
+        self.assertIn("+1.69<span class=\"unit\"> 亿份</span>", module)
+        self.assertIn("−24.26<span class=\"unit\"> 亿份</span>", module)
+        self.assertIn("−8.75<span class=\"unit\"> 亿份</span>", module)
+        self.assertIn("−7.87<span class=\"unit\"> 亿份</span>", module)
+        self.assertIn('href="/hyd/#半导体"', module)
+        self.assertIn("半导体当日净赎回 24.26 亿份", module)
+        self.assertIn("−17.96 亿元", module)
+        self.assertIn("<b>12-02</b>周三 · 集思录盘前", module)
+        self.assertIn("集思录 2026-12-02 盘前", module)
+        self.assertIn("2026-12-01 盘后", module)
+        self.assertIn("790/790", module)
+        self.assertIn("781/790", module)
+        self.assertIn("1,472", module)
+        self.assertIn("份额取自集思录 ETF 列表；分类、汇总与观察由本站计算。", module)
+        self.assertIn("仅供研究，不构成投资建议。", module)
+        self.assertIn('href="/hyd/hyd.css?v=', home)
+        for phrase in ("本环境实采", "本地预览", "不是线上", "本预览", "2026-12-03", "吸筹", "跑路", "弱信号", "温度计", "建仓", "抱团", "出货", "主力吸筹", "国家队买入"):
+            self.assertNotIn(phrase, module)
+        page = (SITE / "hyd" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(">2026-12-02</option>", page)
+        self.assertNotIn("12/02/2026", page)
+        self.assertNotIn("本地预览", page)
+        self.assertNotIn("本环境实采", page)
+        self.assertIn("+22.10", page)
+        self.assertIn("shares(2026-12-02) − shares(2026-11-26)", page)
+        self.assertIn("shares(2026-12-02) − shares(2026-11-05)", page)
+        self.assertIn("781/790", page)
+        self.assertIn('class="on" aria-current="page" href="/hyd/">行业 ETF</a>', page)
+        self.assertIn("<h1>行业 ETF 复盘</h1>", page)
+
+    def test_bad_file_fails_the_build(self):
+        path = self.tmp / "_publisher" / "hyd-home.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("{", encoding="utf-8")
+        with self.assertRaises(publish.PublishError):
+            publish.rebuild_only(self.tmp)
+        good = json.loads((SITE / "_publisher" / "hyd-home.json").read_text(encoding="utf-8"))
+        good["footnote"] = "本环境实采，不是线上日更。"
+        path.write_text(json.dumps(good, ensure_ascii=False), encoding="utf-8")
+        with self.assertRaises(publish.PublishError) as caught:
+            sitegen.load_hyd_home(self.tmp)
+        self.assertIn("本环境实采", str(caught.exception))
+
+    def test_css_token_does_not_replace_typography(self):
+        css = (SITE / "css" / "site.css").read_text(encoding="utf-8")
+        self.assertEqual(css.count("--c-hyd:"), 3)
+        self.assertIn("--c-hyd: #3f6f64;", css)
+        self.assertIn("--c-hyd: #7fbfb0;", css)
+        self.assertIn("--c-gjd: #5b4fc7;", css)
+        self.assertIn(".prose { font-size: 17px; line-height: 1.85;", css)
+        self.assertIn(".entry p { font-size: 15px;", css)
+        self.assertIn(".nav { flex-wrap: wrap; gap: 6px 12px; }", css)
+
+
 if __name__ == "__main__":
     unittest.main()

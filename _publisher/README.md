@@ -78,6 +78,8 @@ The columns are listed in `COLUMNS` in `sitegen.py`, in nav order:
 
 Under 日报, still in the left column, the homepage shows 追踪国家队 when `_publisher/gjd-home.json` exists. That file is the current day's verdict (date, pill, headline, 吸筹/跑路 calls, KPIs, flows, and what to watch). It is not a post and not a `/daily/` item. Edit the file and run `--rebuild` to publish the next day. The link goes to `/gjd/`, which this generator does not build. If `note` is omitted, the page still prints: 净流入为份额变动 × 当日均价，是近似值。大涨日无法区分汇金与追涨资金。不构成投资建议。
 
+Directly under that module, the homepage shows 行业 ETF 复盘 when `_publisher/hyd-home.json` exists. That file is the day's industry and theme ETF share changes (leaders, one focus sector, and checkable observations). It is not a post. Edit the file and run `--rebuild`. The link goes to `/hyd/`. This generator does not build or clean `/hyd/` (`hyd` is not in `OWNED_DIRS`). The page there is static HTML plus `hyd/hyd.css` and `hyd/hyd.js`, and the homepage links that stylesheet for the module. Share changes on the module are printed in 亿份. The detail payload for the static page is `_publisher/hyd-detail-2026-12-02.json`; replacing the page is a separate edit, not a second homepage pipeline. `--c-hyd` lives in `css/site.css`. The publisher never rewrites `css/site.css`, `js/site.js`, `daily/feed.css`, or anything under `/gjd/`.
+
 A post whose category is not a column still gets its own category page, and the homepage shows it in a section named after that category below the columns. Every category and tag has a page and an RSS feed.
 
 Listing summaries leave out opening lines that start with `时间窗口`, `覆盖范围`, or a date such as `2026年`; those lines show on the post page. A `日报` card adds `· N 条` when the summary says `本期 N 条`.
@@ -204,19 +206,19 @@ A publish writes only files whose text changed:
 | Path | What it is |
 | --- | --- |
 | `_publisher/posts/<slug>.json` | The post record: title, headline, date, categories, tags, description, summary HTML, body HTML. |
-| `index.html` | Homepage: intro, one section per column, and the 追踪国家队 module when `_publisher/gjd-home.json` exists. |
+| `index.html` | Homepage: intro, one section per column, the 追踪国家队 module when `_publisher/gjd-home.json` exists, then the 行业 ETF 复盘 module when `_publisher/hyd-home.json` exists. |
 | `post/<slug>/index.html` | Each post page. |
 | `post/index.html` | 归档: every post by year. |
 | `categories/<slug>/`, `tags/<slug>/` | A page and an RSS feed for each category and tag. |
 | `categories/index.html`, `tags/index.html` and their `index.xml` | All categories and tags. |
 | `index.xml`, `post/index.xml` | Site RSS: every post, newest first. |
-| `sitemap.xml` | Every page above, plus `/daily/`, with `lastmod` from the newest post (or digest item for `/daily/`). |
+| `sitemap.xml` | Every page above, plus `/daily/`, `/learn/`, `/gjd/`, and `/hyd/`, with `lastmod` from the newest post (or digest item for `/daily/`). |
 | `404.html` | Not-found page. |
 | `daily/index.html`, `daily/items.json` | The feed page (from the template) and its items. |
 
 A directory under `post/`, `categories/`, or `tags/` that no longer matches a post or term is removed when it holds only `index.html` / `index.xml`. If it holds anything else, it is left in place with a warning.
 
-Hand-written files the publisher reads but never writes: `css/site.css`, `js/site.js`, `daily/feed.css`, `daily/feed.js`, `images/profile.jpg`, `favicons/favicon.ico`, `robots.txt`, `_publisher/gjd-home.json`.
+Hand-written files the publisher reads but never writes: `css/site.css`, `js/site.js`, `daily/feed.css`, `daily/feed.js`, `images/profile.jpg`, `favicons/favicon.ico`, `robots.txt`, `_publisher/gjd-home.json`, `_publisher/hyd-home.json`, and everything under `hyd/` and `gjd/`.
 
 ## Limits
 
