@@ -8,6 +8,14 @@
     <lastBuildDate>Thu, 03 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/post/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Luna 全双工语音日报（2026-12-03）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-12-03/</link>
+      <pubDate>Thu, 03 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-12-03/</guid>
+      <description>&lt;p&gt;时间窗口：12-02 08:45 – 12-03 08:45（新加坡时间）&lt;/p&gt;
+&lt;p&gt;本期 9 条：AudioFC v1.0 面向端上小模型评测语音函数调用，把导航和改口纳入 1,000 条英语场景，在 20 个候选工具、Limited 计分下 LFM3-Audio-2B 总体正确率为 58.1%，但“需要先追问”只有 11.7%，目前只有英语，作者没有复跑评测；TranscribePsy-250M 是 iPhone 上的 Core ML / ANE 多语种 ASR，作者写明不做流式、也不覆盖中文，作者没有在真机复测；LiveKit Agents 1.9.1 让端点检测提前 0.5 秒取音，并给 LLM 兜底加上首 token 超时，作者没有跑测试；Haku Onwakari 可在 Apple Neural Engine 上把语音转成 IPA，但明确不支持普通话，数字来自 M1 上 20 秒窗口，不是 iPhone，作者没有复测；audio.cpp 合入 Earshot 2 VAD，约 19 KB 定点网络，作者称离线与流式分数和上游一致，这不是车内评测，作者没有编译或对照；huggingface/speech-to-speech 把假打断恢复做成可开关的服务端回放，作者没有实际运行；Gradium 发布新的云端 TTS，作者称 68 ms 首包不变、自然度升到实时模型前列，这是云端 API，作者没有在博文里看到本次对端上 Phonon 的更新，也没有复测；Gemini 4 Live 首音频 0.39 秒，独立评测里话轮分数不低，但仍是云端服务，作者没有接通 API；CRND 用交叉重建做噪声下的声纹，避免噪声分支偷藏说话人信息，作者只读了摘要，没有读实验数字，也没有复现。&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>每日 AI 与移动端智能体简报（2026-12-03）</title>
       <link>https://fuCking-Life.github.io/post/agent-app-2026-12-03/</link>
       <pubDate>Thu, 03 Dec 2026 08:00:00 +0800</pubDate>

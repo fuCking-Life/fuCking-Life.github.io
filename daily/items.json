@@ -49,6 +49,58 @@
     "posted_at": "2026-12-03"
   },
   {
+    "id": "lumi-2026-12-03-liquidai-audiofc",
+    "date": "2026-12-03",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "AudioFC v1.0：面向端上小模型的语音函数调用评测，把导航和改口纳入 1,000 条英语场景",
+    "summary": "Liquid AI 发布 AudioFC v1.0，用 1,000 条英语场景评测端上小模型的语音函数调用；在每条 20 个候选工具、Limited 计分下，LFM3-Audio-2B 总体正确率为 58.1%，但“需要先追问”只有 11.7%，目前只有英语，作者没有复跑评测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "不要只用“听懂了再选一个工具”来验收导航函数调用。把 AudioFC 的任务拆法搬过来：单轮、并行、多轮指代、顺序依赖（先查路线再改目的地）、中途改口、缺槽追问、没有合适工具时拒绝。端上小模型即便总体分数看起来能接近更大模型，也可能在“该先问一句”上很弱，这类失败在车上会直接把导航改错。评测集目前是英语合成音，Luna 还要用中文、车内噪声和真实司机改口重测，不能把 58.1% 直接当成车上可用。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "工具与 MCP",
+      "评测与榜单"
+    ],
+    "types": [
+      "评测结果",
+      "开源"
+    ],
+    "tags": [
+      "端上小模型",
+      "语音 agent 工程",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Liquid AI",
+      "handle": "@liquidai",
+      "identity": "@liquidai  Liquid AI，做端上小模型与语音模型的公司。我阅读了他们的发布帖全文、后续 4 条说明，以及官网博文。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/liquidai/status/2128187513508597762"
+      },
+      {
+        "label": "博文",
+        "url": "https://www.liquid.ai/blog/audio-fc-v1.0"
+      },
+      {
+        "label": "数据集",
+        "url": "https://huggingface.co/datasets/LiquidAI/audio-fc"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/Liquid4All/audio-fc"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-03/",
+    "posted_at": "2026-12-03"
+  },
+  {
     "id": "agent-app-2026-12-03-claude-apple-watch",
     "date": "2026-12-03",
     "seq": 2,
@@ -97,6 +149,59 @@
     "posted_at": "2026-12-02"
   },
   {
+    "id": "lumi-2026-12-03-transcribepsy-250m",
+    "date": "2026-12-03",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "TranscribePsy-250M：iPhone 上的 Core ML / ANE 多语种 ASR，但作者写明不做流式，也不覆盖中文",
+    "summary": "TranscribePsy-250M 是约 254M 参数的端上多语种 ASR，提供 6-bit Core ML 并在 iPhone 15 / 17 Pro Max 上给出 RTF 数字，但作者写明不做流式、也不覆盖中文，作者没有在真机复测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "这是今天和 Luna 最接近的端上 ASR 对照，但不能当即用方案：它不做流式，也不支持中文，而 Luna 的级联需要边说边出字。可拿来对照的是体积和 ANE 路径——212 MB 的 6-bit Core ML、在 iPhone 15 / 17 Pro Max 上低于 Voz 的 RTF 和内存——用来衡量 Phonon-2.5 或其他流式候选。冷启动含 ANE 特化、要十秒以上，导航 App 必须预热，不能等司机开口再加载。Core ML 文件用的是 iOS 18 格式。若要借鉴，需要另做中文流式模型和车内评测，不要把完整句离线 RTF 当成首字延迟。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音识别 ASR",
+      "端侧",
+      "苹果生态",
+      "论文"
+    ],
+    "types": [
+      "论文",
+      "开源"
+    ],
+    "tags": [
+      "端上语音",
+      "论文",
+      "开源发布"
+    ],
+    "source": {
+      "name": "TranscribePsy",
+      "handle": "",
+      "identity": "arXiv:2612.01891  技术报告，作者 Tianchi Liu、Nicholas Moratelli、Mohammadreza Zolfaghari 等。我打开了摘要页和 HTML/PDF 正文，核对了手机和 ANE 表格，以及限制一节。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.01891"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/tether-ai-research/qvac-transcribepsy"
+      },
+      {
+        "label": "权重集合",
+        "url": "https://huggingface.co/collections/qvac/transcribepsy"
+      },
+      {
+        "label": "推理引擎",
+        "url": "https://github.com/tetherto/qvac-fabric-speech.cpp"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-03/",
+    "posted_at": "2026-12-02"
+  },
+  {
     "id": "agent-app-2026-12-03-openai-dots",
     "date": "2026-12-03",
     "seq": 3,
@@ -138,6 +243,54 @@
     ],
     "archive_url": "/post/agent-app-2026-12-03/",
     "posted_at": "2026-12-02"
+  },
+  {
+    "id": "lumi-2026-12-03-livekit-agents-191",
+    "date": "2026-12-03",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "LiveKit Agents 1.9.1：端点检测提前 0.5 秒取音，并给 LLM 兜底加上首 token 超时",
+    "summary": "livekit-agents 1.9.1 让话轮检测保留用户开口前 0.5 秒的音频，并为 FallbackAdapter 增加默认可关闭的 first_token_timeout；还修了假打断恢复时被跳过的预生成重试，作者没有跑测试。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "端上 end-of-turn 分类器不要只从 VAD 判定的起点切音，应固定带上开口前约 0.5 秒，并在司机被附和或导航播报插入后重新对齐这段上文。云端兜底必须设“首个有用输出”超时，而不能只看连接是否还活着，否则司机会空等。假打断恢复时，预生成被跳过不能把这一轮丢掉：等本轮播报停住后再重试，并带着已经改了一半的导航工具结果，避免地图状态和口播不一致。"
+    },
+    "relevance": 5,
+    "domains": [
+      "打断与轮次",
+      "语音 Agent",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "话轮控制",
+      "语音 agent 工程",
+      "开源发布"
+    ],
+    "source": {
+      "name": "LiveKit",
+      "handle": "@livekit",
+      "identity": "livekit/agents  开源语音 agent 框架（关注账号 @livekit）。我阅读了 1.9.1 发行说明，以及已合入的 #8802、#8892。"
+    },
+    "links": [
+      {
+        "label": "发行说明",
+        "url": "https://github.com/livekit/agents/releases/tag/livekit-agents%401.9.1"
+      },
+      {
+        "label": "端点 PR",
+        "url": "https://github.com/livekit/agents/pull/8802"
+      },
+      {
+        "label": "抢话重试 PR",
+        "url": "https://github.com/livekit/agents/pull/8892"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-03/",
+    "posted_at": "2026-12-03"
   },
   {
     "id": "agent-app-2026-12-03-ai2-molmoweb-2",
@@ -197,6 +350,58 @@
     "posted_at": "2026-12-03"
   },
   {
+    "id": "lumi-2026-12-03-haku-onwakari",
+    "date": "2026-12-03",
+    "seq": 4,
+    "source_brief": "lumi",
+    "title": "Haku Onwakari：可在 Apple Neural Engine 上把语音转成 IPA，但明确不支持普通话",
+    "summary": "Shahir 发布 Haku Onwakari，可在 Apple Neural Engine 上把语音转成 IPA，作者自报 Small 在 M1 上 20 秒窗口为 93 倍实时，但明确不支持普通话，数字不是 iPhone，作者没有复测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "不要把它当成中文 ASR 候选，作者自己把普通话列在不支持名单。对 Luna 更有用的是拆分部署：主干走 ANE、轻量头走 GPU，以及“先语种识别、再音素或转写”的前端拆法，可与已关注的 Kikiwake 一起看。若只是想处理乘客口音或低资源方言，先在目标 iPhone 上测流式延迟和内存，不要直接搬 M1 上 20 秒窗口的 93×。"
+    },
+    "relevance": 4,
+    "domains": [
+      "语音识别 ASR",
+      "端侧",
+      "苹果生态",
+      "开源"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Shahir",
+      "handle": "@TslShahir",
+      "identity": "@TslShahir  Shahir，做 Apple Neural Engine 推理和 Haku 语音模型。我阅读了发布帖、回复里的仓库链接，以及 README。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/TslShahir/status/2128148122320961761"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/shershah1024/haku-onwakari"
+      },
+      {
+        "label": "Core ML 发布",
+        "url": "https://github.com/shershah1024/haku-onwakari/releases/tag/v1.0"
+      },
+      {
+        "label": "Small 权重",
+        "url": "https://huggingface.co/ShahirHF/haku-onwakari-small"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-03/",
+    "posted_at": "2026-12-02"
+  },
+  {
     "id": "agent-app-2026-12-03-recursive-flint-1-1",
     "date": "2026-12-03",
     "seq": 5,
@@ -240,6 +445,228 @@
     ],
     "archive_url": "/post/agent-app-2026-12-03/",
     "posted_at": "2026-12-03"
+  },
+  {
+    "id": "lumi-2026-12-03-audiocpp-earshot2-vad",
+    "date": "2026-12-03",
+    "seq": 5,
+    "source_brief": "lumi",
+    "title": "audio.cpp 合入 Earshot 2 VAD：约 19 KB 定点网络，作者称离线与流式分数和上游一致",
+    "summary": "audio.cpp 合入 Earshot 2 VAD，约 19 KB 定点网络，作者称离线与流式分数和上游一致，但这不是车内评测，分段边界与上游并不完全相同，作者没有编译或对照。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "19 KB、48 ms 窗口的定点 VAD 很适合始终开着的端上前端，可以和现有 Silero / sherpa-onnx VAD 在 iPhone 上对延迟、误触发和 CPU 占用做对照。要单独回归流式分段是否会把一次开口切成两段，以及车内导航播报回声会不会被当成用户开口；PR 里写分段边界和上游并不完全相同，不要假设行为可直接替换。"
+    },
+    "relevance": 4,
+    "domains": [
+      "端侧",
+      "打断与轮次",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "端上语音",
+      "开源发布",
+      "话轮控制"
+    ],
+    "source": {
+      "name": "audio.cpp",
+      "handle": "",
+      "identity": "0xShug0/audio.cpp  ggml 本地音频推理库（关注账号 @0xShug0）。本窗口没有对应的 X 原帖，内容来自我读取的 PR #1519 说明。"
+    },
+    "links": [
+      {
+        "label": "代码",
+        "url": "https://github.com/0xShug0/audio.cpp/pull/1519"
+      },
+      {
+        "label": "上游 Earshot 2.0.0",
+        "url": "https://github.com/pykeio/earshot/tree/2.0.0"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-03/",
+    "posted_at": "2026-12-03"
+  },
+  {
+    "id": "lumi-2026-12-03-hf-s2s-false-interruption",
+    "date": "2026-12-03",
+    "seq": 6,
+    "source_brief": "lumi",
+    "title": "huggingface/speech-to-speech：把假打断恢复做成可开关的服务端回放",
+    "summary": "huggingface/speech-to-speech 把假打断恢复做成可开关的服务端回放：词数不够就从静音空隙接着播，默认关闭；作者没有实际运行。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "车里最常见的假打断是咳嗽、提示音和乘客短促噪音。不要一听到能量就扔掉正在播的导航回复：先停播，等一个很短的转写窗口，词数不够就从静音处接着播，不要从头再念一遍。阈值和超时要可调；若转写迟迟不来，就按真打断处理，避免司机已经改口还在继续旧指令。回放起点找静音空隙并做短淡入，有助于听感连续。"
+    },
+    "relevance": 4,
+    "domains": [
+      "打断与轮次",
+      "语音 Agent",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "话轮控制",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "Hugging Face",
+      "handle": "",
+      "identity": "huggingface/speech-to-speech  Hugging Face 的语音到语音仓库（关注账号 @andimarafioti 维护）。本窗口没有对应的 X 原帖，内容来自我读取的 PR #898 说明。"
+    },
+    "links": [
+      {
+        "label": "代码",
+        "url": "https://github.com/huggingface/speech-to-speech/pull/898"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-03/",
+    "posted_at": "2026-12-02"
+  },
+  {
+    "id": "lumi-2026-12-03-gradium-tts",
+    "date": "2026-12-03",
+    "seq": 7,
+    "source_brief": "lumi",
+    "title": "Gradium 发布新的云端 TTS：作者称 68 ms 首包不变，自然度升到实时模型前列",
+    "summary": "Gradium 发布新的云端 TTS，作者称 Voice Arena 美国英语实时模型升到第 3、首包仍是 68 ms，这是云端 API，作者没有在博文里看到本次对端上 Phonon 的更新，也没有复测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "不要把这套 68 ms 和榜首自然度搬到 iPhone 端上，这是云端默认 TTS。对 Luna 更直接的是验收项：在首包延迟不变的前提下，专门测数字、日期、确认码、地址和电话号码的读法，以及口音/语种是否明显掉档。若云端 TTS 只是最后兜底，默认模型替换且音色 ID 不变，这种升级路径值得记下来；端上仍应继续测 Phonon 等本地 TTS 的首包和车内听感，不要和这条云端发布混为一谈。"
+    },
+    "relevance": 4,
+    "domains": [
+      "语音合成 TTS",
+      "评测与榜单",
+      "大模型"
+    ],
+    "types": [
+      "模型发布",
+      "评测结果"
+    ],
+    "tags": [
+      "语音 agent 工程",
+      "前沿语音模型"
+    ],
+    "source": {
+      "name": "Gradium",
+      "handle": "@gradium",
+      "identity": "@gradium  Gradium 官方账号（关注名单里此前是 @GradiumAI，这条官方发布来自 @gradium）。@kwindla、@lmazare、@neilzegh 和 @tarush_agarwal_ 也在本窗口讨论了同一发布。我另外打开了 Gradium 博文和 Cekura 榜。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/gradium/status/2128170176508031163"
+      },
+      {
+        "label": "博文",
+        "url": "https://gradium.ai/blog/new-tts-model-dec-2026"
+      },
+      {
+        "label": "Cekura 评测",
+        "url": "https://benchmarks.cekura.ai/text-to-speech/gradium-tts"
+      },
+      {
+        "label": "kwindla 评述",
+        "url": "https://x.com/kwindla/status/2128201511520096744"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-03/",
+    "posted_at": "2026-12-03"
+  },
+  {
+    "id": "lumi-2026-12-03-gemini-4-live",
+    "date": "2026-12-03",
+    "seq": 8,
+    "source_brief": "lumi",
+    "title": "Gemini 4 Live：首音频 0.39 秒，独立评测里话轮分数不低，但仍是云端服务",
+    "summary": "Gemini 4 Live 官方称首音频 0.39 秒，Artificial Analysis 给出 τ-Voice 2.0 为 79.6%、Full Duplex Bench 会话动态 94.5%，但仍是云端服务，LiveKit 文档将其类型写成 Turn-based，作者没有接通 API。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "继续把它当云端最后兜底，而不是端上模型。可对照的产品能力是：用思考档位区分“报一下下一个出口”和多步改路线、工具结果出来后要能在对话中途更新、以及回声抑制。0.39 秒若主要是一句短开场，不能代表整轮工具调用已经完成；Luna 若做云端兜底，应分别测首包、第一次工具调用和司机中途改口。也要注意文档里的 Turn-based 标法，接入前先确认它是否真按全双工话轮工作，不要只看 Live 这个名字。"
+    },
+    "relevance": 4,
+    "domains": [
+      "语音 Agent",
+      "打断与轮次",
+      "大模型"
+    ],
+    "types": [
+      "模型发布",
+      "评测结果"
+    ],
+    "tags": [
+      "前沿语音模型",
+      "话轮控制",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "Philipp Schmid",
+      "handle": "@_philschmid",
+      "identity": "@_philschmid  Philipp Schmid，Google DeepMind，负责 Agents 与 Gemini API。@livekit 宣布已在 LiveKit Inference 上线；Artificial Analysis 发了独立评测线程。我阅读了这些帖子和 LiveKit 文档页，没有找到 Google 官方博客（尝试的几个 blog.google 路径返回 404）。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/_philschmid/status/2128176418383413616"
+      },
+      {
+        "label": "LiveKit 公告",
+        "url": "https://x.com/livekit/status/2128282504419504338"
+      },
+      {
+        "label": "LiveKit 文档",
+        "url": "https://docs.livekit.io/agents/models/realtime/gemini/#gemini-4-live"
+      },
+      {
+        "label": "独立评测",
+        "url": "https://x.com/ArtificialAnlys/status/2128177998482588033"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-03/",
+    "posted_at": "2026-12-03"
+  },
+  {
+    "id": "lumi-2026-12-03-crnd",
+    "date": "2026-12-03",
+    "seq": 9,
+    "source_brief": "lumi",
+    "title": "CRND：用交叉重建做噪声下的声纹，避免噪声分支偷藏说话人信息",
+    "summary": "CRND 用交叉重建约束噪声下的声纹解耦，避免噪声分支偷藏说话人信息；作者只读了摘要，没有读实验数字，也没有复现。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "车内声纹若前面加了降噪或人声分离，要检查被丢掉的那一路里是不是还藏着司机的声纹；否则乘客说话仍可能被认成司机。这只是方法提醒，摘要没有给出可直接搬到 iPhone 的模型或延迟数字，采用前需要看完整实验，并在车内噪声和中文数据上重测。"
+    },
+    "relevance": 3,
+    "domains": [
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "唤醒与声纹",
+      "论文"
+    ],
+    "source": {
+      "name": "CRND",
+      "handle": "",
+      "identity": "arXiv:2612.01910  论文，作者 Chong-Xin Gan、Youzhi Tu、Zhe Li 等。本窗口没有对应的 X 原帖；我打开了摘要页，提交日期为 2026-12-01，12-02 作为新论文公告。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.01910"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-03/",
+    "posted_at": "2026-12-02"
   },
   {
     "id": "agent-app-2026-12-02-mirai-labs-mac-assistant",
