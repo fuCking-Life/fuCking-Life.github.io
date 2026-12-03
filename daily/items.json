@@ -1,5 +1,247 @@
 [
   {
+    "id": "agent-app-2026-12-03-google-gemini-4-live",
+    "date": "2026-12-03",
+    "seq": 1,
+    "source_brief": "agent-app",
+    "title": "Google 发布 Gemini 4 Live 与 Live Translate：官方称首包音频延迟降至 0.39 秒，并可在 70 多种语言里做实时翻译",
+    "summary": "Google 宣布推出云端音频模型 Gemini 4 Live 和 Live Translate，官方称首包音频延迟降至 0.39 秒、可覆盖 70 多种语言并加强回声抑制；它们不是端侧模型，延迟和评测数字来自官方，作者没有复现，也没有在应用里实测。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "语音助手要同时把首包延迟压到约 0.4 秒，并给难题留出思考档：先应一声，工具在后台跑，对话不要卡住。实时翻译则要处理外放和耳机里的回声，否则模型会把自己的声音再译一遍。这些都是云端实时音频模型，不要写成 iPhone 本地推理。若做手机端侧语音助手，更值得对标的是「先应一声、可调思考深度、翻译要处理回声」，而不是把这套 API 的速度直接当成端侧成绩。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音 Agent",
+      "大模型",
+      "个人 Agent"
+    ],
+    "types": [
+      "产品发布",
+      "模型发布"
+    ],
+    "tags": [
+      "语音助手",
+      "实时翻译",
+      "Gemini Live",
+      "语音智能体"
+    ],
+    "source": {
+      "name": "Google",
+      "handle": "@sundarpichai",
+      "identity": "@sundarpichai（Alphabet / Google CEO Sundar Pichai）；Google 官方博客；@Google、@GoogleAI 官方账号"
+    },
+    "links": [
+      {
+        "label": "Sundar Pichai 的帖",
+        "url": "https://x.com/sundarpichai/status/2128176058906399018"
+      },
+      {
+        "label": "Google 官方帖",
+        "url": "https://x.com/Google/status/2128176089730257358"
+      },
+      {
+        "label": "官方博客",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-03/",
+    "posted_at": "2026-12-03"
+  },
+  {
+    "id": "agent-app-2026-12-03-claude-apple-watch",
+    "date": "2026-12-03",
+    "seq": 2,
+    "source_brief": "agent-app",
+    "title": "Anthropic 推出 Claude for Apple Watch：可在手腕上语音对话，批准工具操作，并在 Wi-Fi 或蜂窝下离开 iPhone 继续使用",
+    "summary": "Anthropic 推出 Claude for Apple Watch，可在手腕上语音对话并批准工具操作，登录后可在 Wi-Fi 或蜂窝下离开 iPhone 使用，约每 14 天需再靠近 iPhone 登录；资料主要依据官方帮助中心并对照报道，作者没有实际使用这块手表应用。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "手表语音助手能在 Wi-Fi 或蜂窝下离开手机继续工作，这一点很重要，但登录和密钥仍要定期回到 iPhone。更值得学的是把「听、想、说」状态直接露出来，以及把发消息等高风险动作做成手腕上可点的「一次 / 始终 / 拒绝」；而且「始终允许」会套到所有 Claude 入口，所以权限模型必须跨端一致。日历和提醒只读、不能在手表上改，说明小屏更适合查询和批准，不适合做复杂写入。若要把端侧语音助手做到手表上，先把批准卡片和重新鉴权做清楚，不要假设手表能完全离开手机承担完整 Agent。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音 Agent",
+      "苹果生态",
+      "iOS"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "语音助手",
+      "Apple Watch",
+      "可穿戴",
+      "移动 Agent"
+    ],
+    "source": {
+      "name": "Anthropic",
+      "handle": "",
+      "identity": "Anthropic 官方帮助中心；MacRumors（Juli Clover 撰文）；TechCrunch（Lucas Ropek 撰文）"
+    },
+    "links": [
+      {
+        "label": "官方帮助中心",
+        "url": "https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch"
+      },
+      {
+        "label": "MacRumors 报道",
+        "url": "https://www.macrumors.com/2026/12/01/claude-app-apple-watch/"
+      },
+      {
+        "label": "TechCrunch 报道",
+        "url": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-03/",
+    "posted_at": "2026-12-02"
+  },
+  {
+    "id": "agent-app-2026-12-03-openai-dots",
+    "date": "2026-12-03",
+    "seq": 3,
+    "source_brief": "agent-app",
+    "title": "OpenAI 把主动助手 dots 向全球 ChatGPT Plus 开放，并新增代填登录、钱包结账和更新后的手机入口",
+    "summary": "OpenAI 把主动助手 dots 纳入全球 Plus、Pro、Business 和 Enterprise，并新增经用户批准的代填登录和美国 Plus/Pro 的 ChatGPT Wallet 结账，以及更新后的手机入口；这是云端主动助手，不是端侧模型，作者没有在自己的账号里核实开通进度。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "主动助手要同时扩大入口（车机、iMessage、即将到来的邮箱）和把「正在做什么」露出来。付款和登录必须由用户确认，卡号不能让 Agent 看见。对手机助手来说，端上最该做好的是入口、确认和任务列表，长任务仍可放在云端电脑上跑。不要把这次「向 Plus 全球开放」写成新发明了一种端侧 Agent。"
+    },
+    "relevance": 4,
+    "domains": [
+      "个人 Agent",
+      "Agent 架构"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "主动 Agent",
+      "ChatGPT",
+      "移动入口",
+      "人机确认"
+    ],
+    "source": {
+      "name": "OpenAI",
+      "handle": "@OpenAI",
+      "identity": "@OpenAI（OpenAI 官方账号）；OpenAI 官方博客；@OpenAIDevs"
+    },
+    "links": [
+      {
+        "label": "官方帖",
+        "url": "https://x.com/OpenAI/status/2128136924430991456"
+      },
+      {
+        "label": "官方博客",
+        "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-03/",
+    "posted_at": "2026-12-02"
+  },
+  {
+    "id": "agent-app-2026-12-03-ai2-molmoweb-2",
+    "date": "2026-12-03",
+    "seq": 4,
+    "source_brief": "agent-app",
+    "title": "Ai2 发布开放视觉网页智能体 MolmoWeb 2：提供 4B、9B 和 27B，并在真实网站上做强化学习",
+    "summary": "Ai2 发布开放视觉网页智能体 MolmoWeb 2，提供 4B、9B 和 27B 权重与训练代码，许可为 Apache 2.0，并在真实网站上做强化学习；官方称 27B 在 Online-Mind2Web 上由 GPT-6 Luna 裁判得到 75.3%，官方没有提供 iPhone 或端侧运行时，数字未经复现。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "网页 Agent 的关键不只是会点、会滚，还要学会何时动手、何时拒绝。4B 在 Online-Mind2Web 上到 60.3%，说明较小的模型也能做可视网页操作，但这些分数是在线浏览、并由 GPT-6 Luna 等裁判打出的，不是 iPhone 本地成绩。若要在手机助手里做「打开网页帮我订位或比价」，更现实的是把感知和动作政策放到端侧或近端，浏览本身仍要受权限和安全策略约束。那 4,000 条拒绝样本就把有害请求拒绝率从 61.9% 拉到 95.5%，说明安全不能只看任务成功率。"
+    },
+    "relevance": 4,
+    "domains": [
+      "大模型",
+      "Agent 架构",
+      "开源"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "开源 Agent",
+      "网页智能体",
+      "强化学习",
+      "小模型"
+    ],
+    "source": {
+      "name": "Ai2",
+      "handle": "@allen_ai",
+      "identity": "@allen_ai（Ai2 / Allen Institute for AI 官方账号）；Ai2 官方博客"
+    },
+    "links": [
+      {
+        "label": "官方帖",
+        "url": "https://x.com/allen_ai/status/2128163475713106245"
+      },
+      {
+        "label": "官方博客",
+        "url": "https://allenai.org/blog/molmoweb2"
+      },
+      {
+        "label": "技术报告",
+        "url": "https://allenai.org/papers/molmoweb2"
+      },
+      {
+        "label": "4B 模型卡",
+        "url": "https://huggingface.co/allenai/molmoweb2_4B"
+      },
+      {
+        "label": "27B 模型卡",
+        "url": "https://huggingface.co/allenai/molmoweb2_27B"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-03/",
+    "posted_at": "2026-12-03"
+  },
+  {
+    "id": "agent-app-2026-12-03-recursive-flint-1-1",
+    "date": "2026-12-03",
+    "seq": 5,
+    "source_brief": "agent-app",
+    "title": "Recursive 发布开放权重编码模型 Flint 1.1：约 2.5B 激活，官方称跨多种 Agent 框架的工具调用更稳",
+    "summary": "Recursive 发布 Flint 1.1 开放权重，总参数 39.8B、约 2.5B 激活，官方称在多套编码智能体框架上工具调用更稳，并准备了 Apple Silicon 量化；BF16 检查点约 80 GB，不是手机体量，分数来自官方模型卡，作者没有复现，也没有在 Mac 上实测。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "本地编码 Agent 最近反复出现的问题，是换一套工具框架就不会调工具。Flint 1.1 把不可执行的工具调用压到 0.4% 或以下，并专门为 Apple Silicon 准备量化，更适合在 Mac 上跑本地编码助手，而不是直接装进 iPhone。2.5B 激活看起来不重，但总参数近 40B，量化后仍是笔记本或工作站的体量。若要评估，用自己的 Claude Code 或 Codex 工作流和目标机器实测，不要把官方在模拟 4-bit 上的分数当成 iPhone 成绩。"
+    },
+    "relevance": 4,
+    "domains": [
+      "大模型",
+      "开源",
+      "工具与 MCP"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "本地编码 Agent",
+      "开放权重",
+      "工具调用",
+      "Apple Silicon"
+    ],
+    "source": {
+      "name": "Recursive",
+      "handle": "@Recursive_SI",
+      "identity": "@Recursive_SI（开源模型公司 Recursive 官方账号）；Hugging Face 模型卡 RecursiveSI/flint-v1.1"
+    },
+    "links": [
+      {
+        "label": "官方帖",
+        "url": "https://x.com/Recursive_SI/status/2128179077949579309"
+      },
+      {
+        "label": "模型卡",
+        "url": "https://huggingface.co/RecursiveSI/flint-v1.1"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-03/",
+    "posted_at": "2026-12-03"
+  },
+  {
     "id": "agent-app-2026-12-02-mirai-labs-mac-assistant",
     "date": "2026-12-02",
     "seq": 1,

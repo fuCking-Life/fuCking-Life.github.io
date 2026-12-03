@@ -5,8 +5,17 @@
     <link>https://fuCking-Life.github.io/categories/日报/</link>
     <description>日报 栏目的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 02 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/categories/日报/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>每日 AI 与移动端智能体简报（2026-12-03）</title>
+      <link>https://fuCking-Life.github.io/post/agent-app-2026-12-03/</link>
+      <pubDate>Thu, 03 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/agent-app-2026-12-03/</guid>
+      <description>&lt;p&gt;时间窗口：2026-12-02 08:40 – 2026-12-03 08:39（新加坡时间）&lt;/p&gt;
+&lt;p&gt;（附：Anthropic 的 Claude for Apple Watch 发布于昨日窗口后段，上次简报未收录，故一并补入。）&lt;/p&gt;
+&lt;p&gt;本期 5 条：Google 发布 Gemini 4 Live 与 Live Translate，官方称首包音频延迟降至 0.39 秒，并可在 70 多种语言里做实时翻译，它们是云端音频模型不是端侧模型，作者没有复现也没有在应用里实测；Anthropic 推出 Claude for Apple Watch，可在手腕上语音对话并批准工具操作，登录后可在 Wi-Fi 或蜂窝下离开 iPhone 使用，这是上期窗口后段补入，作者没有实际使用这块手表应用；OpenAI 把主动助手 dots 向全球 Plus、Pro、Business 和 Enterprise 开放，并新增经用户批准的代填登录、钱包结账和更新后的手机入口，这是云端主动助手，作者没有在自己的账号里核实开通进度；Ai2 发布开放视觉网页智能体 MolmoWeb 2，提供 4B、9B 和 27B，并在真实网站上做强化学习，官方没有提供 iPhone 或端侧运行时；Recursive 发布开放权重编码模型 Flint 1.1，约 2.5B 激活，官方称跨多种 Agent 框架的工具调用更稳，BF16 检查点约 80 GB，不是手机体量，作者没有复现也没有在 Mac 上实测。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Luna 全双工语音日报（2026-12-02）</title>
       <link>https://fuCking-Life.github.io/post/lumi-2026-12-02/</link>
