@@ -5,8 +5,15 @@
     <link>https://fuCking-Life.github.io/</link>
     <description>做 Agent 和语音 AI，也研究 A 股短线。这里每天更新 AI 简报、交易资讯和学习笔记。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 03 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>每日 AI 与移动端智能体简报（2026-12-04）</title>
+      <link>https://fuCking-Life.github.io/post/agent-app-2026-12-04/</link>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/agent-app-2026-12-04/</guid>
+      <description>&lt;p&gt;OpenBMB 发布面向端侧智能体的 MiniCPM5-15B-A2.5B：官方称在 iPhone 18 Pro Max 上可达每秒 52 个 token&lt;/p&gt;</description>
+    </item>
     <item>
       <title>每日交易资讯（2026-12-03）</title>
       <link>https://fuCking-Life.github.io/post/trading-2026-12-03/</link>
