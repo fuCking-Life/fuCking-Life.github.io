@@ -20,6 +20,7 @@ import math
 import re
 from dataclasses import dataclass, field
 from datetime import datetime
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -44,7 +45,6 @@ _HYD_INTERNAL = (
     "不是线上",
     "不是日更",
     "本预览",
-    "2026-12-03",
 )
 TZ = ZoneInfo("Asia/Shanghai")
 
@@ -942,8 +942,11 @@ def _hyd_leaders(data: dict, key: str) -> list[dict]:
 
 
 def _hyd_signed(value: float) -> tuple[str, str]:
-    """Two-decimal share change. The unit on the page is 亿份, never 亿元."""
-    rounded = round(float(value), 2)
+    """Two-decimal share change. The unit on the page is 亿份, never 亿元.
+
+    Round the decimal text, not the binary float: 25.955 is 25.96, not 25.95.
+    """
+    rounded = Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
     if rounded == 0:
         return "0.00", ""
     if rounded > 0:
