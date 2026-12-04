@@ -1,5 +1,273 @@
 [
   {
+    "id": "agent-app-2026-12-04-openbmb-minicpm5",
+    "date": "2026-12-04",
+    "seq": 1,
+    "source_brief": "agent-app",
+    "title": "OpenBMB 发布面向端侧智能体的 MiniCPM5-15B-A2.5B：官方称在 iPhone 18 Pro Max 上可达每秒 52 个 token",
+    "summary": "OpenBMB 宣布发布 MiniCPM5-15B-A2.5B，官方写总参数 15B、每个 token 激活 2.5B，并称在 iPhone 18 Pro Max 上不受内存限制时解码速度为每秒 52 个 token、约 3 GB 内存占用下仍为每秒 30 个 token；分数和速度来自官方帖、GitHub 说明和模型卡，作者没有复现，也没有在 iPhone 上实测。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "这是本期最值得直接评估的端侧发布：官方把速度写在 iPhone 18 Pro Max 上，而且同时给出「不限内存 52 token/s」和「约 3 GB 内存 30 token/s」两档，后者更接近手机上还要给系统和别的 App 留内存的真实情况。更值得看的是它把工具调用和多步工作流写进同一套 2.5B 激活的配方，并同时提供 GGUF、MLX 和 LiteRT。接入前要用目标 iPhone 和自己的工具循环复测速度、发热和专家预取是否稳定；不要把不受内存限制的 52 token/s，或官方的 IMO 自我评测，直接写成产品成绩。许可是 Apache 2.0，比近期一些非商业研究许可更容易进入要上架的 App，但仍要用自己的任务复测。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "iOS",
+      "大模型"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "端侧 Agent",
+      "小模型",
+      "iOS",
+      "MoE"
+    ],
+    "source": {
+      "name": "OpenBMB",
+      "handle": "@OpenBMB",
+      "identity": "@OpenBMB（Open Lab for Big Model Base，面壁智能、清华 NLP 等机构的开源端侧模型团队）"
+    },
+    "links": [
+      {
+        "label": "官方帖",
+        "url": "https://x.com/OpenBMB/status/2128481966773452987"
+      },
+      {
+        "label": "模型卡",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+      },
+      {
+        "label": "GGUF",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF"
+      },
+      {
+        "label": "MLX",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-MLX"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/OpenBMB/MiniCPM"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-04/",
+    "posted_at": "2026-12-03"
+  },
+  {
+    "id": "agent-app-2026-12-04-qvac-visionpsy2",
+    "date": "2026-12-04",
+    "seq": 2,
+    "source_brief": "agent-app",
+    "title": "Tether AI Research 发布亚 10 亿参数的端侧视觉模型 VisionPsy2，并给出 Galaxy S26+ 与 iPhone 17 的运行数字",
+    "summary": "Tether AI Research 发布端侧视觉模型 VisionPsy2，提供 850M 和 490M，官方称在 Galaxy S26+ 上 850M 完整回答不到 4 秒、占用 1.2 GB，490M 为 2.9 秒、0.8 GB，850M 在 iPhone 17 上 0.22 秒开始给出回答；这些是官方数字，作者没有复现，也没有在这些手机上实测。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "亚 10 亿参数、Q4_0 下约 0.8–1.2 GB 内存，已经很适合做手机里的本地看图、读文档和读屏幕，而不必把相册或证件传到云端。对 iOS 助手来说，更值得核的是官方同时测了 iPhone 17，但公开帖里的 0.22 秒是开始回答的时间，不是整段回答；完整耗时数字目前写得更完整的是 Galaxy S26+。接入前要用目标 iPhone、自己的分辨率和多图多轮任务复测速度与发热，并看清「回答耗时」里有多少是首字、有多少是后面 128 个 token。许可官方写的是 Apache 2.0，比只能做研究的权重更容易进 App，但仍要以仓库里的许可证为准。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "iOS",
+      "大模型"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "端侧视觉",
+      "小模型",
+      "iPhone",
+      "llama.cpp"
+    ],
+    "source": {
+      "name": "QVAC / Tether AI Research",
+      "handle": "@qvac",
+      "identity": "@qvac（Tether AI Research 的本地 AI 平台 QVAC 官方账号）；Tether AI Research 官方博客"
+    },
+    "links": [
+      {
+        "label": "官方帖",
+        "url": "https://x.com/qvac/status/2128489893164925229"
+      },
+      {
+        "label": "设备侧补充帖",
+        "url": "https://x.com/qvac/status/2128489982180598142"
+      },
+      {
+        "label": "官方博客",
+        "url": "https://huggingface.co/blog/qvac/visionpsy2-blog"
+      },
+      {
+        "label": "850M 模型卡",
+        "url": "https://huggingface.co/qvac/VisionPsy2-850M"
+      },
+      {
+        "label": "490M 模型卡",
+        "url": "https://huggingface.co/qvac/VisionPsy2-490M"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-04/",
+    "posted_at": "2026-12-03"
+  },
+  {
+    "id": "agent-app-2026-12-04-google-medgemma-2",
+    "date": "2026-12-04",
+    "seq": 3,
+    "source_brief": "agent-app",
+    "title": "Google 发布 MedGemma 2：其中 E4B 面向手机等设备离线运行，4-bit 混合精度下官方称约占 4–5 GB 内存",
+    "summary": "Google 发布 MedGemma 2，其中 E4B 面向手机、平板和笔记本上的完全离线使用，官方称 4-bit 与 8-bit 混合精度 LiteRT-LM 版本推理内存约 4–5 GB；作者没有在手机上运行 E4B，也没有复现这些评测。",
+    "insight": {
+      "heading": "对端侧医疗 App 的启发",
+      "body": "健康类 App 最硬的约束往往是数据不能离开设备或医院环境。E4B 把「可在 iOS 和 Android 上离线跑」写进同一份发布，混合精度下约 4–5 GB 内存，已经进入可以认真做端侧原型的范围，但官方点名的手机例子是 Pixel 11 Pro 和 Galaxy S26，不是 iPhone 的速度表。若要做点诊或病历助手，更实际的是把检索、计算和引用放在设备或机构内网，并始终保留人工核对；不要把相对 Gemma 4 的提升写成已经可以上线的诊疗准确率。"
+    },
+    "relevance": 4,
+    "domains": [
+      "端侧",
+      "大模型",
+      "iOS"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "端侧模型",
+      "健康 AI",
+      "LiteRT",
+      "离线"
+    ],
+    "source": {
+      "name": "Google",
+      "handle": "",
+      "identity": "Google 官方博客；Google Research 技术博文；@GoogleDeepMind（Google DeepMind 官方账号）"
+    },
+    "links": [
+      {
+        "label": "官方帖",
+        "url": "https://x.com/GoogleDeepMind/status/2128536778009108496"
+      },
+      {
+        "label": "Google 官方博客",
+        "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+      },
+      {
+        "label": "Google Research 技术博文",
+        "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+      },
+      {
+        "label": "E4B 模型卡",
+        "url": "https://huggingface.co/google/medgemma-2-E4B-it"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-04/",
+    "posted_at": "2026-12-03"
+  },
+  {
+    "id": "agent-app-2026-12-04-salesforce-sov-omni-1-mini",
+    "date": "2026-12-04",
+    "seq": 4,
+    "source_brief": "agent-app",
+    "title": "Salesforce 发布开放权重语音理解与推理模型 SOV-Omni-1-Mini，官方称在 τ-Voice 2.0 等语音智能体评测中为开放权重第一",
+    "summary": "Salesforce 发布开放权重语音模型 SOV-Omni-1-Mini，总参数 31.4B，官方称在 τ-Voice 2.0 上解决率为 44.9%、为开放权重第一；这是服务端体量的语音智能体模型，不能在手机上本地运行，分数来自官方，作者没有复现。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "语音助手常常在「先转写再理解」这一步丢掉语气、改口和需要听写的邮箱、账号。把听和推理放进同一个模型，对做多轮工具调用的语音 Agent 很有参考价值；可选的推理路由器也提醒我们：简单轮次要快，难题再开口思考。不过 31.4B、一块 80 GB 显卡，是云端或自托管的体量，不是 iPhone 本地模型。若做手机端侧语音助手，更值得借鉴的是任务完成率和外接 TTS 的分工，而不是把这些开放权重第一的分数写成端侧成绩。"
+    },
+    "relevance": 4,
+    "domains": [
+      "语音 Agent",
+      "大模型",
+      "开源"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "语音助手",
+      "语音智能体",
+      "开放权重",
+      "工具调用"
+    ],
+    "source": {
+      "name": "Salesforce",
+      "handle": "@daniel_js_lee",
+      "identity": "@daniel_js_lee（Salesforce 研究科学家 Daniel Lee）；Salesforce Missionforce Sovereign AI 团队官方博客；@ArtificialAnlys（独立评测机构 Artificial Analysis）"
+    },
+    "links": [
+      {
+        "label": "Daniel Lee 的帖",
+        "url": "https://x.com/daniel_js_lee/status/2128529452716142610"
+      },
+      {
+        "label": "官方博客",
+        "url": "https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini"
+      },
+      {
+        "label": "模型卡",
+        "url": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini"
+      },
+      {
+        "label": "Artificial Analysis 的帖",
+        "url": "https://x.com/ArtificialAnlys/status/2128527554554605873"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-04/",
+    "posted_at": "2026-12-03"
+  },
+  {
+    "id": "agent-app-2026-12-04-minimax-m4",
+    "date": "2026-12-04",
+    "seq": 5,
+    "source_brief": "agent-app",
+    "title": "MiniMax 发布原生多模态模型 M4：总参数 2.74 万亿，每个 token 激活 660 亿，开放权重将随后放出",
+    "summary": "MiniMax 发布原生多模态模型 M4，总参数 2.74 万亿、每个 token 激活 660 亿，官方帖明确写开放权重将随后放出；660 亿激活参数不能在手机上运行，作者没有把社区流传的基准表写进来，也没有自行调用该 API 复核。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "这是云端和即将开放权重的服务端进展，不是端侧模型。对做 iOS 助手的人来说，更实际的用法是：把长程编程、计算机使用和重多模态生成放到这类 API 或未来可自托管的权重上，手机端只保留路由、草稿和需要隐私的本地上下文。开放权重尚未放出，不要按已经可以本地下载来规划；也不要把官方「中文和开源模型前沿」的表述，或社区里未核对的跑分，写成产品承诺。"
+    },
+    "relevance": 4,
+    "domains": [
+      "大模型",
+      "开源",
+      "Agent 架构"
+    ],
+    "types": [
+      "模型发布"
+    ],
+    "tags": [
+      "大模型",
+      "编程智能体",
+      "多模态",
+      "开放权重预告"
+    ],
+    "source": {
+      "name": "MiniMax",
+      "handle": "@MiniMax_AI",
+      "identity": "@MiniMax_AI（MiniMax 官方账号）；MiniMax 官方技术博客"
+    },
+    "links": [
+      {
+        "label": "官方帖",
+        "url": "https://x.com/MiniMax_AI/status/2128508504067436763"
+      },
+      {
+        "label": "官方博客",
+        "url": "https://www.minimax.io/blog/m4"
+      },
+      {
+        "label": "技术报告仓库",
+        "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-04/",
+    "posted_at": "2026-12-03"
+  },
+  {
     "id": "agent-app-2026-12-03-google-gemini-4-live",
     "date": "2026-12-03",
     "seq": 1,

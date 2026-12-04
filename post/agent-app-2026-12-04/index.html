@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日 AI 与移动端智能体简报（2026-12-04） · Fucking Life</title>
+<meta name="description" content="OpenBMB 发布面向端侧智能体的 MiniCPM5-15B-A2.5B：官方称在 iPhone 18 Pro Max 上可达每秒 52 个 token">
+<link rel="canonical" href="https://fuCking-Life.github.io/post/agent-app-2026-12-04/">
+<meta property="og:title" content="每日 AI 与移动端智能体简报（2026-12-04）">
+<meta property="og:description" content="OpenBMB 发布面向端侧智能体的 MiniCPM5-15B-A2.5B：官方称在 iPhone 18 Pro Max 上可达每秒 52 个 token">
+<meta property="og:url" content="https://fuCking-Life.github.io/post/agent-app-2026-12-04/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fucking Life">
+<link rel="alternate" type="application/rss+xml" href="/index.xml" title="Fucking Life">
+<link rel="icon" href="/favicons/favicon.ico">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a956bdad14">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Fucking<span>·</span>Life</a><nav class="nav" aria-label="栏目"><a href="/">首页</a><a class="on" aria-current="page" href="/daily/">日报</a><a href="/categories/每日交易资讯/">交易资讯</a><a href="/categories/agent-学习笔记/">学习笔记</a><a href="/gjd/">追踪国家队</a><a href="/hyd/">行业 ETF</a><a href="/learn/">学习进度</a><a href="/post/">归档</a></nav><button type="button" class="theme-btn" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></div></header>
+<main class="wrap">
+<header class="post-head"><div class="crumb"><a href="/categories/日报/" style="color:var(--c-daily)">日报</a> · <time datetime="2026-12-04T08:00:00+08:00">2026-12-04</time></div><h1>每日 AI 与移动端智能体简报（2026-12-04）</h1><div class="post-meta"><span>约 12 分钟</span><a class="tag" href="/tags/agent-app/">#agent-app</a></div></header>
+<article class="prose" style="--col:var(--c-daily)">
+<p class="digest-meta">时间窗口：2026-12-03 08:39 – 2026-12-04 08:41（新加坡时间）</p>
+<p>本期 5 条：OpenBMB 发布面向端侧智能体的 MiniCPM5-15B-A2.5B，官方称在 iPhone 18 Pro Max 上可达每秒 52 个 token，约 3 GB 内存占用下仍为每秒 30 个 token，作者没有复现也没有在 iPhone 上实测；Tether AI Research 发布亚 10 亿参数的端侧视觉模型 VisionPsy2，提供 850M 和 490M，官方称 850M 在 Galaxy S26&#43; 上完整回答不到 4 秒、占用 1.2 GB，在 iPhone 17 上 0.22 秒开始给出回答，作者没有复现也没有在这些手机上实测；Google 发布 MedGemma 2，其中 E4B 面向手机等设备离线运行，4-bit 混合精度下官方称约占 4–5 GB 内存，作者没有在手机上运行 E4B，也没有复现这些评测；Salesforce 发布开放权重语音理解与推理模型 SOV-Omni-1-Mini，官方称在 τ-Voice 2.0 等语音智能体评测中为开放权重第一，总参数 31.4B，不能在手机上本地运行，作者没有复现；MiniMax 发布原生多模态模型 M4，总参数 2.74 万亿，每个 token 激活 660 亿，开放权重将随后放出，不能在手机上运行，作者没有自行调用该 API 复核。</p>
+<nav class="toc" aria-label="本期目录"><div class="toc-head">本期 5 条</div><ol><li><a href="#openbmb-发布面向端侧智能体的-minicpm5-15b-a25b官方称在-iphone-18-pro-max-上可达每秒-52-个-token">OpenBMB 发布面向端侧智能体的 MiniCPM5-15B-A2.5B：官方称在 iPhone 18 Pro Max 上可达每秒 52 个 token</a><span class="toc-rel hi" title="相关度 5/5">5</span></li><li><a href="#tether-ai-research-发布亚-10-亿参数的端侧视觉模型-visionpsy2并给出-galaxy-s26-与-iphone-17-的运行数字">Tether AI Research 发布亚 10 亿参数的端侧视觉模型 VisionPsy2，并给出 Galaxy S26+ 与 iPhone 17 的运行数字</a><span class="toc-rel hi" title="相关度 5/5">5</span></li><li><a href="#google-发布-medgemma-2其中-e4b-面向手机等设备离线运行4-bit-混合精度下官方称约占-45-gb-内存">Google 发布 MedGemma 2：其中 E4B 面向手机等设备离线运行，4-bit 混合精度下官方称约占 4–5 GB 内存</a><span class="toc-rel" title="相关度 4/5">4</span></li><li><a href="#salesforce-发布开放权重语音理解与推理模型-sov-omni-1-mini官方称在-τ-voice-20-等语音智能体评测中为开放权重第一">Salesforce 发布开放权重语音理解与推理模型 SOV-Omni-1-Mini，官方称在 τ-Voice 2.0 等语音智能体评测中为开放权重第一</a><span class="toc-rel" title="相关度 4/5">4</span></li><li><a href="#minimax-发布原生多模态模型-m4总参数-274-万亿每个-token-激活-660-亿开放权重将随后放出">MiniMax 发布原生多模态模型 M4：总参数 2.74 万亿，每个 token 激活 660 亿，开放权重将随后放出</a><span class="toc-rel" title="相关度 4/5">4</span></li></ol></nav>
+<section class="item" id="openbmb-发布面向端侧智能体的-minicpm5-15b-a25b官方称在-iphone-18-pro-max-上可达每秒-52-个-token">
+<h3 class="it-title"><span class="it-no">1</span><span>OpenBMB 发布面向端侧智能体的 MiniCPM5-15B-A2.5B：官方称在 iPhone 18 Pro Max 上可达每秒 52 个 token</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 5/5" aria-label="相关度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="it-chip">端侧 Agent</span><span class="it-chip">小模型</span><span class="it-chip">iOS</span><span class="it-chip">MoE</span></div>
+<p class="it-src">来源：@OpenBMB（Open Lab for Big Model Base，面壁智能、清华 NLP 等机构的开源端侧模型团队）。发帖日期：2026-12-03。</p>
+<p>OpenBMB 官方账号在 12 月 3 日 13:30 UTC（新加坡时间 21:30）宣布发布 MiniCPM5-15B-A2.5B，GitHub 更新日志也把发布日期写成 2026 年 12 月 3 日。这是 MiniCPM5 系列里的稀疏混合专家模型，官方写总参数 15B，每个 token 激活 2.5B（160 个路由专家中激活 16 个，另加 1 个共享专家），上下文长度为 524,288 token，许可为 Apache 2.0。它被定位为可在手机和电脑上本地运行的端侧智能体基座，官方称兼容 Codex、Claude Code、DeepSeek Harness、WorkBuddy 和 opencode，可做本地编程、文件操作、工具调用和多步工作流。设备侧数字方面，官方写在 iPhone 18 Pro Max 上，不受内存限制时解码速度为每秒 52 个 token；在大约 3 GB 内存占用下仍为每秒 30 个 token。官方还写，它在 LES 1.0 基础上加入了原生的专家预取路由训练，专家预取预测准确率平均再提高约 11%。评测方面，官方帖称它在 Artificial Analysis Intelligence Index v5.0.2 上得 11 分，在 20B 以下模型中排名第一，并在其所列 36 项基准、8 个维度上的平均分为 64.4，同为第一；官方回复中还写，在激活参数不足 4B 的开放权重模型里，这一 Intelligence Index 分数也是最高。GitHub 和模型卡还写，它在总体能力上超过总参数量超过其一倍的 Qwen3.6-35B-A3B。数学方面，官方称该模型正式参加 2026 年中国数学奥林匹克（CMO 2026）决赛，获得官方金牌认证，成绩为 123/126；对 2026 年国际数学奥林匹克（IMO 2026）则是自我评测得到 32 分，超过金牌线 29 分，并称这是首个达到 IMO 金牌水平的端侧模型。此次同时放出基座、中间检查点、最终指令模型，以及 GGUF、面向 Apple 芯片的 4-bit MLX 和 LiteRT-LM 等部署格式。上述分数和速度均来自官方帖、GitHub 说明和模型卡，我没有复现，也没有在 iPhone 上实测。</p>
+<blockquote class="it-insight">
+<p><strong>对端侧 Agent / App 的启发</strong>
+这是本期最值得直接评估的端侧发布：官方把速度写在 iPhone 18 Pro Max 上，而且同时给出「不限内存 52 token/s」和「约 3 GB 内存 30 token/s」两档，后者更接近手机上还要给系统和别的 App 留内存的真实情况。更值得看的是它把工具调用和多步工作流写进同一套 2.5B 激活的配方，并同时提供 GGUF、MLX 和 LiteRT。接入前要用目标 iPhone 和自己的工具循环复测速度、发热和专家预取是否稳定；不要把不受内存限制的 52 token/s，或官方的 IMO 自我评测，直接写成产品成绩。许可是 Apache 2.0，比近期一些非商业研究许可更容易进入要上架的 App，但仍要用自己的任务复测。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/OpenBMB/status/2128481966773452987">官方帖</a> · <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">模型卡</a> · <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF">GGUF</a> · <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-MLX">MLX</a> · <a href="https://github.com/OpenBMB/MiniCPM">GitHub</a></p>
+</section>
+<section class="item" id="tether-ai-research-发布亚-10-亿参数的端侧视觉模型-visionpsy2并给出-galaxy-s26-与-iphone-17-的运行数字">
+<h3 class="it-title"><span class="it-no">2</span><span>Tether AI Research 发布亚 10 亿参数的端侧视觉模型 VisionPsy2，并给出 Galaxy S26&#43; 与 iPhone 17 的运行数字</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 5/5" aria-label="相关度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="it-chip">端侧视觉</span><span class="it-chip">小模型</span><span class="it-chip">iPhone</span><span class="it-chip">llama.cpp</span></div>
+<p class="it-src">来源：@qvac（Tether AI Research 的本地 AI 平台 QVAC 官方账号）；Tether AI Research 官方博客。发帖日期：2026-12-03。</p>
+<p>QVAC 官方账号在 12 月 3 日 14:01 UTC（新加坡时间 22:01）宣布发布 VisionPsy2，官方博客标注日期为 2026 年 12 月 3 日。这是 Tether AI Research 的新一代端侧视觉语言模型，提供 850M 和 490M 两档，官方写许可为 Apache 2.0，权重同时提供 safetensors 和 GGUF，可在服务器上用 Transformers、vLLM 运行，在设备上用 llama.cpp 和 QVAC SDK 运行。官方写它们基于阿里云通义的 Qwen3.5；490M 是对 Qwen3.5-0.8B 做深度、MLP 宽度和词表剪枝后再用蒸馏恢复，官方称参数量减少 44%，但在其所列 26 项基准上的平均分仍从 59.70 提高到 60.98。850M 旗舰在这 26 项上的平均分为 69.30，官方称是其所测 4B 以下视觉语言模型中最高的，并写它在文档、图表和图像文字上达到其所列 2B 模型的水平。官方还写，这两个型号是 VisionPsy 系列里首次支持跨多张图片推理和多轮对话。设备侧方面，官方脚注写测试使用 llama.cpp 的 Q4_0 GGUF，单张 512×512 图片，「回答耗时」定义为首 token 时间加上 128 个输出 token 的解码时间，内存为峰值常驻集大小。在此设置下，官方称在 Galaxy S26&#43; 上，850M 给出完整回答不到 4 秒、占用 1.2 GB 内存，490M 为 2.9 秒、0.8 GB。官方还写，同一套测试覆盖了 Pixel 11 Pro、Galaxy S26&#43; 和 iPhone 17；在官方线程里，QVAC 称 850M 在 iPhone 17 上 0.22 秒开始给出回答。开放题的裁判模型，官方写的是 Qwen3.6-27B。这些都是官方在统一评测套件和手机上的数字，我没有复现，也没有在这些手机上实测。</p>
+<blockquote class="it-insight">
+<p><strong>对端侧 Agent / App 的启发</strong>
+亚 10 亿参数、Q4_0 下约 0.8–1.2 GB 内存，已经很适合做手机里的本地看图、读文档和读屏幕，而不必把相册或证件传到云端。对 iOS 助手来说，更值得核的是官方同时测了 iPhone 17，但公开帖里的 0.22 秒是开始回答的时间，不是整段回答；完整耗时数字目前写得更完整的是 Galaxy S26&#43;。接入前要用目标 iPhone、自己的分辨率和多图多轮任务复测速度与发热，并看清「回答耗时」里有多少是首字、有多少是后面 128 个 token。许可官方写的是 Apache 2.0，比只能做研究的权重更容易进 App，但仍要以仓库里的许可证为准。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/qvac/status/2128489893164925229">官方帖</a> · <a href="https://x.com/qvac/status/2128489982180598142">设备侧补充帖</a> · <a href="https://huggingface.co/blog/qvac/visionpsy2-blog">官方博客</a> · <a href="https://huggingface.co/qvac/VisionPsy2-850M">850M 模型卡</a> · <a href="https://huggingface.co/qvac/VisionPsy2-490M">490M 模型卡</a></p>
+</section>
+<section class="item" id="google-发布-medgemma-2其中-e4b-面向手机等设备离线运行4-bit-混合精度下官方称约占-45-gb-内存">
+<h3 class="it-title"><span class="it-no">3</span><span>Google 发布 MedGemma 2：其中 E4B 面向手机等设备离线运行，4-bit 混合精度下官方称约占 4–5 GB 内存</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 4/5" aria-label="相关度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="it-chip">端侧模型</span><span class="it-chip">健康 AI</span><span class="it-chip">LiteRT</span><span class="it-chip">离线</span></div>
+<p class="it-src">来源：Google 官方博客；Google Research 技术博文；@GoogleDeepMind（Google DeepMind 官方账号）。发帖日期：2026-12-03。</p>
+<p>Google DeepMind 官方账号在 12 月 3 日 17:08 UTC（新加坡时间 12 月 4 日 01:08）宣布发布 MedGemma 2，Google 官方博客和 Google Research 技术博文均标注日期为 2026 年 12 月 3 日。这是建立在 Gemma 4 上的开放健康模型，定位于带临床人员把关的工具，而不是直接给出诊疗决定。官方写它能查询以 FHIR 表示的授权病历、在开发者自己的安全环境里生成用于计算临床评分的代码，并引用医院指南或文献中的段落供核实。此次提供两个体量：26B 的混合专家模型，每个 token 激活 4B，面向医院服务器和本地托管；以及 E4B，官方写面向手机、平板和笔记本上的完全离线使用。Google Research 的对照表写：E4B 在 16-bit 下推理内存约 18 GB，可在单张 24 GB 显卡或 24 GB 以上的 MacBook Pro 上运行；4-bit 与 8-bit 的混合精度 LiteRT-LM 版本推理内存约 4–5 GB，目标硬件包括 Android 和 iOS 手机、平板和桌面，后端可以是 CPU、GPU 或 Pixel TPU。官方还写，4-bit 精度下可在 Pixel 11 Pro 或三星 Galaxy S26 等移动设备上更快、更省算力地运行。开发者可在 Hugging Face 上获取预转换的 <code>.litertlm</code> 检查点，并在 Google AI Edge Gallery、llama.cpp、Ollama、MLX 等环境中使用。评测方面，官方主要给出相对 Gemma 4 的提升，例如在 MedAgentBench 上，26B 和 E4B 的相对准确率分别提高 6% 和 9%；在 AgentEHR 上，26B 的 F1 相对提高 31%，E4B 的 F1 超过 Gemma 4 的 2.5 倍。官方同时写明：这些模型需要开发者针对具体场景做验证和改动，输出不能直接用于临床诊断或治疗决策。我没有在手机上运行 E4B，也没有复现这些评测。</p>
+<blockquote class="it-insight">
+<p><strong>对端侧医疗 App 的启发</strong>
+健康类 App 最硬的约束往往是数据不能离开设备或医院环境。E4B 把「可在 iOS 和 Android 上离线跑」写进同一份发布，混合精度下约 4–5 GB 内存，已经进入可以认真做端侧原型的范围，但官方点名的手机例子是 Pixel 11 Pro 和 Galaxy S26，不是 iPhone 的速度表。若要做点诊或病历助手，更实际的是把检索、计算和引用放在设备或机构内网，并始终保留人工核对；不要把相对 Gemma 4 的提升写成已经可以上线的诊疗准确率。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/GoogleDeepMind/status/2128536778009108496">官方帖</a> · <a href="https://blog.google/innovation-and-ai/technology/health/medgemma-2/">Google 官方博客</a> · <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/">Google Research 技术博文</a> · <a href="https://huggingface.co/google/medgemma-2-E4B-it">E4B 模型卡</a></p>
+</section>
+<section class="item" id="salesforce-发布开放权重语音理解与推理模型-sov-omni-1-mini官方称在-τ-voice-20-等语音智能体评测中为开放权重第一">
+<h3 class="it-title"><span class="it-no">4</span><span>Salesforce 发布开放权重语音理解与推理模型 SOV-Omni-1-Mini，官方称在 τ-Voice 2.0 等语音智能体评测中为开放权重第一</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 4/5" aria-label="相关度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="it-chip">语音助手</span><span class="it-chip">语音智能体</span><span class="it-chip">开放权重</span><span class="it-chip">工具调用</span></div>
+<p class="it-src">来源：@daniel_js_lee（Salesforce 研究科学家 Daniel Lee）；Salesforce Missionforce Sovereign AI 团队官方博客；@ArtificialAnlys（独立评测机构 Artificial Analysis）。发帖日期：2026-12-03。</p>
+<p>Salesforce 研究科学家 Daniel Lee 在 12 月 3 日 16:39 UTC（新加坡时间 12 月 4 日 00:39）宣布发布 SOV-Omni-1-Mini，官方博客标注日期为 2026 年 12 月 3 日。这是 Missionforce Sovereign AI 团队的开放权重语音模型，许可为 Apache 2.0。官方写它把语音识别和推理放在同一个模型里：音频编码器是带 LoRA 的 Whisper large-v3-turbo，语言模型主干是 Gemma 4 31B，总参数 31.4B；输入为 16 kHz 语音加文本上下文，输出为文本或结构化工具调用。它不是端到端的语音到语音模型：若要口头回复，需要外接单独的语音合成。官方定位包括单向的「语音到动作」（例如用声音更新 CRM）和双向的语音客服；并提供一个可选的推理路由器，按轮决定要不要先思考。语言目前为英语，上下文 32K，官方写 BF16 权重大约 62.8 GB，需在一块 80 GB 的 H100 或 H200 上运行。评测数字以官方博客为准，统计截至 2026 年 12 月 3 日：在 Artificial Analysis 的 τ-Voice 2.0 上解决率为 44.9%，为开放权重第一、总榜第 12；在 Scale 的 Audio MultiChallenge 上通过率为 59.69%，为开放权重第一、总榜第 5；在 Big Bench Audio 上为 97.0%，为开放权重第二；在 VoiceBench 上为 90.60，为开放权重第一。Artificial Analysis 的官方帖还给出 τ-Voice 2.0 的分领域数字：航空 57.3%、电信 40.7%、零售 36.7%。这是服务端体量的语音智能体模型，不能在手机上本地运行。上述分数来自官方博客和 Artificial Analysis 的帖，我没有复现。</p>
+<blockquote class="it-insight">
+<p><strong>对端侧 Agent / App 的启发</strong>
+语音助手常常在「先转写再理解」这一步丢掉语气、改口和需要听写的邮箱、账号。把听和推理放进同一个模型，对做多轮工具调用的语音 Agent 很有参考价值；可选的推理路由器也提醒我们：简单轮次要快，难题再开口思考。不过 31.4B、一块 80 GB 显卡，是云端或自托管的体量，不是 iPhone 本地模型。若做手机端侧语音助手，更值得借鉴的是任务完成率和外接 TTS 的分工，而不是把这些开放权重第一的分数写成端侧成绩。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/daniel_js_lee/status/2128529452716142610">Daniel Lee 的帖</a> · <a href="https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini">官方博客</a> · <a href="https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini">模型卡</a> · <a href="https://x.com/ArtificialAnlys/status/2128527554554605873">Artificial Analysis 的帖</a></p>
+</section>
+<section class="item" id="minimax-发布原生多模态模型-m4总参数-274-万亿每个-token-激活-660-亿开放权重将随后放出">
+<h3 class="it-title"><span class="it-no">5</span><span>MiniMax 发布原生多模态模型 M4：总参数 2.74 万亿，每个 token 激活 660 亿，开放权重将随后放出</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 4/5" aria-label="相关度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="it-chip">大模型</span><span class="it-chip">编程智能体</span><span class="it-chip">多模态</span><span class="it-chip">开放权重预告</span></div>
+<p class="it-src">来源：@MiniMax_AI（MiniMax 官方账号）；MiniMax 官方技术博客。发帖日期：2026-12-03。</p>
+<p>MiniMax 官方账号在 12 月 3 日 15:15 UTC（新加坡时间 23:15）宣布推出 MiniMax M4，官方博客同步介绍。官方写它是原生多模态模型，总参数 2.74 万亿，每个 token 激活 660 亿，上下文窗口为 100 万 token，并称这是他们训练过的最强模型；在其所观察的大多数任务上，包括编程、领域知识、递归自我改进、芯片设计、金融与商务、三维建模和游戏、视频制作以及计算机使用，它处于中文和开源模型的智能前沿。此次先通过 API、M Plan 和 MiniMax Code 提供服务，官方定价为每百万输入 token 0.80 美元、每百万输出 token 3.10 美元、每百万缓存输入 token 0.05 美元，并写输出速度为每秒 100 个 token。官方帖明确写「开放权重将随后放出」，目前还不能本地下载这份旗舰权重。架构上，官方强调降低对高带宽显存的依赖，以便在更多种类的加速器上运行，并举例在华为 950DT 上以每秒 100 个输出 token 部署时，吞吐量是其所引 SemiAnalysis 数据中、Kimi K3.1 在英伟达 GB300 上的 3 倍。这些都是服务端或集群规模的模型，660 亿激活参数不能在手机上运行。除官方自述的定位和定价外，我没有把社区流传的基准表写进来，也没有自行调用该 API 复核。</p>
+<blockquote class="it-insight">
+<p><strong>对端侧 Agent / App 的启发</strong>
+这是云端和即将开放权重的服务端进展，不是端侧模型。对做 iOS 助手的人来说，更实际的用法是：把长程编程、计算机使用和重多模态生成放到这类 API 或未来可自托管的权重上，手机端只保留路由、草稿和需要隐私的本地上下文。开放权重尚未放出，不要按已经可以本地下载来规划；也不要把官方「中文和开源模型前沿」的表述，或社区里未核对的跑分，写成产品承诺。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/MiniMax_AI/status/2128508504067436763">官方帖</a> · <a href="https://www.minimax.io/blog/m4">官方博客</a> · <a href="https://github.com/MiniMax-AI/MiniMax-M4">技术报告仓库</a></p>
+</section>
+</article>
+<nav class="post-nav" aria-label="同栏目文章"><a class="prev" href="/post/lumi-2026-12-03/"><small>← 上一篇</small>Luna 全双工语音日报（2026-12-03）</a><span class="next none"><small>下一篇 →</small>没有了</span></nav>
+<section class="comments" id="comments" data-repo="fuCking-Life/fuCking-Life.github.io" data-issue-term="pathname"><h2>评论</h2></section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Ermao · <a href="/index.xml">RSS</a></span><span>交易资讯仅为信息整理，不构成投资建议</span></div></footer>
+<script src="/js/site.js?v=a956bdad14" defer></script>
+</body>
+</html>
