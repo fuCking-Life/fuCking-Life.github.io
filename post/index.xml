@@ -8,6 +8,13 @@
     <lastBuildDate>Fri, 04 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/post/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Luna 全双工语音日报（2026-12-04）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-12-04/</link>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-12-04/</guid>
+      <description>&lt;p&gt;audio.cpp 接入 Qwen-Audio-Jev Tiny：端上可用的话轮结束与声纹决策头，官方自报 Smart Turn 准确率 95.49%&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>每日 AI 与移动端智能体简报（2026-12-04）</title>
       <link>https://fuCking-Life.github.io/post/agent-app-2026-12-04/</link>
       <pubDate>Fri, 04 Dec 2026 08:00:00 +0800</pubDate>

@@ -57,6 +57,59 @@
     "posted_at": "2026-12-03"
   },
   {
+    "id": "lumi-2026-12-04-audiocpp-qwen-audio-jev-tiny",
+    "date": "2026-12-04",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "audio.cpp 接入 Qwen-Audio-Jev Tiny：端上可用的话轮结束与声纹决策头，官方自报 Smart Turn 准确率 95.49%",
+    "summary": "audio.cpp 接入 Qwen-Audio-Jev Tiny，用专用决策头给出话轮结束与声纹判断，官方自报 Smart Turn v3.2 准确率 95.49%，只有 Tiny 支持每 160 ms 的流式决策，在 RTX 5090 上对照测得 CUDA Q8 为 19.4 ms / 24.1 ms，作者没有在 iPhone 上复测，也没有观看演示视频。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "把“话是否说完”和“是不是司机在说”做成独立的小决策头，不必先等完整 ASR 再让大模型判断。Tiny 的体积适合作为级联里 VAD / 语义端点 / 声纹的候选，但先在 iPhone 上测 160 ms 步长的真实墙钟延迟和 ANE / CPU 功耗，不要把 CUDA 上的 19–24 ms 当成车上数字。Smart Turn v3.2 的 95.49% 是完整片段上的话轮完成准确率，不是车里带路噪、导航播报和乘客插话的流式端点；要用司机口头指令、改口和“嗯 / 对”做一套中文回归。声纹可用来压乘客误触发，但 VoxCeleb 干净口语不能代表车舱。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "打断与轮次",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "模型发布"
+    ],
+    "tags": [
+      "话轮控制",
+      "唤醒与声纹",
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "0xShugo",
+      "handle": "@0xShug0",
+      "identity": "@0xShug0  0xShugo，audio.cpp（ggml 本地音频推理）作者。我阅读了这条原帖全文、合入的 #1530 说明，以及官方仓库 QwenAudio/Qwen-Audio-Jev 的 README 与 benchmarks.md。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/0xShug0/status/2128532366037602731"
+      },
+      {
+        "label": "audio.cpp #1530",
+        "url": "https://github.com/0xShug0/audio.cpp/pull/1530"
+      },
+      {
+        "label": "官方仓库",
+        "url": "https://github.com/QwenAudio/Qwen-Audio-Jev"
+      },
+      {
+        "label": "Tiny 权重",
+        "url": "https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-04/",
+    "posted_at": "2026-12-04"
+  },
+  {
     "id": "agent-app-2026-12-04-qvac-visionpsy2",
     "date": "2026-12-04",
     "seq": 2,
@@ -114,6 +167,54 @@
     "posted_at": "2026-12-03"
   },
   {
+    "id": "lumi-2026-12-04-maai-sds",
+    "date": "2026-12-04",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "MaAI-SDS：用 p_now / p_future 先生成再决定是否开口的本地级联对话系统；仓库 11-25 已公开，作者今日发帖邀请试用",
+    "summary": "MaAI-SDS 用 p_now / p_future 先生成再决定是否开口，仓库 11-25 已公开并支持 Apple Silicon，默认引擎偏日语、不是 iPhone App，作者没有安装或试听。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "不要只用“静音超过 N 毫秒就回”，把端点拆成短视界的现在开口（`p_now`）和长视界的即将轮到我（`p_future`）。导航播报很适合先读取：用户把目的地说完之前就开始合成，说完立刻播；一旦判断只是犹豫或改口，就丢掉未播放的音频，而不是把半句路线读出去。取轮锁可以防止系统连说两轮，把附和（“嗯”“好”）和真正接管话轮分开，避免把司机的短暂确认当成新问题。这套实现目前在 Mac / PC 上，搬到 iOS 时要把 MaAI 的帧级模型转成 Core ML / 端上运行，并用中文车载对话重校准阈值和连续帧数。"
+    },
+    "relevance": 5,
+    "domains": [
+      "全双工",
+      "打断与轮次",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "话轮控制",
+      "语音 agent 工程",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Koji Inoue",
+      "handle": "@inokoj",
+      "identity": "@inokoj  Koji Inoue / 井上昂治，京都大学，MaAI 对话时序模型作者。我阅读了今日原帖，并打开了仓库 MaAI-Kyoto/MaAI-SDS 的日文 README。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/inokoj/status/2128465207701971075"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/MaAI-Kyoto/MaAI-SDS"
+      },
+      {
+        "label": "日文说明",
+        "url": "https://github.com/MaAI-Kyoto/MaAI-SDS/blob/main/README_JP.md"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-04/",
+    "posted_at": "2026-12-03"
+  },
+  {
     "id": "agent-app-2026-12-04-google-medgemma-2",
     "date": "2026-12-04",
     "seq": 3,
@@ -164,6 +265,48 @@
       }
     ],
     "archive_url": "/post/agent-app-2026-12-04/",
+    "posted_at": "2026-12-03"
+  },
+  {
+    "id": "lumi-2026-12-04-gmuvap",
+    "date": "2026-12-04",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "gMuVAP：多人话轮预测在看不见脸时改用混合物里的说话人嵌入，单声道也能继续估谁该开口",
+    "summary": "gMuVAP 在多人话轮预测里用混合物中的说话人嵌入补上被挡住的脸，单声道也能继续估谁该开口；这是会议 / 室内机器人设定下的结果，不是车舱实测，作者没有复跑。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "车上常常是单路麦克风、司机加乘客，前向摄像头又不一定拍得到说话的脸，不能把“谁在对导航说话”绑在视觉上。更稳的做法是：给司机建一个短声纹档案，在混合物上做目标说话人 / 话轮投影，并用当前的语音活动预测去更新档案。评测要单独列出“只有司机”“乘客插话”“脸或画面不可用”三种情况，避免只在干净双人对话上调阈值。"
+    },
+    "relevance": 5,
+    "domains": [
+      "打断与轮次",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "话轮控制",
+      "唤醒与声纹",
+      "论文"
+    ],
+    "source": {
+      "name": "gMuVAP",
+      "handle": "",
+      "identity": "arXiv:2612.03513  论文，作者 Hien Ohnaka、Koichiro Yoshino（大阪大学）。本窗口没有对应的关注账号原帖；我打开了 12-03 的摘要页，并确认仓库 OU-sigma-dis/gmuvap 可以访问。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.03513"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/OU-sigma-dis/gmuvap"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-04/",
     "posted_at": "2026-12-03"
   },
   {
@@ -220,6 +363,57 @@
     "posted_at": "2026-12-03"
   },
   {
+    "id": "lumi-2026-12-04-livekit-muse-voice-transcribe",
+    "date": "2026-12-04",
+    "seq": 4,
+    "source_brief": "lumi",
+    "title": "LiveKit Inference 上线 Meta Muse Voice Transcribe：同一路流式模型同时给出转写、说话人标签和话轮边界",
+    "summary": "LiveKit Inference 上线 Meta Muse Voice Transcribe，同一路流式模型同时给出转写、说话人标签和话轮边界，文档列出含中文在内的 25 种语言；这是云端 STT，9 月榜单不是今日复测，作者没有接通 API。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "云端兜底 ASR 时，优先试“转写 + 说话人 + 端点”走同一路流式接口，把 `diarize` 和话轮边界直接喂给编排器，而不是本地再叠一套说话人分离。keyword biasing 很适合导航：把常用目的地、街道名和司机联系人提前注入。中文和中英夹杂已在语言表里，但 9 月的榜单不能代替车内电话音质和导航播报回声下的复测。主路径仍应是端上流式 ASR；这只作为网络可用时的对照和降级，不要把它的云端端点信号直接当成车上唯一的取轮依据。"
+    },
+    "relevance": 4,
+    "domains": [
+      "语音识别 ASR",
+      "打断与轮次",
+      "语音 Agent"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "话轮控制",
+      "端上语音",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "LiveKit",
+      "handle": "@livekit",
+      "identity": "@livekit  LiveKit，语音 agent 开源框架与云平台。我阅读了今日原帖全文、LiveKit 文档中的 Meta STT 页，以及 Meta 在 2026-09-01 / 09-03 发布的研究博文与 Model API 博文（模型本身不是今天才发布的）。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/livekit/status/2128534939951931696"
+      },
+      {
+        "label": "LiveKit 文档",
+        "url": "https://docs.livekit.io/agents/models/stt/meta/"
+      },
+      {
+        "label": "Meta 研究博文",
+        "url": "https://research.meta.ai/blog/introducing-muse-voice-transcribe"
+      },
+      {
+        "label": "Meta API 博文",
+        "url": "https://dev.meta.ai/resources/blog/meet-muse-voice-transcribe-streaming-speech-to-text"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-04/",
+    "posted_at": "2026-12-04"
+  },
+  {
     "id": "agent-app-2026-12-04-minimax-m4",
     "date": "2026-12-04",
     "seq": 5,
@@ -266,6 +460,232 @@
     ],
     "archive_url": "/post/agent-app-2026-12-04/",
     "posted_at": "2026-12-03"
+  },
+  {
+    "id": "lumi-2026-12-04-openbmb-minicpm5",
+    "date": "2026-12-04",
+    "seq": 5,
+    "source_brief": "lumi",
+    "title": "MiniCPM5-15B-A2.5B：面向端上 agent 的 2.5B 激活 MoE，官方 iPhone 18 Pro Max 数字为约 3 GB 时 30 tok/s、最快模式 52 tok/s",
+    "summary": "OpenBMB 发布 MiniCPM5-15B-A2.5B，官方称在 iPhone 18 Pro Max 上约 3 GB 内存时 30 tok/s、最快模式 52 tok/s；iOS 文档写明这是纯文本模型、不是语音模型，作者没有在真机上复测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "这是做端上意图和函数调用的候选，不是 ASR/TTS。先看目标机型的内存：Memory saver 的约 3 GB 更接近“还能同时跑导航和流式 ASR”的预算，52 tok/s 的最快模式会把将近 7 GB 映射进系统缓存，在导航 App 里可能站不住。它是文本模型，要接在端上 ASR 后面，并用导航工具调用、改口和缺槽追问重测，不要直接沿用 Intelligence Index 的 11 分。若主力机不是 12 GB 的 iPhone 18 Pro Max，应先看更小的激活模型，把 15B-A2.5B 留在旗舰机或车机对照里。"
+    },
+    "relevance": 4,
+    "domains": [
+      "端侧",
+      "大模型",
+      "iOS",
+      "开源"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "端上小模型",
+      "语音 agent 工程",
+      "开源发布"
+    ],
+    "source": {
+      "name": "OpenBMB",
+      "handle": "@OpenBMB",
+      "identity": "@OpenBMB  OpenBMB，开源端侧模型团队。我阅读了发布原帖全文，以及仓库里的 iOS 部署说明和 Hugging Face 模型页。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/OpenBMB/status/2128481966773452987"
+      },
+      {
+        "label": "模型页",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+      },
+      {
+        "label": "iOS 说明",
+        "url": "https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/minicpm5_on_ios.md"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/OpenBMB/MiniCPM"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-04/",
+    "posted_at": "2026-12-03"
+  },
+  {
+    "id": "lumi-2026-12-04-optio-audio-jev",
+    "date": "2026-12-04",
+    "seq": 6,
+    "source_brief": "lumi",
+    "title": "Optio-Audio-Jev：用与选项数无关的读出头，替代 Jev 固定槽位，选项远超训练集时仍能做音频决策",
+    "summary": "Optio-Audio-Jev 用与选项数无关的读出头替代 Jev 固定槽位，作者称只在最多 13 个选项上训练后，50 选项仍有 86–90% 准确率、219 个选项仍有 73–81%；代码页打开时返回 404，作者没有复跑实验。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "如果端上意图 / 工具选择也做成“给定候选再打分”，不要把分类头写成固定 N 路：导航里候选工具和地点列表会随场景变化，长度经常超过训练集里见过的最大值。Optio 这种“每个选项一个标记、用匹配打分”的读出，更适合“今天这 8 个 App 工具”和“这 20 个常用目的地”这种可变集合。等代码真正可下载后，先在 Tiny 级主干上试，而不是先搬 30B 的 Qwen3-Omni；并明确这是完整片段上的分类准确率，不是流式 160 ms 决策。"
+    },
+    "relevance": 4,
+    "domains": [
+      "端侧",
+      "论文",
+      "打断与轮次"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "端上小模型",
+      "话轮控制",
+      "论文"
+    ],
+    "source": {
+      "name": "Optio-Audio-Jev",
+      "handle": "",
+      "identity": "arXiv:2612.04027  论文，作者 Sergio Burdisso、Hasindri Watawana、Diego A. Moreno-Galván 等（Idiap 研究所）。本窗口没有对应的关注账号原帖；我打开了 12-03 的摘要页。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.04027"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-04/",
+    "posted_at": "2026-12-03"
+  },
+  {
+    "id": "lumi-2026-12-04-hyperdimensional-keyword-spotting",
+    "date": "2026-12-04",
+    "seq": 7,
+    "source_brief": "lumi",
+    "title": "近传感器超维计算做可个性化的端上关键词检测：8 条样本把说话人相关准确率从 89.7% 提到 95.7%",
+    "summary": "近传感器超维计算做可个性化的端上关键词检测，只需 8 条样本就把说话人相关准确率从 89.7% 升到 95.7%；这不是 iPhone 或 Core ML 上的数字，作者没有复现。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "车内唤醒不要只做通用词表，给司机留一条“几句话就能适应口音和座舱声学”的个性化路径，并用很少的样本更新，而不是重训整个网络。先把这个思路记下来做对照，不要直接把树莓派和专用 ASIC 的加速比搬到 iPhone：Luna 更现实的路径仍是 Core ML / 已有的端上 KWS，再评估能否用类似的无梯度更新做司机适配，并在路噪和乘客说话下重测误触发。"
+    },
+    "relevance": 3,
+    "domains": [
+      "端侧",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "唤醒与声纹",
+      "端上语音",
+      "论文"
+    ],
+    "source": {
+      "name": "近传感器超维计算",
+      "handle": "",
+      "identity": "arXiv:2612.03244  论文，作者 Chenyu Ge、Jinlin Wu、Carlos Lazcano 等（加州大学默塞德分校、伊利诺伊理工大学）。本窗口没有对应的关注账号原帖；我打开了 12-03 的摘要页。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.03244"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-04/",
+    "posted_at": "2026-12-03"
+  },
+  {
+    "id": "lumi-2026-12-04-cekura-gemini-4-live-fish-audio",
+    "date": "2026-12-04",
+    "seq": 8,
+    "source_brief": "lumi",
+    "title": "Cekura 用真实通话评 Gemini 4 Live：中位回复 1.54 秒排第 2，但质量只排第 11；Fish Audio S3 Pro 在 37 个音色的难词准确率上并列第一",
+    "summary": "Cekura 用真实通话评 Gemini 4 Live：中位回复 1.54 秒排第 2，但 ELO 只排第 11、Pass³ 为 32.9%；Fish Audio S3 Pro 在 37 个音色的难词准确率上并列第一；这些是云端电话场景，作者没有复跑。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "不要用“首音频很快”代替任务完成率：Gemini 4 Live 在这套真实通话里是第二快，但 ELO 只排第 11，Pass³ 只有 32.9%。Luna 的云端语音到语音兜底，验收应同时看中位延迟、三次都做对的比例，以及改口、插话和数字回读，而不是只看演示很顺。若云端 TTS 做播报，难词（门牌、邮编、电话、药品名或路线编号）要单列准确率；还要确认有没有真正的停播接口——没有 stop message 的服务，抢话时只能断连接，车上会留下半句导航。这些数字来自电话来电，不能直接当成车舱结果。"
+    },
+    "relevance": 3,
+    "domains": [
+      "评测与榜单",
+      "语音 Agent",
+      "大模型"
+    ],
+    "types": [
+      "评测结果"
+    ],
+    "tags": [
+      "语音 agent 工程",
+      "前沿语音模型"
+    ],
+    "source": {
+      "name": "Cekura",
+      "handle": "@tarush_agarwal_",
+      "identity": "@tarush_agarwal_  Tarush Agarwal，Cekura（语音 agent 评测）CEO。我阅读了三条相关原帖全文，并打开了 Gemini 4 Live 与 Fish Audio S3 Pro 的评测页，以及 Fireworks Specialized Intelligence Index 的 Voice Agents 入口页。"
+    },
+    "links": [
+      {
+        "label": "Gemini 4 Live 原帖",
+        "url": "https://x.com/tarush_agarwal_/status/2128481218648023454"
+      },
+      {
+        "label": "评测页",
+        "url": "https://benchmarks.cekura.ai/speech-to-speech/real-calls/gemini-4-live"
+      },
+      {
+        "label": "S3 Pro 原帖",
+        "url": "https://x.com/tarush_agarwal_/status/2128556808797372790"
+      },
+      {
+        "label": "S3 Pro 评测页",
+        "url": "https://benchmarks.cekura.ai/text-to-speech/fish-audio-s3-pro"
+      },
+      {
+        "label": "Fireworks 指数",
+        "url": "https://fireworks.ai/specialized-intelligence-index/voice-agents"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-04/",
+    "posted_at": "2026-12-03"
+  },
+  {
+    "id": "lumi-2026-12-04-haru-122b-a10b-preview",
+    "date": "2026-12-04",
+    "seq": 9,
+    "source_brief": "lumi",
+    "title": "Haru-122B-A10B-Preview：官方称目前最大的开源权重全双工语音模型，训练约 4,000 万小时；我尚未找到模型卡或权重页",
+    "summary": "Haru-122B-A10B-Preview 被官方称为目前最大的开源权重全双工语音模型，训练约 4,000 万小时；作者尚未找到模型卡或权重页，也没有观看附带视频。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "先把它当作云端全双工对照，而不是端上候选：即便是 10B 激活，也不适合作为导航 App 的主模型。等权重和模型卡出来以后，再核对中国语、函数调用、抢话和改口；若仍像 4B 那样不调工具，就只能做话轮和音色对照，不能替换 Luna 的级联 + App 函数工具。今日信息还太少，不要根据预告视频做架构决定。"
+    },
+    "relevance": 3,
+    "domains": [
+      "全双工",
+      "大模型",
+      "开源"
+    ],
+    "types": [
+      "模型发布"
+    ],
+    "tags": [
+      "前沿语音模型",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Higurashi",
+      "handle": "@HigurashiAI",
+      "identity": "@HigurashiAI  higurashi，Haru 全双工语音模型团队官方账号；成员 @vinami 转发了同一条发布。我阅读了官方原帖全文，并检索、打开了 higurashi.ai 首页；首页在抓取时仍只介绍 Haru-4B，没有 122B 的模型卡或下载链接。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/HigurashiAI/status/2128648132951208382"
+      },
+      {
+        "label": "转发说明",
+        "url": "https://x.com/vinami/status/2128650512858022395"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-04/",
+    "posted_at": "2026-12-04"
   },
   {
     "id": "agent-app-2026-12-03-google-gemini-4-live",
