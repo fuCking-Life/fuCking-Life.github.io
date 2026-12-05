@@ -1,5 +1,326 @@
 [
   {
+    "id": "lumi-2026-12-05-turnbench-v2",
+    "date": "2026-12-05",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "TurnBench v1 不必预测话轮也能接近满分；官方已关闭 v1 新提交，改用决策点 AUC 的 v2",
+    "summary": "论文指出 TurnBench v1 下不必预测话轮也能接近满分，官网已改用固定决策点 AUC 的 v2 并关闭 v1 新提交；当前 EOT v2 测试榜上 VAP 为 0.822、Smart Turn v3 为 0.502，语料不是车舱，作者没有复跑。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "不要再用 TurnBench v1 的召回率给端点或 Kuroko / Smart Turn 排座次；看 v2 在固定决策点上的 AUC，并单独报延迟。车上通常是单路混合物，v1 那种“从另一路听到对方已经开口再得分”的捷径并不存在。评测应固定在用户停后约 200 ms 这类时刻做一次判定，而不是在 3 秒窗口里多次补报。Smart Turn v3 在当前 EOT v2 表上是 0.502，但该表还主要是论文基线，Kuroko 等 v1 领先模型未必已经提交；先不要据此丢弃 Smart Turn，而要用中文车载指令、改口和“嗯 / 对”，在固定决策点上与纯 VAD 规则对照。"
+    },
+    "relevance": 5,
+    "domains": [
+      "打断与轮次",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "话轮控制",
+      "论文"
+    ],
+    "source": {
+      "name": "TurnBench",
+      "handle": "",
+      "identity": "arXiv:2612.05869  论文，作者 Gabriel Skantze（KTH 皇家理工学院）。本窗口没有对应的关注账号原帖；我打开了摘要页，并阅读了 TurnBench 官网当前的说明与 end-of-turn 的 v2 榜。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.05869"
+      },
+      {
+        "label": "TurnBench 榜",
+        "url": "https://turnbench.sesame.com/"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-05/",
+    "posted_at": "2026-12-03"
+  },
+  {
+    "id": "lumi-2026-12-05-kyutai-pocket-tts-gaussian-z-rl",
+    "date": "2026-12-05",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "Kyutai 为 Pocket TTS 开源 Gaussian Z RL：只靠 ASR 词错率奖励，难句 WER 从 5.90% 降到 4.01%",
+    "summary": "Kyutai 为可在任意 CPU 上实时跑的 Pocket TTS 开源 Gaussian Z RL：只靠 ASR 词错率奖励，难句 WER 从 5.90% 降到 4.01%，配置、代码与权重均已开源，作者没有复训。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "Pocket TTS 仍是端上播报的候选；今天的方法让你可以按自己的奖励微调，例如在导航里优先惩罚门牌、路口名、中英夹杂和数字读错，而不是只追听感。官方例子只用了英文难句和 Whisper WER，不能直接当成中文车载数字；先在同一套难句上复现，再换成中文 ASR 奖励，并检查 KL 是否保住了音色。四小时单卡是训练成本，不是 iPhone 上的推理数字；车上仍跑已有的端上 Pocket TTS，不要把训练流程搬上车。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "语音合成 TTS",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "模型发布"
+    ],
+    "tags": [
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Kyutai",
+      "handle": "@kyutai_labs",
+      "identity": "@kyutai_labs  Kyutai，Moshi 与 Pocket TTS 团队。我阅读了官方线程全文，以及 12-04 的博文《Reinforcement learning without knowing the log probability》。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/kyutai_labs/status/2128871674560819276"
+      },
+      {
+        "label": "博文",
+        "url": "https://kyutai.org/blog/2026-12-04-pocket-tts-rl/"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/kyutai-labs/pocket-tts"
+      },
+      {
+        "label": "WER 微调权重",
+        "url": "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-05/",
+    "posted_at": "2026-12-04"
+  },
+  {
+    "id": "lumi-2026-12-05-livekit-agents-unheard-tool-results",
+    "date": "2026-12-05",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "LiveKit Agents 合入：用户打断后，把还没说出口的工具结果补进下一轮",
+    "summary": "LiveKit Agents 合入 #8858：用户打断后，把还没说出口的工具结果补进下一轮；以这轮有没有把结果说完为准，超过 3 轮用户话轮仍未说出也会丢掉，作者没有在运行中的 agent 上复现。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "取消订单、改目的地、查询失败这类工具结果，不能因为司机插话就消失。编排器应跟踪“必须让司机听到的结果”，直到一轮完整播完；被打断就在下一轮用一句话补上，例如“刚才没有取消成功”。以“这轮有没有把结果说完”为准，而不是看结果返回得早还是晚。若云端兜底是全双工模型，用户开口时模型往往还在说，必须把这类回复标成被打断，否则补发不会触发。三轮仍未说成就丢弃，避免旧结果在新话题里冒出来。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音 Agent",
+      "打断与轮次",
+      "工具与 MCP"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "话轮控制",
+      "语音 agent 工程",
+      "agent 与界面"
+    ],
+    "source": {
+      "name": "livekit/agents",
+      "handle": "",
+      "identity": "GitHub livekit/agents  LiveKit 语音 agent 框架。本窗口 @livekit 没有发相关原帖；我阅读了 12-04 合入的 #8858 说明。"
+    },
+    "links": [
+      {
+        "label": "代码",
+        "url": "https://github.com/livekit/agents/pull/8858"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-05/",
+    "posted_at": "2026-12-04"
+  },
+  {
+    "id": "lumi-2026-12-05-spero-1",
+    "date": "2026-12-05",
+    "seq": 4,
+    "source_brief": "lumi",
+    "title": "PatientDesk 开源 Spero-1：官方称 Design Arena Audio Realism 第 1，底模是 1.7B 的 Qwen3-TTS",
+    "summary": "PatientDesk 开源 Spero-1：官方称 Design Arena Audio Realism 第 1（Elo 1437），底模是 1.7B 的 Qwen3-TTS；这是英文云端 / GPU 向模型，作者没有试听或自跑推理，也未能从榜单页表格复核名次。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "不要把它当成 iPhone 上的主 TTS：1.7B 底模再加多路采样和缺陷门控，官方时延来自 Blackwell，不是 ANE。车上仍应优先 Pocket TTS 这类能在 CPU / 端上跑的小模型。若做云端或 Mac 对照，可用 OpenAI 兼容接口去比导航播报的自然度，以及数字、地址的读法；它是英文音色，中文路线名要另测。Audio Realism 比的是美式英语听起来像不像真人，不测任务完成、全双工或中文；1437 分来自官方账号公告，我没有从榜单表格复核。"
+    },
+    "relevance": 4,
+    "domains": [
+      "端侧",
+      "语音合成 TTS",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "模型发布"
+    ],
+    "tags": [
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Oncel Ozgul",
+      "handle": "@ozgul_oncel",
+      "identity": "@ozgul_oncel  Oncel Ozgul，PatientDesk AI 联合创始人（此前开源话轮模型 Kuroko）。我阅读了发布原帖全文，Hugging Face 模型卡与仓库说明，以及 Design Arena 官方账号 @Intelligence_ai 的确认帖。我打开了 Audio Realism 榜页面，但抓取结果没有渲染出实时表格，因而无法从榜单页独立复核名次。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/ozgul_oncel/status/2128912224131465340"
+      },
+      {
+        "label": "官方确认",
+        "url": "https://x.com/Intelligence_ai/status/2128913331121774908"
+      },
+      {
+        "label": "模型卡",
+        "url": "https://huggingface.co/cloud0day3/spero-1"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/0daycloud/spero-1"
+      },
+      {
+        "label": "产品页",
+        "url": "https://spero.audio"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-05/",
+    "posted_at": "2026-12-05"
+  },
+  {
+    "id": "lumi-2026-12-05-haru-122b-model-card",
+    "date": "2026-12-05",
+    "seq": 5,
+    "source_brief": "lumi",
+    "title": "Haru-122B 模型卡与代码已公开：每 133 ms 一帧的全双工，含中文，但不是端上模型",
+    "summary": "Haru-122B 模型卡与代码已公开：每 133 ms 一帧的全双工，含中文；bf16 约 247 GB，不是端上模型，官方卡没有写工具调用，作者没有下载权重或试听演示。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "继续把它当作云端或实验室对照，不要当导航 App 的主模型。即便是 GGUF 也远超手机内存，而且 122B 没有 MLX 路径；端上最多对照已有的 Haru-4B。它不能用来调导航函数，但帧布局可以借鉴：用固定 133 ms 节拍同时听和说，并用 PAD / EOP 这类文本标志决定何时开口、何时停。中文已在官方九种语言里；若做抢话和改口对照，要用司机指令，而不是角色扮演演示，参考音色也必须是有权使用的声音。"
+    },
+    "relevance": 4,
+    "domains": [
+      "全双工",
+      "大模型",
+      "开源"
+    ],
+    "types": [
+      "模型发布"
+    ],
+    "tags": [
+      "前沿语音模型",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Higurashi",
+      "handle": "@HigurashiAI",
+      "identity": "@HigurashiAI  higurashi，Haru 全双工语音模型官方账号。昨日日报写过首发预告，当时我没有找到模型卡。今日官方帖给出了链接；我阅读了中文说明帖、Hugging Face 模型卡，以及仓库 README。"
+    },
+    "links": [
+      {
+        "label": "中文说明帖",
+        "url": "https://x.com/HigurashiAI/status/2128664178265387090"
+      },
+      {
+        "label": "模型卡",
+        "url": "https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/higurashi-ai/Haru"
+      },
+      {
+        "label": "演示",
+        "url": "https://haru.higurashi.ai/"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-05/",
+    "posted_at": "2026-12-04"
+  },
+  {
+    "id": "lumi-2026-12-05-llamacpp-v1-1-1-clef-omni",
+    "date": "2026-12-05",
+    "seq": 6,
+    "source_brief": "lumi",
+    "title": "llama.cpp 正式发布 v1.1.1：加入 clef-omni 决策模型，并改写决策模型的批处理 API",
+    "summary": "llama.cpp 正式发布 v1.1.1：加入 clef-omni 决策模型，并把决策模型批处理 API 改成 pool span 与 attention scope；同版还修了 Qwen3-ASR 上下文位置，作者没有安装或跑 clef-omni。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "若在本地用 llama.cpp 跑 Jev 或类似的音频决策头，应对齐新的 pool span / attention scope 接口，不要沿用已改名的 decision_order。clef-omni 可以和昨日的 Qwen-Audio-Jev 对照，但先核体积、是否支持流式、以及中文车载指令，不要假设能上 iPhone。主路径仍是 Core ML / sherpa-onnx；llama.cpp 更适合作为决策头和本地工具调用的备选运行时。"
+    },
+    "relevance": 4,
+    "domains": [
+      "端侧",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "产品发布"
+    ],
+    "tags": [
+      "端上小模型",
+      "开源发布"
+    ],
+    "source": {
+      "name": "llama.cpp",
+      "handle": "",
+      "identity": "GitHub ggml-org/llama.cpp  端上推理库。本窗口 @ggerganov 另有一条运行 Qwen4 的命令，与这次正式版说明不是同一条。我阅读了 v1.1.1 的发布说明。"
+    },
+    "links": [
+      {
+        "label": "发布说明",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-05/",
+    "posted_at": "2026-12-04"
+  },
+  {
+    "id": "lumi-2026-12-05-fish-transcribe-stream-2-cekura",
+    "date": "2026-12-05",
+    "seq": 7,
+    "source_brief": "lumi",
+    "title": "Fish Audio 称 Transcribe Stream 2 在 Cekura STT 评测中意义错误最少；页面数字写最后更新于 11-23",
+    "summary": "Fish Audio 称 Transcribe Stream 2 在 Cekura STT 评测中意义错误最少；页面数字写最后更新于 11-23，总体 WER 2.02%、语义 WER 0.19%，这是云端流式识别，作者没有接通 API 或在车噪声下复测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "云端兜底 ASR 可以拿它当对照，优先看“改变意思的错误”、电话音质和背景噪声，而不是只看干净 WER。说话人标签打开后，保留第一说话人能明显降低电视噪声下的 WER；车上可以同样试：用转写自带的说话人标签丢掉乘客或广播，而不是只靠前端分离。这些来自电话和公开片段，不能直接当成车舱结果。"
+    },
+    "relevance": 3,
+    "domains": [
+      "语音识别 ASR",
+      "语音 Agent",
+      "评测与榜单"
+    ],
+    "types": [
+      "评测结果"
+    ],
+    "tags": [
+      "端上语音",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "Fish Audio",
+      "handle": "@FishAudio",
+      "identity": "@FishAudio  Fish Audio，语音模型公司。我阅读了今日原帖，并核对了 Cekura 的评测页摘要与 Fish 自己的产品文档。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/FishAudio/status/2128910284710727800"
+      },
+      {
+        "label": "Cekura 评测页",
+        "url": "https://benchmarks.cekura.ai/stt/fish-transcribe-stream-2"
+      },
+      {
+        "label": "Fish 文档",
+        "url": "https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-05/",
+    "posted_at": "2026-12-05"
+  },
+  {
     "id": "agent-app-2026-12-04-openbmb-minicpm5",
     "date": "2026-12-04",
     "seq": 1,

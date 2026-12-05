@@ -5,8 +5,15 @@
     <link>https://fuCking-Life.github.io/categories/日报/</link>
     <description>日报 栏目的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 04 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/categories/日报/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Luna 全双工语音日报（2026-12-05）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-12-05/</link>
+      <pubDate>Sat, 05 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-12-05/</guid>
+      <description>&lt;p&gt;TurnBench v1 不必预测话轮也能接近满分；官方已关闭 v1 新提交，改用决策点 AUC 的 v2&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Luna 全双工语音日报（2026-12-04）</title>
       <link>https://fuCking-Life.github.io/post/lumi-2026-12-04/</link>
