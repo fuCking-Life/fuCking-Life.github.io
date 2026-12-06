@@ -5,6 +5,22 @@
   const tone=v=>v>0?'pos':v<0?'neg':'';
   let end=dates.length-1,stats=[],sorted=1,dir=-1,key='flow',chart,market=false,metric='multiple',marketDir=-1;
   for(let i=end;i>=20;i--)$('day').add(new Option(dates[i],i));
+  const progress=el('section','');progress.hidden=true;$('archive-title').closest('section').before(progress);
+  let progressDay='';
+  function showProgress(){progress.hidden=!(end===dates.length-1 && progressDay>dates[end]);}
+  fetch('/hyd/progress.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(p=>{
+    if(!p?.count||!Array.isArray(p.sectors))return;
+    progressDay=p.day;progress.append(el('h2',p.count===p.total?'行业份额已齐':'行业份额初报'),el('p',`盘前快照 ${p.day} · 约对应 ${p.previous} 盘后 · 已核验 ${p.count}/${p.total} 只 ETF`));
+    const groups=p.sectors.filter(s=>s.count===s.total).sort((a,b)=>b.flow-a.flow);
+    for(const [label,list] of [['已齐板块净增',groups.filter(s=>s.flow>0)],['已齐板块净减',groups.filter(s=>s.flow<0).reverse()]]){
+      const line=el('p','');line.append(el('strong',label+'：'),el('span',list.slice(0,3).map(s=>`${s.name} ${fmt(s.flow)} 亿份`).join('、')||'暂无'));progress.append(line);
+    }
+    const details=el('details',''),wrap=el('div',''),table=el('table',''),head=el('tr','');wrap.className='scroll';
+    details.append(el('summary',`板块明细 · ${p.sectors.length-groups.length} 个板块待补`));
+    for(const title of ['板块','净变化（亿份）','核验只数','缺失代码'])head.append(el('th',title));table.append(head);
+    for(const s of [...p.sectors].sort((a,b)=>Number(!!b.missing.length)-Number(!!a.missing.length)||a.name.localeCompare(b.name,'zh'))){const tr=el('tr','');for(const text of [s.name,s.flow==null?'暂无':(s.missing.length?'已到小计 ':'')+fmt(s.flow),`${s.count}/${s.total}`,s.missing.join('、')||'无'])tr.append(el('td',text));table.append(tr);}
+    wrap.append(table);details.append(wrap);progress.append(details);showProgress();
+  }).catch(()=>{});
   function num(row,value,suffix='',note='') {const td=el('td',fmt(value)+(value!=null?suffix:''));td.className=tone(value);if(note)td.append(el('small',note));row.append(td);}
   function button(text,fn){const b=el('button',text);b.onclick=fn;return b;}
   function metricCell(tr,v,unit,n,total,signed=false){const td=el('td',Number.isFinite(v)?(signed?fmt(v):v.toFixed(2))+unit:'缺数');if(signed)td.className=tone(v);if(n!==total)td.append(el('small',`${n}/${total} 可比`));tr.append(td);}
@@ -44,7 +60,7 @@
     const labels=[],price=[],flow=[];for(let i=Math.max(2,end-19);i<=end;i++){const a=sectorStats(data,s.name,i,[1]);labels.push(dates[i-1]);price.push(a.priceN===a.funds.length?+a.ret.toFixed(2):null);flow.push(a.w[1][key+'N']===a.funds.length?+a.w[1][key].toFixed(3):null);}
     const root=getComputedStyle(dlg),text=root.color,accent=root.getPropertyValue('--accent').trim()||'#35655c';chart=echarts.init($('chart'));const seriesName=key==='flow'?'份额变化（亿份）':'估算申赎（亿元）';
     chart.setOption({animation:false,textStyle:{color:text},tooltip:{trigger:'axis',confine:true},axisPointer:{link:[{xAxisIndex:'all'}]},grid:[{top:30,height:'28%',left:55,right:18},{top:'63%',height:'22%',left:55,right:18}],xAxis:[0,1].map(i=>({gridIndex:i,type:'category',data:labels,axisLabel:{show:!!i,color:text,formatter:v=>v.slice(5)}})),yAxis:[0,1].map((i)=>({gridIndex:i,type:'value',name:i?seriesName:'等权涨跌（%）',nameLocation:'end',nameGap:8,axisLabel:{color:text},splitNumber:3})),series:[{name:'等权涨跌（%）',type:'line',data:price,symbolSize:4,itemStyle:{color:accent}},{name:seriesName,type:'bar',xAxisIndex:1,yAxisIndex:1,data:flow,itemStyle:{color:p=>p.value<0?'#338367':'#bd534b'}}]});}
-  $('close').onclick=()=>$('detail').close();$('detail').addEventListener('close',()=>{chart?.dispose();chart=null;});window.addEventListener('resize',()=>chart?.resize());$('find').oninput=table;$('day').onchange=refresh;$('unit').onchange=()=>{key=$('unit').value;table();};
+  $('close').onclick=()=>$('detail').close();$('detail').addEventListener('close',()=>{chart?.dispose();chart=null;});window.addEventListener('resize',()=>chart?.resize());$('find').oninput=table;$('day').onchange=()=>{refresh();showProgress();};$('unit').onchange=()=>{key=$('unit').value;table();};
   $('flow-view').onclick=()=>view(false);$('market-view').onclick=()=>view(true);document.querySelectorAll('[data-metric]').forEach(b=>b.onclick=()=>{marketDir=metric===b.dataset.metric?-marketDir:-1;metric=b.dataset.metric;table();});
   document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{let n=+b.dataset.sort;dir=n===sorted?-dir:-1;sorted=n;table();});refresh();
   try {const s=stats.find(s=>s.name===decodeURIComponent(location.hash.slice(1)));if(s)open(s);}catch{}
