@@ -5,8 +5,15 @@
     <link>https://fuCking-Life.github.io/categories/日报/</link>
     <description>日报 栏目的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 05 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/categories/日报/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Luna 全双工语音日报（2026-12-06）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-12-06/</link>
+      <pubDate>Sun, 06 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-12-06/</guid>
+      <description>&lt;p&gt;DuplexJev v2.0：27B 语音决策模型改为 Apache-2.0，中文端点 300 ms 误切从 41% 降到 35%，但仍高于 LiveKit Turn Detector&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Luna 全双工语音日报（2026-12-05）</title>
       <link>https://fuCking-Life.github.io/post/lumi-2026-12-05/</link>

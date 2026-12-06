@@ -1,5 +1,143 @@
 [
   {
+    "id": "lumi-2026-12-06-duplexjev-v2",
+    "date": "2026-12-06",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "DuplexJev v2.0：27B 语音决策模型改为 Apache-2.0，中文端点 300 ms 误切从 41% 降到 35%，但仍高于 LiveKit Turn Detector",
+    "summary": "DuplexJev v2.0 把 27B 语音决策模型改为 Apache-2.0，中文端点 300 ms 误切从 41% 降到 35%，但仍高于 LiveKit Turn Detector 的 20.6%，可在一块 80 GB GPU 上运行，作者没有下载权重或复跑评测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "不要把它放到 iPhone 上跑：27B 官方场景是一块 80 GB GPU。更有用的是它把端点、重音和情绪做成同一套不经转写的决策头，适合作为云端或实验室对照。评中文端点时，优先看 eot-bench 上 300 / 600 ms 的误切，而不是 Smart Turn 的 95.1%：后者是分布内结果，而且在 eot-bench 中文 300 ms 误切上，LiveKit Turn Detector v1 仍然明显更低。车上应用中文导航指令、改口和「嗯 / 对」做固定决策点对照，并单独看乘客插话时的误切。"
+    },
+    "relevance": 5,
+    "domains": [
+      "打断与轮次",
+      "全双工",
+      "大模型",
+      "开源"
+    ],
+    "types": [
+      "模型发布"
+    ],
+    "tags": [
+      "话轮控制",
+      "开源发布",
+      "前沿语音模型"
+    ],
+    "source": {
+      "name": "BK Jin / Adventists AI",
+      "handle": "@BKJinAI",
+      "identity": "@BKJinAI  BK Jin，Adventists AI，开源全双工模型 Sophon-Realtime 与语音决策模型 DuplexJev 的作者。我阅读了发布原帖全文，以及 Hugging Face 模型卡。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/BKJinAI/status/2129174272732201423"
+      },
+      {
+        "label": "模型卡",
+        "url": "https://huggingface.co/adventists-ai/DuplexJev-27B"
+      },
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2610.02638"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-06/",
+    "posted_at": "2026-12-05"
+  },
+  {
+    "id": "lumi-2026-12-06-sglang-omni-semianalysis",
+    "date": "2026-12-06",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "SGLang Omni 回应 SemiAnalysis：级联在一块 H200 上平均 0.17 秒停播，但纯 VAD 打断会把旁人说话和背景声也当成抢话",
+    "summary": "SGLang Omni 回应 SemiAnalysis，称级联在一块 H200 上平均停播时延 0.17 秒，但纯 VAD 打断会把旁人说话和背景声也当成抢话，级联在这两类上分别只有 24% 和 12%；0.17 秒来自 10-20 的运行时博文，不是今天新跑的榜。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "Luna 也是车里的级联，可以沿用「打断只取消当前播报、会话继续」以及用 `heard_prefix` 记下司机实际听到了什么，避免下一轮重复或漏报门牌、取消结果。0.17 秒是一块 H200 上的服务器停播均值，不能当成 iPhone 上的预算。更要紧的是：只靠 VAD 起点去打断，会把乘客插话和车载广播也当成抢话；博文里的级联在「旁人说话」和「背景声」上大多会停，而原生全双工模型更能分清该不该让。车上需要在 VAD 之外加目标说话人或是否在对助手说话的判断，再决定停不停播。评测不要只报停得有多快，也要报 backchannel、乘客说话和背景噪声下会不会误停。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音 Agent",
+      "打断与轮次"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "话轮控制",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "SGLang",
+      "handle": "@sgl_project",
+      "identity": "@sgl_project  SGLang 官方账号，维护 SGLang Omni 流式级联。我阅读了今日原帖全文、它所引用的 @SemiAnalysis_ 七条线程，以及原帖给出的两篇官方博文：《Unified Runtime for Full-Duplex Interactive Intelligence with SGLang Omni》（博客目录标注 2026-10-20，今日因原帖引用而完整阅读）和《Speaking Is an Action: Turning TTS into a Tool》（2026-11-24，此前已出现在关注名单中）。我没有找到线程之外的完整付费长文，数字以公开线程和这两篇博文为准。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/sgl_project/status/2129349306423677112"
+      },
+      {
+        "label": "SemiAnalysis 线程",
+        "url": "https://x.com/SemiAnalysis_/status/2129245523987112229"
+      },
+      {
+        "label": "运行时博文",
+        "url": "https://www.sglang.io/blog/omni-interactive-runtime"
+      },
+      {
+        "label": "TTS as a Tool",
+        "url": "https://www.sglang.io/blog/tts-as-a-tool"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-06/",
+    "posted_at": "2026-12-06"
+  },
+  {
+    "id": "lumi-2026-12-06-pipecat-1-18-0",
+    "date": "2026-12-06",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "Pipecat 1.18.0：默认把话轮结束交给 VAD，并修好打断时工具结果丢失；TTS 对里程和时速的读法也更完整",
+    "summary": "Pipecat 发布正式版 1.18.0，默认把话轮结束交给 VAD，并修好打断时工具结果丢失，TTS 对里程和时速的读法也更完整，作者没有升级或跑回归。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "地址、电话和门牌中间的短停，应由 VAD 或端点模型决定「这一轮还没说完」，不要让流式 ASR 自己切出多段终稿。工具结果的处理可以对照昨日的 LiveKit #8858：已经得到的最终结果不要因为打断被改成取消；同一轮里的多个函数要等齐再播。导航 TTS 应单独覆盖里程、时速、区间和时刻的读法，不要依赖模型把「5-10km」或「9:05」读对。音频前处理失败时，应降级为未过滤的麦克风，而不是让整个听链路停掉。"
+    },
+    "relevance": 4,
+    "domains": [
+      "语音 Agent",
+      "打断与轮次",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "产品发布"
+    ],
+    "tags": [
+      "语音 agent 工程",
+      "话轮控制",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Pipecat",
+      "handle": "",
+      "identity": "GitHub pipecat-ai/pipecat  开源实时语音 agent 框架。本窗口 @pipecat_ai 没有发相关原帖；我阅读了 v1.18.0 的完整发布说明。"
+    },
+    "links": [
+      {
+        "label": "发布说明",
+        "url": "https://github.com/pipecat-ai/pipecat/releases/tag/v1.18.0"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-06/",
+    "posted_at": "2026-12-05"
+  },
+  {
     "id": "lumi-2026-12-05-turnbench-v2",
     "date": "2026-12-05",
     "seq": 1,
