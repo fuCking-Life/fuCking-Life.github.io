@@ -1,5 +1,210 @@
 [
   {
+    "id": "agent-app-2026-12-07-qwen4-35b-a3b",
+    "date": "2026-12-07",
+    "seq": 1,
+    "source_brief": "agent-app",
+    "title": "阿里云千问开源 Qwen4-35B-A3B：官方称总参 35B、每次激活 3B，量化后可在单卡运行",
+    "summary": "阿里云通义千问开源 Qwen4-35B-A3B，官方写总参数 350 亿、每个 token 激活 30 亿，量化后可在单卡运行；Hugging Face 博客把激活写为约 38 亿并另计约 205 亿 PLE，LM Studio 称本地大约需要 22GB，这些占用和 Artificial Analysis 页上的时延、速度数字都不是 iPhone 端侧成绩，作者没有自行跑通这份权重，也没有在手机上实测。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "这是可本地下载的 Qwen4 开源权重，不是已经能在 iPhone 上流畅运行的手机模型。LM Studio 给出的约 22GB 更接近内存充足的 Mac 或 PC。对做 iOS 助手的人来说，更实际的是：用 oMLX / llama.cpp 在 Mac 上做私有推理和智能体编程，并把 PLE 卸载到 SSD 以减轻内存压力；手机端仍应选择明显更小的模型，或把重任务放到这类本地服务 / API。不要把博客标题里的 on-device 直接写成 iPhone 本地可跑，也不要把官方「对标 Qwen3.8-Flash-Next」或 AA 的 25 分写成端侧产品承诺。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "大模型",
+      "开源"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "端侧模型",
+      "开源权重",
+      "多模态",
+      "Apple Silicon"
+    ],
+    "source": {
+      "name": "Alibaba Qwen",
+      "handle": "@Alibaba_Qwen",
+      "identity": "@Alibaba_Qwen（阿里巴巴通义千问官方账号）；Hugging Face 官方博客；@lmstudio（本地模型应用 LM Studio）"
+    },
+    "links": [
+      {
+        "label": "官方帖",
+        "url": "https://x.com/Alibaba_Qwen/status/2128672205282435077"
+      },
+      {
+        "label": "Hugging Face 模型卡",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      },
+      {
+        "label": "Hugging Face 博客",
+        "url": "https://huggingface.co/blog/qwen4"
+      },
+      {
+        "label": "LM Studio 的帖",
+        "url": "https://x.com/lmstudio/status/2128886385926914152"
+      },
+      {
+        "label": "Artificial Analysis 模型页",
+        "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-07/",
+    "posted_at": "2026-12-04"
+  },
+  {
+    "id": "agent-app-2026-12-07-apple-agent-app-store",
+    "date": "2026-12-07",
+    "seq": 2,
+    "source_brief": "agent-app",
+    "title": "彭博社 Gurman 报道：苹果内部讨论为 AI Agent 设立独立 App Store，下载应用时或一并安装对应 Agent",
+    "summary": "Mark Gurman 在 12 月 6 日的 Power On 通讯中报道，苹果内部讨论过为 AI Agent 建立一个独立的 App Store，下载 iPhone 应用时与该应用关联的 AI Agent 或会一并自动安装；这只是内部讨论，不是官方发布，也没有公布上线日期，作者没有读到彭博通讯全文（该链接疑似付费墙），以上依据 The Verge 和 PhoneArena 对 Gurman 报道的转述。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "如果苹果真按「应用带走 Agent、类似 iMessage 扩展」来做，分发、付费和审核多半还会走 App Store，而不是另起一套不受约束的商店。现在就能做的，是把应用里可安全执行的动作通过 App Intents 等系统接口暴露清楚，并预先想好 Agent 被一并安装时的权限、撤销和数据范围。这仍是报道中的内部讨论，不要按已经有 Agent Store、或已经有排期来做产品计划。"
+    },
+    "relevance": 5,
+    "domains": [
+      "苹果生态",
+      "个人 Agent",
+      "Agent 架构"
+    ],
+    "types": [
+      "观点讨论",
+      "行业数据"
+    ],
+    "tags": [
+      "iOS",
+      "Agent 分发",
+      "App Store",
+      "苹果生态"
+    ],
+    "source": {
+      "name": "Mark Gurman",
+      "handle": "",
+      "identity": "Mark Gurman（彭博社首席苹果记者，Power On 通讯）；The Verge（Terrence O'Brien 撰文）；PhoneArena（Johanna Romero 撰文）"
+    },
+    "links": [
+      {
+        "label": "彭博社通讯",
+        "url": "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement"
+      },
+      {
+        "label": "The Verge 报道",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store"
+      },
+      {
+        "label": "PhoneArena 报道",
+        "url": "https://www.phonearena.com/news/apple-discusses-an-app-store-for-ai-agents-as-the-safest-path-past-siri-on-iphone-18-pro_id185388"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-07/",
+    "posted_at": "2026-12-06"
+  },
+  {
+    "id": "agent-app-2026-12-07-android-18-beta",
+    "date": "2026-12-07",
+    "seq": 3,
+    "source_brief": "agent-app",
+    "title": "Google 发布 Android 18 Beta 1：为后台服务引入软内存上限，并在系统层回收闲置的端侧模型内存",
+    "summary": "Google 发布 Android 18 的首个 Beta（API 38），为没有可见界面、却在跑后台服务的进程逐步启用按服务角色和设备内存分级的软内存上限，并在系统层通过 NpuManager 回收闲置的端侧模型内存；作者没有刷这套 Beta，也没有在真机上复核这些限制的具体数值。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "端侧 Agent 不能再假设模型权重可以在后台一直占满内存。前台推理、离开界面就释放或允许系统回收，长驻后台服务尽量不要和残留 UI 放在同一进程。软上限按内存分档，4–8GB 手机和 12GB 以上旗舰不会是同一套余量。iOS 没有同名 API，但 Jetsam 同样会在内存紧张时回收进程，值得用同一套「可见界面才保活、后台只留工作集」的原则来设计。量化嵌入和模型文件的访问提示，也可以直接用在本地检索和权重加载上。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "大模型"
+    ],
+    "types": [
+      "产品发布",
+      "技术解读"
+    ],
+    "tags": [
+      "Android",
+      "端侧推理",
+      "内存管理",
+      "NPU"
+    ],
+    "source": {
+      "name": "Android",
+      "handle": "@MishaalRahman",
+      "identity": "Android 官方开发者博客（Matthew McCullough，Android 开发者产品管理副总裁）；Android 18 官方开发者文档；@MishaalRahman（Google Android 社区沟通）"
+    },
+    "links": [
+      {
+        "label": "官方博客",
+        "url": "https://developer.android.com/blog/posts/the-first-beta-of-android-18"
+      },
+      {
+        "label": "Android 18 功能与行为变更",
+        "url": "https://developer.android.com/about/versions/18/features-and-changes"
+      },
+      {
+        "label": "Mishaal Rahman 的帖",
+        "url": "https://x.com/MishaalRahman/status/2128968874909647337"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-07/",
+    "posted_at": "2026-12-04"
+  },
+  {
+    "id": "agent-app-2026-12-07-openai-anthropic-cryptography",
+    "date": "2026-12-07",
+    "seq": 4,
+    "source_brief": "agent-app",
+    "title": "OpenAI 与 Anthropic 发表联合声明：测试未发布模型时发现现有互联网密码学中的数学弱点",
+    "summary": "OpenAI 与 Anthropic 发表联合声明，称在测试未发布模型时发现保护互联网的部分密码学中的数学弱点，并写将把自己系统的后量子迁移提前到 2027 年上半年；声明明确说这不影响 NIST 的后量子标准、对公众也不是眼前的威胁，也没有点名具体算法或曲线。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "这是云端实验室的安全披露，不是端侧功能更新。对 App 来说，现阶段不必依据未证实的「某条曲线已被攻破」去改协议或对外沟通；更值得跟踪的是官方建议的后量子迁移时间表，以及自己产品里的传输加密和本地密钥何时按新标准替换。如果助手会处理证书、密钥或安全设置，要避免模型被用来协助构造密码攻击，并把「不知道、不能帮这类请求」写进工具和安全策略。声明已强调这不是眼前的公众威胁，也没有公布方法。"
+    },
+    "relevance": 4,
+    "domains": [
+      "大模型"
+    ],
+    "types": [
+      "观点讨论",
+      "技术解读"
+    ],
+    "tags": [
+      "大模型安全",
+      "密码学",
+      "后量子迁移",
+      "实验室声明"
+    ],
+    "source": {
+      "name": "OpenAI",
+      "handle": "@OpenAI",
+      "identity": "@OpenAI（OpenAI 官方账号）；@AnthropicAI（Anthropic 官方账号）；双方官方联合声明"
+    },
+    "links": [
+      {
+        "label": "OpenAI 的帖",
+        "url": "https://x.com/OpenAI/status/2129265016436334731"
+      },
+      {
+        "label": "Anthropic 的帖",
+        "url": "https://x.com/AnthropicAI/status/2129264898932899987"
+      },
+      {
+        "label": "OpenAI 声明",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+      },
+      {
+        "label": "Anthropic 声明",
+        "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-07/",
+    "posted_at": "2026-12-05"
+  },
+  {
     "id": "lumi-2026-12-06-duplexjev-v2",
     "date": "2026-12-06",
     "seq": 1,
