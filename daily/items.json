@@ -57,6 +57,55 @@
     "posted_at": "2026-12-04"
   },
   {
+    "id": "lumi-2026-12-07-llama-voice-cpp",
+    "date": "2026-12-07",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "llama-voice.cpp 一天内从 v0.2.0 到 v0.4.1：本地唤醒增加声纹复核，并挡住自己的 TTS 误唤醒",
+    "summary": "llama-voice.cpp 一天内从 v0.2.0 到 v0.4.1，本地唤醒增加声纹复核，并挡住自己的 TTS 误唤醒，没有提供 iOS SDK 或 Core ML 包，数字全部来自作者在一台 Beelink SER7 上的自测，不能当成 iPhone 数字，作者没有下载二进制或复跑评测。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "不要把这套二进制搬到 iPhone 上当现成 SDK，但可以把「唤醒分成两级」直接用在车上：第一级用便宜的唤醒词或 VAD 常开，第二级在几十毫秒内做声纹确认，并专门建一个「助手自己的音色」黑名单，防止导航播报被麦克风采回去再次唤醒。播报过程中的打断也要先判断是不是已注册的司机；乘客插话、车载广播和电视声不应直接停播。弱唤醒还要看转写置信度，不要只靠关键词放行。若要对照延迟，应在 iPhone 上用同一条链路重测，而不是引用 210 ms 或 25 ms 这些桌面核显数字。"
+    },
+    "relevance": 4,
+    "domains": [
+      "端侧",
+      "打断与轮次",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "产品发布"
+    ],
+    "tags": [
+      "唤醒与声纹",
+      "端上语音",
+      "话轮控制",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Arifi Labs",
+      "handle": "@ArifiLabs",
+      "identity": "@ArifiLabs  Arifi Labs，开源本地语音引擎 llama-voice.cpp 的维护方。该账号不在既有关注名单中，条目来自全网关键词检索的一手发布。我阅读了 12-06 21:19（新加坡时间）的 v0.3.0 原帖、随后的 v0.4.0 / v0.4.1 发布说明，以及仓库 README。我没有下载二进制或复跑评测。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/ArifiLabs/status/2129566458250154251"
+      },
+      {
+        "label": "v0.4.1 发布说明",
+        "url": "https://github.com/ArifiLabs/llama-voice.cpp/releases/tag/v0.4.1"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/ArifiLabs/llama-voice.cpp"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-07/",
+    "posted_at": "2026-12-07"
+  },
+  {
     "id": "agent-app-2026-12-07-apple-agent-app-store",
     "date": "2026-12-07",
     "seq": 2,
