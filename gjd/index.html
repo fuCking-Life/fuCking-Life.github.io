@@ -308,10 +308,8 @@ footer{color:var(--faint);font-size:12.5px;margin-top:44px;border-top:1px solid 
 </details>
 
 <section class="sec" id="l-chart">
-<div class="sec-h"><h2 id="pvTitle">ETF 价格与量能</h2><div><select id="pvCode" aria-label="价量图标的"></select> <select id="pvMode" aria-label="价量图周期"><option value="day">近 60 日</option><option value="auto">分时</option></select></div></div>
-<div class="box panel"><div id="pvStatus" class="note"></div><div class="chart tall" id="chartPV" role="img" aria-label="ETF 价格与成交额"></div></div>
-<div class="sec-h"><h2 id="liveChartH">今日盘中曲线</h2><small>柱：每 5 分钟的盘中分（65 / 80 两条线）　线：该组代表 ETF 相对昨收的涨跌</small></div>
-<div class="box panel"><div class="chart" id="chartLive"></div></div>
+<div class="sec-h"><h2 id="pvTitle">ETF 价格与量能</h2><div><select id="pvCode" aria-label="价量图标的"></select> <select id="pvMode" aria-label="价量图周期"><option value="auto">当日分时</option><option value="day">近 60 日</option></select></div></div>
+<div class="box panel"><div id="pvStatus" class="note"></div><div class="chart tall" id="chartPV" role="img" aria-label="ETF 等权涨跌、成交额及观察组信号分"></div></div>
 </section>
 
 <section class="sec" id="l-breadth">
@@ -1182,10 +1180,7 @@ function renderLiveDay(day, tl, breadth, phaseText, closed){
       +'<div class="p '+cls(b.pct)+'">'+(b.pct===null?'—':sgn(b.pct,2)+'%')+'</div>'
       +(hot?'<div class="tag">同步放量</div>':'')+'</div>';
   }).join('');
-  var cg=chartGroupName(), cgTxt=cg&&!isCoreGroup(cg)?' · '+cg:'';
-  document.getElementById('liveChartH').textContent=(LIVE.replay?'回放 '+day:(closed?day+' 盘中曲线':'今日盘中曲线'))+cgTxt;
   renderGroups(day);
-  renderLiveChart(tl, B);
   renderLiveHist(day, coreTl.length&&!LIVE.replay&&!DATA.intraday.timelines[day]?lSummary(coreTl,P):null);
 }
 function renderExplain(day, tl, breadth, closed){
@@ -1291,42 +1286,30 @@ function pvRows(codes,day,minute){
   var labels=Array.from(times).sort();if(!minute)labels=labels.slice(-60);
   return labels.map(function(t){var a=maps.map(m=>m.get(t)),full=k=>a.every(r=>r&&Number.isFinite(r[k])),sum=k=>a.reduce((v,r)=>v+r[k],0);return [minute?hmText(t):t,full(0)?sum(0)/codes.length:null,full(1)?sum(1):null];});
 }
+function pvSignalGroup(ix){
+  var codes=GROUPS[ix].list.map(e=>e.code), gs=DATA.intraday.base.channels||[];
+  return gs.find(g=>g.codes.length===codes.length&&codes.every(c=>g.codes.includes(c)))||gs.find(g=>g.type==='护盘核心'&&codes.every(c=>g.codes.includes(c)));
+}
 function renderPriceVolume(day, group){
   var sel=document.getElementById('pvCode');
   if(sel.dataset.group!==group.name){var e=DATA.etfs.find(e=>e.code===group.px);if(e)sel.value=e.index;sel.dataset.group=group.name;}
-  var ix=sel.value,codes=GROUPS[ix].list.map(e=>e.code),minute=document.getElementById('pvMode').value!=='day',rows=pvRows(codes,day,minute);
+  var ix=sel.value,codes=GROUPS[ix].list.map(e=>e.code),minute=document.getElementById('pvMode').value!=='day',raw=pvRows(codes,day,minute);
+  var source=pvSignalGroup(ix),tl=minute&&source?(LIVE.chans||{})[source.name]||[]:[],scores=new Map(tl.map(v=>[hmText(v.t),v])),bars=new Map(raw.map(r=>[r[0],r]));
+  var labels=minute?Array.from(new Set([...bars.keys(),...scores.keys()])).sort():raw.map(r=>r[0]);
+  var rows=labels.map(t=>bars.get(t)||[t,null,null]), last=raw[raw.length-1],num=(v,n)=>Number.isFinite(v)?fmt(v,n):'—',scored=minute&&!!source;
   document.getElementById('pvTitle').textContent=ix+' ETF 合计 · '+codes.length+' 只';
-  var last=rows[rows.length-1],num=(v,n)=>Number.isFinite(v)?fmt(v,n):'缺数';
-  document.getElementById('pvStatus').textContent=last?(minute?day+' ':'')+last[0]+'　等权涨跌 '+num(last[1],2)+'%　'+(minute?'分钟':'当日')+'合计成交额 '+num(last[2],3)+' 亿元':day+' 暂无同日'+(minute?'分钟':'日线')+'数据';
-  var labels=rows.map(r=>r[0]),axis=i=>ax({type:'category',gridIndex:i,data:labels,axisLabel:{show:i===1,hideOverlap:true,formatter:s=>minute?s:s.slice(5)}});
-  getChart('chartPV').setOption({animation:false,legend:{top:0,textStyle:{color:C('muted')}},axisPointer:{link:[{xAxisIndex:'all'}]},tooltip:Object.assign(tipStyle(),{trigger:'axis',formatter:function(ps){var r=rows[ps[0].dataIndex];return r[0]+'<br>ETF 等权涨跌 '+num(r[1],2)+'%<br>合计成交额 '+num(r[2],3)+' 亿元';}}),grid:[{left:56,right:20,top:53,height:'45%'},{left:56,right:20,top:'73%',bottom:28}],xAxis:[axis(0),axis(1)],yAxis:[ax({type:'value',scale:true,name:'涨跌幅 (%)'}),ax({type:'value',gridIndex:1,min:0,splitNumber:2,name:'亿元'})],series:[{type:'line',name:'ETF 等权涨跌',data:rows.map(r=>r[1]),showSymbol:rows.length===1,itemStyle:{color:C('accent')}},{type:'bar',name:'合计成交额',xAxisIndex:1,yAxisIndex:1,data:rows.map(r=>r[2]),barMaxWidth:14,itemStyle:{color:C('muted')}}]},true);
-}
-function renderLiveChart(tl,B){
-  var el=document.getElementById('chartLive'); if(!el||el.offsetWidth===0&&LIVE.view!=='live') return;
-  var cg=chartGroupName(), pxName=B.px_code;
-  if(cg&&!isCoreGroup(cg)){ tl=(LIVE.chans||{})[cg]||[]; pxName=groupByName(cg).px; }
-  var ch=getChart('chartLive'), labels=B.slots.map(hmText), P=B.params;
-  var sc=B.slots.map(function(_,k){return tl[k]?tl[k].s:null;});
-  var px=B.slots.map(function(_,k){return tl[k]&&tl[k].pct!==null?tl[k].pct:null;});
-  var by=bounds([px],true);
-  ch.setOption({animation:false,
-    tooltip:Object.assign(tipStyle(),{trigger:'axis',formatter:function(ps){
-      var k=ps[0].dataIndex, x=tl[k]; if(!x) return labels[k]+'<br>尚未走完';
-      var nz=function(v){return v===null||v===undefined;};
-      return '<b>'+labels[k]+'</b><br>盘中分 <b>'+x.s.toFixed(0)+'</b>'
-        +(nz(x.z)&&nz(x.pulse)?'':'<br>量能 z '+(nz(x.z)?'—':x.z.toFixed(2))+' · 脉冲 '+(nz(x.pulse)?'—':x.pulse.toFixed(2)+' 倍'))
-        +'<br>'+pxName+' 涨跌 '+(nz(x.pct)?'—':sgn(x.pct,2)+'%');}}),
-    grid:{left:46,right:56,top:24,bottom:40},
-    xAxis:ax({type:'category',data:labels,axisLabel:{color:C('muted'),fontSize:10,interval:5}}),
-    yAxis:[ax({type:'value',min:0,max:100,interval:20,name:'盘中分'}),
-           ax({type:'value',name:pxName+' 涨跌%',min:by.min,max:by.max,splitLine:{show:false}})],
-    series:[
-      {type:'bar',name:'盘中分',data:sc.map(function(v){return {value:v,itemStyle:{color:v===null?'transparent':v>=P.levels.rescue?C('red'):v>=P.levels.alert?C('amber'):rgba(C('faint'),.55)}};}),
-       barMaxWidth:12,markLine:{silent:true,symbol:'none',label:{color:C('muted'),fontSize:10,formatter:'{c}'},
-         lineStyle:{type:'dashed',color:C('faint')},data:[{yAxis:P.levels.alert},{yAxis:P.levels.rescue}]}},
-      {type:'line',name:pxName+' 涨跌%',yAxisIndex:1,data:px,showSymbol:false,connectNulls:false,
-       lineStyle:{width:2,color:C('accent')},itemStyle:{color:C('accent')}}
-    ]}, true);
+  document.getElementById('pvStatus').textContent=(last?(minute?day+' ':'')+last[0]+'　等权涨跌 '+num(last[1],2)+'%　合计成交额 '+num(last[2],3)+' 亿元':day+' 暂无同日价量')+(minute?(source?'　评分：'+source.name+(tl.length?'':'（暂无数据）'):'　无对应观察组评分'):'');
+  var grid=scored?[{top:'8%',height:'29%'},{top:'48%',height:'16%'},{top:'74%',height:'18%'}]:[{top:'12%',height:'37%'},{top:'64%',height:'25%'}];
+  grid.forEach(g=>Object.assign(g,{left:58,right:32}));
+  var x=grid.map((_,i)=>ax({type:'category',gridIndex:i,data:labels,axisLabel:{show:i===grid.length-1,hideOverlap:true,color:C('muted'),formatter:s=>minute?s:s.slice(5)}}));
+  var y=[ax({type:'value',scale:true,name:'等权涨跌 (%)',splitNumber:3}),ax({type:'value',gridIndex:1,min:0,splitNumber:2,name:'成交额 (亿元)'})];
+  var series=[{type:'line',name:'ETF 等权涨跌',data:rows.map(r=>r[1]),showSymbol:raw.length===1,itemStyle:{color:C('accent')}},{type:'bar',name:'合计成交额',xAxisIndex:1,yAxisIndex:1,data:rows.map(r=>r[2]),barMaxWidth:14,itemStyle:{color:C('muted')}}];
+  if(scored){var lev=DATA.intraday.base.params.levels;
+    y.push(ax({type:'value',gridIndex:2,min:0,max:100,interval:50,name:'5 分钟信号分'}));
+    series.push({type:'bar',name:'信号分',xAxisIndex:2,yAxisIndex:2,barMaxWidth:9,data:labels.map(t=>scores.get(t)?.s??null),itemStyle:{color:p=>p.value>=lev.rescue?C('red'):p.value>=lev.alert?C('amber'):C('accent')},markLine:{silent:true,symbol:'none',label:{formatter:'{c}'},data:[{yAxis:lev.alert},{yAxis:lev.rescue}]}});
+  }
+  var el=document.getElementById('chartPV');el.style.height=scored?'490px':'340px';var chart=getChart('chartPV');if(el.clientWidth)chart.resize();
+  chart.setOption({animation:false,grid:grid,xAxis:x,yAxis:y,series:series,axisPointer:{link:[{xAxisIndex:'all'}]},tooltip:Object.assign(tipStyle(),{trigger:'axis',confine:true,formatter:ps=>{if(!ps.length)return '';var r=rows[ps[0].dataIndex],s=scores.get(r[0]);return r[0]+'<br>等权涨跌 '+num(r[1],2)+'%<br>合计成交额 '+num(r[2],3)+' 亿元'+(s?'<br>'+esc(source.name)+'评分 '+num(s.s,1):'');}})},true);
 }
 function renderLiveTable(by){
   var B=DATA.intraday.base;
@@ -1376,7 +1359,7 @@ function buildLive(){
   if(!I){ document.querySelector('.views [data-v="live"]').hidden=true; return; }
   var sel=document.getElementById('liveGroupSelect');
   document.getElementById('pvMode').onchange=function(){if(LIVE.display) renderPriceVolume(LIVE.display[0],groupByName(chartGroupName()));};
-  var pv=document.getElementById('pvCode');Object.keys(GROUPS).forEach(ix=>pv.add(new Option(ix+'（'+GROUPS[ix].list.length+' 只）',ix)));pv.setAttribute('aria-label','价量图指数');pv.onchange=document.getElementById('pvMode').onchange;
+  var pv=document.getElementById('pvCode');Object.keys(GROUPS).forEach(ix=>pv.add(new Option(ix+'（'+GROUPS[ix].list.length+' 只）',ix)));pv.setAttribute('aria-label','价量图指数');pv.onchange=function(){var g=pvSignalGroup(pv.value);if(g){pv.dataset.group=g.name;selectLiveGroup(g.name);}else document.getElementById('pvMode').onchange();};
   (I.base.channels||[]).forEach(function(g){sel.add(new Option(g.name,g.name));});
   sel.onchange=function(){selectLiveGroup(sel.value);};
   document.getElementById('liveBack').onclick=function(){
@@ -1401,7 +1384,7 @@ function setView(v){
   document.getElementById('brandSub').textContent=v==='live'?'盘中实时':'盘后内参';
   document.querySelectorAll('.views button').forEach(function(b){ var on=b.dataset.v===v; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); });
   if(v==='live'){ startLive(); } else { stopLive(); }
-  setTimeout(function(){ Object.keys(CHARTS).forEach(function(k){ CHARTS[k].resize(); }); if(v==='live'&&DATA.intraday){ if(LIVE.display) renderLiveChart(LIVE.display[1], DATA.intraday.base); else if(LIVE.last&&!LIVE.replay&&!LIVE.last.stale) renderLiveChart(LIVE.last.tl, DATA.intraday.base); } },0);
+  setTimeout(function(){Object.keys(CHARTS).forEach(k=>CHARTS[k].resize());},0);
 }
 function initialView(){
   var h=(location.hash||'').replace('#','');
