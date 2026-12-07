@@ -1,0 +1,15 @@
+name: GJD live chart
+on:
+  pull_request:
+    paths: ['gjd/index.html', '_publisher/test_gjd_live.cjs', '.github/workflows/gjd-live.yml']
+  push:
+    branches: [master]
+    paths: ['gjd/index.html', '_publisher/test_gjd_live.cjs', '.github/workflows/gjd-live.yml']
+permissions:
+  contents: read
+jobs:
+  rendered-chart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node _publisher/test_gjd_live.cjs
