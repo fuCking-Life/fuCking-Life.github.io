@@ -621,6 +621,7 @@ def build_nav() -> list[tuple[str, str, str]]:
     nav.extend((column.name, column.nav_label, column.nav_target) for column in COLUMNS)
     nav.append((GJD_NAV_KEY, "追踪国家队", "/gjd/"))
     nav.append((HYD_NAV_KEY, "行业 ETF", "/hyd/"))
+    nav.append(("nasdaq", "纳指100", "/nasdaq/"))
     nav.append((LEARN_NAV_KEY, "学习进度", "/learn/"))
     nav.append(("archive", "归档", "/post/"))
     return nav
