@@ -691,11 +691,11 @@ function renderSignal(){
   document.getElementById('studyRows').innerHTML=stRows.join('');document.getElementById('alertStudy').hidden=!stRows.length;
   document.getElementById('studyMethod').textContent=Array.from(new Set(periods)).join('；')+'。每日首次过线后，以下一根 5 分钟线开盘为基准。同标的、同钟点，取过去 120 日中当时尚未过线、相对昨收涨跌幅相差不超过 1 个百分点的 3 个最近似样本；对照的未来 5 日必须已结束。表中价格项为逐对差值中位数（百分点）；回撤按 5 分钟收盘路径，负值表示回撤更深。份额看触发日收盘到第 5 日。未计分红、交易成本；样本可重叠，不是独立样本外检验或身份认证。';
   var select=document.getElementById('signalCode'), density=document.getElementById('signalDensity');
-  if(!select.options.length){DATA.etfs.forEach(function(e){select.add(new Option(e.code+' '+e.name,e.code));});select.add(new Option('组合总览','overview'));select.value='510300';select.onchange=density.onchange=renderSignal;}
+  if(!select.options.length){select.add(new Option('组合总览','overview'));Object.keys(GROUPS).forEach(ix=>select.add(new Option(ix+'（'+GROUPS[ix].list.length+' 只）',ix)));select.onchange=density.onchange=renderSignal;}
   var code=select.value, overview=code==='overview', all=density.value==='all';
   document.getElementById('sigNote').hidden=!overview;
-  document.getElementById('signalKey').textContent=overview?'组合总览 · 红点：稳盘综合分 ≥90；绿菱形：观察组异常净赎回。':code+' · 红点：该 ETF 异常净申购（最高 10%）；绿菱形：异常净赎回（最低 10%）。';
-  if(!overview){renderEtfSignal(code,all);return;}
+  document.getElementById('signalKey').textContent=overview?'组合总览 · 红点：稳盘综合分 ≥90；绿菱形：观察组异常净赎回。':code+' · 组内 ETF 近 5 日份额净变化合计，与此前 250 个交易日比较（至少 20 个有效样本）。红点：异常净申购；绿菱形：异常净赎回。';
+  if(!overview){renderIndexSignal(code,all);return;}
   var S=DATA.signal, i0=sliceIdx(), dates=DATA.dates.slice(i0);
   var sc=S.score.slice(i0), px=DATA.series['510300'].close.slice(i0);
   var dots=sc.map(function(v,k){return v!==null&&v>=90?[dates[k],px[k]]:null;}).filter(Boolean);
@@ -731,14 +731,34 @@ function renderSignal(){
   onZoom(ch,dates.length,function(a,b){var y=bounds([px.slice(a,b+1)],false); ch.setOption({yAxis:[{min:y.min,max:y.max},{}]});});
 }
 /* ---------- 快照表 ---------- */
-function renderEtfSignal(code,all){
-  var base=sliceIdx(), dates=DATA.dates.slice(base), prices=DATA.series[code].close.slice(base), ev=DATA.etf_events[code], red=[],green=[];
+function indexSignalEvents(rows,dates){
+  var moves=[],ev={};
+  dates.forEach(function(d,i){
+    var valid=i>=5 && rows.every(function(s){
+      for(var j=i-5;j<=i;j++){
+        if(!(s.shares[j]>0 && s.close[j]>0))return false;
+        if(j>i-5){var ratio=s.close[j]/s.close[j-1];if(ratio<0.70||ratio>1.43)return false;}
+      }return true;
+    });
+    var move=valid?Number(rows.reduce((sum,s)=>sum+(s.shares[i]-s.shares[i-5]),0).toFixed(6)):null;
+    if(move){var past=moves.slice(-250).filter(Number.isFinite);
+      if(past.length>=20){var rank=100*past.filter(v=>move>0?v<move:v<=move).length/past.length;
+        if((move>0&&rank>=90)||(move<0&&rank<=10))ev[d]=[move,rank];}}
+    moves.push(move);
+  });return ev;
+}
+function renderIndexSignal(code,all){
+  var members=GROUPS[code].list,first=members[0].code,rows=members.map(e=>DATA.series[e.code]);
+  var base=sliceIdx(),dates=DATA.dates.slice(base),points=new Map((DATA.basket_indices||{})[code]||[]);
+  var prices=points.size?dates.map(d=>points.get(d)??null):rows[0].close.slice(base), label=points.size?code+' 收盘点位':first+' 参考收盘价',unit=points.size?'点':'元/份';
+  var ev=indexSignalEvents(rows,DATA.dates),red=[],green=[];
+  document.getElementById('signalKey').textContent+=' 蓝线：'+label+'。';
   dates.forEach(function(d,i){var v=ev[d],prev=ev[DATA.dates[base+i-1]];
     if(v&&prices[i]!=null&&(all||!prev||Math.sign(prev[0])!==Math.sign(v[0]))) (v[0]>0?red:green).push([d,prices[i]]);
   });
   var ch=getChart('chartSig'), y=bounds([prices],false);
-  ch.setOption({animation:false,tooltip:Object.assign(tipStyle(),{trigger:'axis',formatter:function(ps){var d=ps[0].axisValue,i=dates.indexOf(d),v=ev[d];return esc(code)+' · '+d+'<br>收盘 '+fmt(prices[i],3)+' 元'+(v?'<br>近 5 日净'+(v[0]>0?'申购':'赎回')+' '+fmt(Math.abs(v[0]),2)+' 亿份 · 分位 '+fmt(v[1],1)+'%':'');}}),grid:{left:56,right:20,top:22,bottom:64},dataZoom:zoomOpt(dates,[0]),xAxis:ax({type:'category',data:dates,axisLabel:{formatter:xFmt(dates)}}),yAxis:ax({type:'value',min:y.min,max:y.max,name:'元/份'}),series:[
-    {name:code,type:'line',data:prices,showSymbol:false,itemStyle:{color:C('accent')}},
+  ch.setOption({animation:false,tooltip:Object.assign(tipStyle(),{trigger:'axis',formatter:function(ps){var d=ps[0].axisValue,i=dates.indexOf(d),v=ev[d];return esc(label)+' · '+d+'<br>'+fmt(prices[i],3)+' '+unit+(v?'<br>组内近 5 日净'+(v[0]>0?'申购':'赎回')+' '+fmt(Math.abs(v[0]),2)+' 亿份 · 分位 '+fmt(v[1],1)+'%':'');}}),grid:{left:56,right:20,top:22,bottom:64},dataZoom:zoomOpt(dates,[0]),xAxis:ax({type:'category',data:dates,axisLabel:{formatter:xFmt(dates)}}),yAxis:ax({type:'value',min:y.min,max:y.max,name:unit}),series:[
+    {name:label,type:'line',data:prices,showSymbol:false,itemStyle:{color:C('accent')}},
     {name:'异常净申购',type:'scatter',data:red,symbolSize:8,itemStyle:{color:C('red')},z:6},
     {name:'异常净赎回',type:'scatter',data:green,symbol:'diamond',symbolSize:9,itemStyle:{color:C('green')},z:6}
   ]},true);
