@@ -1267,28 +1267,39 @@ function renderWatch(){
       +'<td>'+fmt(g.shares,2)+'</td><td class="l gw">'+esc(etfs)+(g.missing.length?' <span style="color:var(--amber)">（'+g.missing.join(',')+' 无份额数据）</span>':'')+'</td></tr>'+extra;
   }).join('');
 }
+function pvRows(codes,day,minute){
+  var quotes=(LIVE.last||{}).quotes||{}, maps=[], times=new Set(), daily=DATA.dates.filter(d=>d<=day);
+  codes.forEach(function(code){
+    var map=new Map(),q=quotes[code]; if(q&&q.date!==day) q=null;
+    if(minute){
+      var cumMap=new Map();
+      ((q&&q.rows)||[]).forEach(function(raw){var a=raw.trim().split(/\s+/),t=a[0]; if(/^\d{4}$/.test(t)&&a.length>=4) cumMap.set(t,[+a[1],+a[3]]);});
+      cumMap.forEach(function(v,t){
+        var m=(+t.slice(0,2))*60+(+t.slice(2))-1;
+        var prior=String(Math.floor(m/60)).padStart(2,'0')+String(m%60).padStart(2,'0');
+        if(t==='1300'||(t==='1301'&&!cumMap.has('1300')))prior='1130';
+        var prev=t==='0930'?0:cumMap.get(prior)?.[1];
+        map.set(t,[q.prec>0&&v[0]>0?(v[0]/q.prec-1)*100:null,Number.isFinite(prev)&&Number.isFinite(v[1])&&v[1]>=prev?(v[1]-prev)/1e8:null]);times.add(t);
+      });
+    }else{
+      var hist=new Map((DATA.price_volume[code]||[]).map(r=>[r[0],r]));
+      daily.forEach(function(d,i){var row=hist.get(d),p=hist.get(daily[i-1])?.[1];if(row)map.set(d,[p>0&&row[1]>0?(row[1]/p-1)*100:null,row[2]]);times.add(d);});
+      if(q){map.set(day,[q.prec>0&&q.price>0?(q.price/q.prec-1)*100:null,q.amountYi]);times.add(day);}
+    }
+    maps.push(map);
+  });
+  var labels=Array.from(times).sort();if(!minute)labels=labels.slice(-60);
+  return labels.map(function(t){var a=maps.map(m=>m.get(t)),full=k=>a.every(r=>r&&Number.isFinite(r[k])),sum=k=>a.reduce((v,r)=>v+r[k],0);return [minute?hmText(t):t,full(0)?sum(0)/codes.length:null,full(1)?sum(1):null];});
+}
 function renderPriceVolume(day, group){
   var sel=document.getElementById('pvCode');
-  if(sel.dataset.group!==group.name){sel.value=group.px;sel.dataset.group=group.name;}
-  var code=sel.value||group.px, history=(DATA.price_volume[code]||[]).filter(function(r){return r[0]<=day;});
-  var q=((LIVE.last||{}).quotes||{})[code]; if(!q||q.date!==day) q=null;
-  var raw=q&&q.rows||[], rows=[], minute=document.getElementById('pvMode').value!=='day', prev=0, prevT='';
-  if(minute) raw.forEach(function(row){
-    var p=row.trim().split(/\s+/), t=p[0], price=Number(p[1]), cum=Number(p[3]);
-    if(!/^\d{4}$/.test(t)||t<=prevT||!(price>0)||!Number.isFinite(cum)||cum<prev) return;
-    rows.push([hmText(t),price,(cum-prev)/1e8]); prev=cum;prevT=t;
-  });
-  if(!minute){
-    rows=history.slice(-60);
-    if(q&&q.price>0){if(rows.length&&rows[rows.length-1][0]===day) rows.pop(); rows.push([day,q.price,Number.isFinite(q.amountYi)?q.amountYi:null]);rows=rows.slice(-60);}
-  }
-  var last=rows[rows.length-1], title=document.getElementById('pvTitle');title.textContent=(DATA.intraday.base.names[code]||code)+' · '+code+' 价量';
-  document.getElementById('pvStatus').textContent=last? (minute?day+' '+last[0]+' 分时报价':last[0]+(q?' 行情报价':' 收盘价'))+' '+fmt(last[1],3)+' 元/份'+'　'+(minute?'每分钟成交额':'每日成交额'):(minute?day+' 暂无该 ETF 的分钟数据':'暂无该 ETF 的同日或历史行情');
-  var labels=rows.map(function(r){return r[0];}), prices=rows.map(function(r){return r[1];}), vol=rows.map(function(r){return r[2];});
-  var axis=function(i){return ax({type:'category',gridIndex:i,data:labels,axisLabel:{show:i===1,hideOverlap:true,formatter:function(s){return minute?s:s.slice(5);}}});};
-  var series=[{type:'line',name:'价格',data:prices,showSymbol:rows.length===1,itemStyle:{color:C('accent')}}];
-  series.push({type:'bar',name:'成交额',xAxisIndex:1,yAxisIndex:1,data:vol,itemStyle:{color:C('muted')},barMaxWidth:14});
-  getChart('chartPV').setOption({animation:false,legend:{top:0,textStyle:{color:C('muted')}},axisPointer:{link:[{xAxisIndex:'all'}]},tooltip:Object.assign(tipStyle(),{trigger:'axis',formatter:function(ps){var r=rows[ps[0].dataIndex];return r[0]+'<br>价格 '+fmt(r[1],3)+' 元/份'+'<br>成交额 '+fmt(r[2],3)+' 亿元';}}),grid:[{left:56,right:20,top:53,height:'45%'},{left:56,right:20,top:'73%',bottom:28}],xAxis:[axis(0),axis(1)],yAxis:[ax({type:'value',scale:true,name:'元/份'}),ax({type:'value',gridIndex:1,min:0,splitNumber:2,name:'亿元'})],series:series},true);
+  if(sel.dataset.group!==group.name){var e=DATA.etfs.find(e=>e.code===group.px);if(e)sel.value=e.index;sel.dataset.group=group.name;}
+  var ix=sel.value,codes=GROUPS[ix].list.map(e=>e.code),minute=document.getElementById('pvMode').value!=='day',rows=pvRows(codes,day,minute);
+  document.getElementById('pvTitle').textContent=ix+' ETF 合计 · '+codes.length+' 只';
+  var last=rows[rows.length-1],num=(v,n)=>Number.isFinite(v)?fmt(v,n):'缺数';
+  document.getElementById('pvStatus').textContent=last?(minute?day+' ':'')+last[0]+'　等权涨跌 '+num(last[1],2)+'%　'+(minute?'分钟':'当日')+'合计成交额 '+num(last[2],3)+' 亿元':day+' 暂无同日'+(minute?'分钟':'日线')+'数据';
+  var labels=rows.map(r=>r[0]),axis=i=>ax({type:'category',gridIndex:i,data:labels,axisLabel:{show:i===1,hideOverlap:true,formatter:s=>minute?s:s.slice(5)}});
+  getChart('chartPV').setOption({animation:false,legend:{top:0,textStyle:{color:C('muted')}},axisPointer:{link:[{xAxisIndex:'all'}]},tooltip:Object.assign(tipStyle(),{trigger:'axis',formatter:function(ps){var r=rows[ps[0].dataIndex];return r[0]+'<br>ETF 等权涨跌 '+num(r[1],2)+'%<br>合计成交额 '+num(r[2],3)+' 亿元';}}),grid:[{left:56,right:20,top:53,height:'45%'},{left:56,right:20,top:'73%',bottom:28}],xAxis:[axis(0),axis(1)],yAxis:[ax({type:'value',scale:true,name:'涨跌幅 (%)'}),ax({type:'value',gridIndex:1,min:0,splitNumber:2,name:'亿元'})],series:[{type:'line',name:'ETF 等权涨跌',data:rows.map(r=>r[1]),showSymbol:rows.length===1,itemStyle:{color:C('accent')}},{type:'bar',name:'合计成交额',xAxisIndex:1,yAxisIndex:1,data:rows.map(r=>r[2]),barMaxWidth:14,itemStyle:{color:C('muted')}}]},true);
 }
 function renderLiveChart(tl,B){
   var el=document.getElementById('chartLive'); if(!el||el.offsetWidth===0&&LIVE.view!=='live') return;
@@ -1365,7 +1376,7 @@ function buildLive(){
   if(!I){ document.querySelector('.views [data-v="live"]').hidden=true; return; }
   var sel=document.getElementById('liveGroupSelect');
   document.getElementById('pvMode').onchange=function(){if(LIVE.display) renderPriceVolume(LIVE.display[0],groupByName(chartGroupName()));};
-  var pv=document.getElementById('pvCode'); DATA.etfs.forEach(function(e){pv.add(new Option(e.code+' '+e.name,e.code));});pv.onchange=document.getElementById('pvMode').onchange;
+  var pv=document.getElementById('pvCode');Object.keys(GROUPS).forEach(ix=>pv.add(new Option(ix+'（'+GROUPS[ix].list.length+' 只）',ix)));pv.setAttribute('aria-label','价量图指数');pv.onchange=document.getElementById('pvMode').onchange;
   (I.base.channels||[]).forEach(function(g){sel.add(new Option(g.name,g.name));});
   sel.onchange=function(){selectLiveGroup(sel.value);};
   document.getElementById('liveBack').onclick=function(){
