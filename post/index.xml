@@ -8,6 +8,13 @@
     <lastBuildDate>Sun, 06 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/post/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>2026年11月30日至12月6日 A股量化策略周报</title>
+      <link>https://fuCking-Life.github.io/post/quant-weekly-2026-11-30-to-2026-12-06/</link>
+      <pubDate>Sun, 06 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/quant-weekly-2026-11-30-to-2026-12-06/</guid>
+      <description>&lt;p&gt;本期 14 条：策略派量化回测：RSI上穿70后次日并不更弱，但优势经不起把重复行情合并；策略派量化回测：高开翻绿之后次日涨跌接近抛硬币，单根阴线分不出洗盘还是出货；策略派量化回测：回踩10日线不破之后，次日上涨率53.47%，跟基线几乎没有差别；东吴金工提出用影线差构造PLUS/KPLUS，把日内路径和隔夜跳空放到同一个方向；开源金工：交易行为四因子11月全部录得负的多空收益，合成因子近一年月度胜率掉到一半；广发金工11月Alpha月报：深度学习复合因子年内指增超额仍在，但StableAlpha最近一个月RankIC转为负值；华泰金工周报：截至12月4日，全频段融合因子年内超额仍在，本周行业轮动转向银行和公用事业等；国泰海通拥挤度周报：情绪和资金流有所改善，但均线强弱仍靠近底部区间；高盈利因子相对更拥挤；广发金工本周择时：AI识图主题在消费、银行之外加上绿色电力，样本只到12月4日；广发金工神经网络ETF月报：11月轮动跟踪数字很高，但公开摘要是团队回测口径，无法独立核实；策略派量化回测月末与月初日：历史月初偏强，但作者自己列了限制；招商期货CTA周报：赛道表现分化，公开摘要讨论降低长周期暴露、把配置放到中等仓位；策略派量化：上证整数关口21年被穿越1435次，作者认为单次突破不是择时信号；策略派量化更新「持股过节还是持币过节」统计：长假节后偏强，小长假接近普通交易日。&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>Luna 全双工语音日报（2026-12-06）</title>
       <link>https://fuCking-Life.github.io/post/lumi-2026-12-06/</link>
       <pubDate>Sun, 06 Dec 2026 08:00:00 +0800</pubDate>
