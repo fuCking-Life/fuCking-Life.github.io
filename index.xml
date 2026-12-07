@@ -8,6 +8,13 @@
     <lastBuildDate>Mon, 07 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Luna 全双工语音日报（2026-12-07）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-12-07/</link>
+      <pubDate>Mon, 07 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-12-07/</guid>
+      <description>&lt;p&gt;llama-voice.cpp 一天内从 v0.2.0 到 v0.4.1：本地唤醒增加声纹复核，并挡住自己的 TTS 误唤醒&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>每日 AI 与移动端智能体简报（2026-12-07）</title>
       <link>https://fuCking-Life.github.io/post/agent-app-2026-12-07/</link>
       <pubDate>Mon, 07 Dec 2026 08:00:00 +0800</pubDate>
