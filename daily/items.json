@@ -1,5 +1,148 @@
 [
   {
+    "id": "agent-app-2026-12-08-cohere-transcribe-2-nano",
+    "date": "2026-12-08",
+    "seq": 1,
+    "source_brief": "agent-app",
+    "title": "Cohere 发布开源语音识别模型 Transcribe 2 和 450M 的 Transcribe 2 Nano，官方称 Nano 面向手机和边缘设备",
+    "summary": "Cohere 发布 Transcribe 2 与 4.5 亿参数的 Transcribe 2 Nano，均为 Apache 2.0 开源权重，支持 14 种语言并新增词级时间戳与自动语种检测；官方写 Transcribe 2 英文七数据集平均词错误率 4.39%、Nano 为 5.22%，文档称 Nano 更适合手机和边缘设备，但博客里超过 20,000 倍实时吞吐是 GPU 批处理数字、不是手机实测，作者没有在 iPhone 上跑这份权重。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "手机语音助手的第一段可以换成一个 4.5 亿参数、Apache 2.0 的开源转写模型，并且自带词级时间戳和自动语种检测，适合听写、语音笔记和可打断的语音对话。词级时间戳能用来做字幕对齐和「说到哪一个词」的打断判断；清理稿模式适合直接填进输入框。上线前仍要自己在目标 iPhone 上测延迟、内存和发热。Superwhisper 说能在 iPhone 上跑，不等于已经有公开的 iPhone 速度或功耗数字。吞吐倍数来自 GPU，不要写进端侧产品说明。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音识别 ASR",
+      "端侧",
+      "开源"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "语音识别",
+      "端侧",
+      "开源权重",
+      "听写"
+    ],
+    "source": {
+      "name": "Cohere",
+      "handle": "@cohere",
+      "identity": "@cohere（Cohere 官方账号）；Cohere 官方博客；Cohere 文档；Superwhisper（本地听写应用）"
+    },
+    "links": [
+      {
+        "label": "Cohere 官方帖",
+        "url": "https://x.com/cohere/status/2129946885452615697"
+      },
+      {
+        "label": "Cohere 博客",
+        "url": "https://cohere.com/blog/transcribe-2"
+      },
+      {
+        "label": "Nano 权重",
+        "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
+      },
+      {
+        "label": "Superwhisper",
+        "url": "https://superwhisper.com/blog/transcribe2"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-08/",
+    "posted_at": "2026-12-07"
+  },
+  {
+    "id": "agent-app-2026-12-08-interoperable-context",
+    "date": "2026-12-08",
+    "seq": 2,
+    "source_brief": "agent-app",
+    "title": "OpenAI、Nvidia、Microsoft 和 Notion 发起 Interoperable Context：让技能、插件和说明能在不同智能体之间带走",
+    "summary": "OpenAI、Nvidia、Microsoft 和 Notion 支持 Interoperable Context 倡议，承诺让知识库、插件、技能和说明可跨智能体复用，同时允许对话历史、记忆和个性化留在单个智能体或宿主平台内；公开信点名 MCP、AGENTS.md、Agent Skills 和 Agent Plugins，但没有发布新的规范文本或 SDK，也没有把 Apple、Google 或 Anthropic 列为联署方。",
+    "insight": {
+      "heading": "对智能体生态的启发",
+      "body": "这不是端侧模型发布，但对手机助手的长期形态有关：如果技能和说明能跨智能体带走，端侧助手就不必把每个应用的操作知识都重新训练进本地模型，而可以读取一份可移植的技能描述。现在还没有新规范，不要按已经能跨 App 迁移记忆来设计。值得先做的是把应用自己的动作和说明写成接近 Agent Skills / App Intents 的结构化描述，并明确哪些记忆只留在本机。对话历史和个性化被公开信允许保持私有，这和端侧隐私设计是一致的。"
+    },
+    "relevance": 3,
+    "domains": [
+      "个人 Agent",
+      "Agent 架构",
+      "工具与 MCP"
+    ],
+    "types": [
+      "观点讨论",
+      "行业数据"
+    ],
+    "tags": [
+      "智能体标准",
+      "互操作",
+      "MCP",
+      "上下文"
+    ],
+    "source": {
+      "name": "Interoperable Context",
+      "handle": "",
+      "identity": "Interoperable Context 公开信；The Verge（Emma Roth 撰文）"
+    },
+    "links": [
+      {
+        "label": "公开信",
+        "url": "https://interoperable-context.org/letter"
+      },
+      {
+        "label": "The Verge 报道",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-08/",
+    "posted_at": "2026-12-07"
+  },
+  {
+    "id": "agent-app-2026-12-08-ios-27-3-homeview-conversational-apps",
+    "date": "2026-12-08",
+    "seq": 3,
+    "source_brief": "agent-app",
+    "title": "iOS 27.3 RC 打开功能开关：第三方语音对话应用如 ChatGPT、Claude 将可在 Apple HomeView 上使用",
+    "summary": "MacRumors 报道 iOS 27.3 RC 打开功能开关 PebblePlay/ConversationalApps，使 ChatGPT、Claude 等语音对话应用可在 Apple HomeView 上使用；这是代码开关而非官方新闻稿，用法预计接近 CarPlay（先打开应用、无唤醒词），且尚无 HomeView 27.3 预发布版本可实测，报道预计 27.3 最早下周发布。",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "苹果正在把已经在 CarPlay 里跑通的「第三方对话应用」类别，延伸到家里的屏幕，而不是只让 Siri 独占语音入口。对做 iOS 语音助手的人，这意味着 HomeView 可能成为又一个要适配的语音界面：用户先打开你的应用，再开始对话，没有唤醒词。这仍取决于功能开关在正式版里保持开启，以及 HomeView 27.3 是否同步发布。不要写成苹果已经上线第三方 AI，也不要把它和端侧推理划等号——这些对话应用本身多半仍走云端。"
+    },
+    "relevance": 4,
+    "domains": [
+      "苹果生态",
+      "语音 Agent",
+      "iOS"
+    ],
+    "types": [
+      "产品发布",
+      "观点讨论"
+    ],
+    "tags": [
+      "iOS",
+      "HomeView",
+      "语音助手",
+      "第三方 AI"
+    ],
+    "source": {
+      "name": "MacRumors",
+      "handle": "",
+      "identity": "MacRumors（Juli Clover 撰文）；9to5Mac（Ryan Christoffel 撰文）；代码发现者 pdfu"
+    },
+    "links": [
+      {
+        "label": "MacRumors 报道",
+        "url": "https://www.macrumors.com/2026/12/07/homeview-ai-apps/"
+      },
+      {
+        "label": "9to5Mac 报道",
+        "url": "https://9to5mac.com/2026/12/07/ios-27-3-to-add-chatgpt-claude-more-to-apple-homeview-per-leak/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-08/",
+    "posted_at": "2026-12-07"
+  },
+  {
     "id": "agent-app-2026-12-07-qwen4-35b-a3b",
     "date": "2026-12-07",
     "seq": 1,
