@@ -1046,6 +1046,8 @@ def render_hyd_home(data: dict | None) -> str:
         + f"<h2>{dot('hyd')}<span class=\"hyd-sec-title\">行业 ETF 复盘</span>{date_note}</h2>"
         + '<div class="sec-links"><a class="more" href="/hyd/">完整复盘 →</a></div>'
         + "</div>"
+        + f'<p class="sec-desc" id="hyd-progress-home" data-complete="{esc(data["as_of"])}" hidden><a href="/hyd/"></a></p>'
+        + '<script defer src="/hyd/home-progress.js"></script>'
         + f'<p class="sec-desc">{esc(desc)}</p>'
         + '<div class="hyd-lead">'
         + column("净申购最多", data["leaders_in"])
