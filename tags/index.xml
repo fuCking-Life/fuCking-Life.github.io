@@ -8,10 +8,38 @@
     <lastBuildDate>Tue, 08 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>权限与安全</title>
+      <link>https://fuCking-Life.github.io/tags/权限与安全/</link>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/tags/权限与安全/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>多agent</title>
+      <link>https://fuCking-Life.github.io/tags/多agent/</link>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/tags/多agent/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>learn-claude-code</title>
+      <link>https://fuCking-Life.github.io/tags/learn-claude-code/</link>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/tags/learn-claude-code/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>agent-app</title>
       <link>https://fuCking-Life.github.io/tags/agent-app/</link>
       <pubDate>Tue, 08 Dec 2026 08:00:00 +0800</pubDate>
       <guid>https://fuCking-Life.github.io/tags/agent-app/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>MCP</title>
+      <link>https://fuCking-Life.github.io/tags/mcp/</link>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/tags/mcp/</guid>
       <description></description>
     </item>
     <item>
@@ -40,13 +68,6 @@
       <link>https://fuCking-Life.github.io/tags/上下文管理/</link>
       <pubDate>Tue, 01 Dec 2026 08:00:00 +0800</pubDate>
       <guid>https://fuCking-Life.github.io/tags/上下文管理/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>learn-claude-code</title>
-      <link>https://fuCking-Life.github.io/tags/learn-claude-code/</link>
-      <pubDate>Tue, 01 Dec 2026 08:00:00 +0800</pubDate>
-      <guid>https://fuCking-Life.github.io/tags/learn-claude-code/</guid>
       <description></description>
     </item>
     <item>

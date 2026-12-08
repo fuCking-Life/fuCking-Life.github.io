@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>#MCP · Fucking Life</title>
+    <link>https://fuCking-Life.github.io/tags/mcp/</link>
+    <description>带 #MCP 标签的文章</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 08 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <atom:link href="https://fuCking-Life.github.io/tags/mcp/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Agent 学习笔记（2026-12-08）：s13 Agent 团队与 s14 MCP Tools</title>
+      <link>https://fuCking-Life.github.io/post/learn-agent-2026-12-08/</link>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/learn-agent-2026-12-08/</guid>
+      <description>&lt;p&gt;今天一口气学完并实测了 &lt;code&gt;learn-claude-code&lt;/code&gt; 的 &lt;strong&gt;s13 Agent 团队&lt;/strong&gt; 与 &lt;strong&gt;s14 MCP Tools&lt;/strong&gt; 两章：一边亲眼抓出了多 agent 协作里「IDLE 队友截胡 &amp;#43; Lead 绕过任务锁直接覆写」和「无 worktree 静默丢改动」两场真实事故，另一边在 MCP 实测里亲眼盯着前缀缓存从 1,536 瞬间砸成 0，并用模拟业务 SQLite 数据源跑通了只读隔离与宿主零信任拦截。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

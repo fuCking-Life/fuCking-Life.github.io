@@ -1,9 +1,9 @@
 {
  "review_due": {
-  "date": "2026-12-02",
-  "recall": 40,
-  "transfer": 9,
-  "think": 8
+  "date": "2026-12-09",
+  "recall": 62,
+  "transfer": 10,
+  "think": 9
  },
  "days": {
   "2026-11-19": {
@@ -306,6 +306,28 @@
     "不打扰且可控的交付：正常静默写日志、异常或产出改动经 harness 验收后以 PR/草稿等可审查形态交给人拍板"
    ],
    "note": ""
+  },
+  "2026-12-08": {
+   "done": [
+    "20261205-1",
+    "20261205-2",
+    "20261205-3",
+    "20261205-4",
+    "20261205-5",
+    "20261207-1",
+    "20261207-2",
+    "20261207-3",
+    "20261207-4",
+    "20261207-5"
+   ],
+   "summary": "连学并实测 s13 Agent 团队与 s14 MCP Tools：抓出队友截胡与 Lead 覆写事故、同文件冲突 A/B 对照、MCP 中途连接砸碎前缀缓存与宿主零信任只读数据源实验",
+   "points": [
+    "s06 子 agent 和 s13 持久队友都是主 agent/Lead 调工具派发的，真正区别在寿命并发（同步一次性 vs 持久 WORK/IDLE）、双向收件箱自动唤醒、共享看板原子抢单与可选 git worktree",
+    "s13 实测抓出真实团队事故：描述里写 Owned by Lead 拦不住 IDLE 队友自动截胡，Lead claim 被拒仍直接 write_file 覆写 SUMMARY.txt——任务归属须由 harness 结构化字段硬约束，写操作须校验任务锁",
+    "s13 同文件 settings.py 冲突 A/B 实验：无 worktree 时两队友互相覆写、bob 改动静默蒸发却双双 completed；配独立 worktree 把静默覆盖转化为显式 Git 冲突，但仍需后接合并解冲突 + 测试门禁 + 宿主清理，且 worktree 不是安全沙箱",
+    "s14 实测 connect_mcp 改写 tools 与 system 让前缀缓存从 1,536 瞬间归零；多 MCP 防破缓存靠启动前固定或固定万能入口 + schema 进 messages 末尾，安全靠物理只读凭证 + 宿主白名单与 Definition Pinning + 返回条数上限"
+   ],
+   "note": "/post/learn-agent-2026-12-08/"
   }
  }
 }
