@@ -47,8 +47,8 @@
     pick('增加集中',s=>s.funds.length>=3&&s.w[1].flowN===s.funds.length&&s.w[1].flow>0&&s.up>=2&&s.up<=s.funds.length/2&&top(s)>s.w[1].flow,s=>s.w[1].flow,s=>`净增 ${fmt(s.w[1].flow)}${unit}，前两只合计 ${fmt(top(s))}；${s.up} 只增、${s.down} 只减。`);
   }
   function archive(day){
-    const r=data.reports?.[day],box=$('archive-ranks'),link=$('archive-link');box.replaceChildren();link.hidden=!r;
-    $('archive-summary').textContent=r?`原日报 ${day} ｜ ${r.overview}`:`${day} 暂无归档日报`;
+    const available=Object.keys(data.reports||{}).filter(d=>d<=day).sort().at(-1),r=data.reports?.[available],box=$('archive-ranks'),link=$('archive-link');box.replaceChildren();link.hidden=!r;
+    $('archive-summary').textContent=r?`${available===day?'原日报':'最近完整全市场日报'} ${available} ｜ ${r.overview}`:`${day} 暂无归档日报`;
     if(!r){link.removeAttribute('href');return;}link.href=r.path;
     for(const h of r.highlights){const group=el('div',''),a=el('a',`${h.title}（${h.count}）`);a.href=r.path+'#'+h.anchor;group.append(a);
       for(const [name,value] of h.leaders){const line=el('p',name),v=el('strong',`${value} 亿份`);v.className=tone(Number(value));line.append(v);group.append(line);}box.append(group);}

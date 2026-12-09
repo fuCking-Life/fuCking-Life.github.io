@@ -1022,7 +1022,7 @@ def render_hyd_home(data: dict | None) -> str:
     )
     desc = (
         f'行业与主题 {data["universe_count"]} 只 · 净申赎份额（亿份）· '
-        "近 5 / 近 20 日为窗口首末日份额差，不是连续增减"
+        "当日按相邻两期份额之差计算，不是成交金额"
     )
 
     def column(title: str, rows: list[dict]) -> str:
