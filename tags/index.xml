@@ -5,8 +5,36 @@
     <link>https://fuCking-Life.github.io/tags/</link>
     <description>全部标签</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 08 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>容错与恢复</title>
+      <link>https://fuCking-Life.github.io/tags/容错与恢复/</link>
+      <pubDate>Wed, 09 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/tags/容错与恢复/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>learn-claude-code</title>
+      <link>https://fuCking-Life.github.io/tags/learn-claude-code/</link>
+      <pubDate>Wed, 09 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/tags/learn-claude-code/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Workflow</title>
+      <link>https://fuCking-Life.github.io/tags/workflow/</link>
+      <pubDate>Wed, 09 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/tags/workflow/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Harness</title>
+      <link>https://fuCking-Life.github.io/tags/harness/</link>
+      <pubDate>Wed, 09 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/tags/harness/</guid>
+      <description></description>
+    </item>
     <item>
       <title>权限与安全</title>
       <link>https://fuCking-Life.github.io/tags/权限与安全/</link>
@@ -19,13 +47,6 @@
       <link>https://fuCking-Life.github.io/tags/多agent/</link>
       <pubDate>Tue, 08 Dec 2026 08:00:00 +0800</pubDate>
       <guid>https://fuCking-Life.github.io/tags/多agent/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>learn-claude-code</title>
-      <link>https://fuCking-Life.github.io/tags/learn-claude-code/</link>
-      <pubDate>Tue, 08 Dec 2026 08:00:00 +0800</pubDate>
-      <guid>https://fuCking-Life.github.io/tags/learn-claude-code/</guid>
       <description></description>
     </item>
     <item>

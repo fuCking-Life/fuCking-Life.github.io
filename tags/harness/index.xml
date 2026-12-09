@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>#Harness · Fucking Life</title>
+    <link>https://fuCking-Life.github.io/tags/harness/</link>
+    <description>带 #Harness 标签的文章</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 09 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <atom:link href="https://fuCking-Life.github.io/tags/harness/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Agent 学习笔记（2026-12-09）：s15 整合 Harness 与 s16 Workflow 运行时</title>
+      <link>https://fuCking-Life.github.io/post/learn-agent-2026-12-09/</link>
+      <pubDate>Wed, 09 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/learn-agent-2026-12-09/</guid>
+      <description>&lt;p&gt;今天完成 1 轮复习（8 对 6），随后连下 &lt;code&gt;learn-claude-code&lt;/code&gt; 的 &lt;strong&gt;s15 整合 Harness&lt;/strong&gt; 与 &lt;strong&gt;s16 Workflow 运行时&lt;/strong&gt; 两整章——实测里一边抓出了藏在 &lt;code&gt;system prompt&lt;/code&gt; 里“每秒砸碎一次缓存”的隐形性能杀手、对照 &lt;code&gt;claw0&lt;/code&gt; s09 真跑了三层重试洋葱故障注入，另一边用真实大模型跑通了并发代码审查流水线与断网断点续跑。阶段 0 现在只剩最后一课 &lt;strong&gt;s17 目标闭环&lt;/strong&gt;。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,9 +1,9 @@
 {
  "review_due": {
-  "date": "2026-12-09",
-  "recall": 62,
-  "transfer": 10,
-  "think": 9
+  "date": "2026-12-10",
+  "recall": 59,
+  "transfer": 11,
+  "think": 10
  },
  "days": {
   "2026-11-19": {
@@ -328,6 +328,37 @@
     "s14 实测 connect_mcp 改写 tools 与 system 让前缀缓存从 1,536 瞬间归零；多 MCP 防破缓存靠启动前固定或固定万能入口 + schema 进 messages 末尾，安全靠物理只读凭证 + 宿主白名单与 Definition Pinning + 返回条数上限"
    ],
    "note": "/post/learn-agent-2026-12-08/"
+  },
+  "2026-12-09": {
+   "done": [
+    "20261208-1",
+    "20261208-2",
+    "20261208-3",
+    "20261208-4",
+    "20261208-5",
+    "20261208-6",
+    "20261209-1",
+    "20261209-2",
+    "20261209-3",
+    "20261209-4",
+    "20261209-5"
+   ],
+   "summary": "复习 8 对 6；连下 s15 整合 Harness（破案 system 每秒时间戳致缓存 6% + claw0 s09 故障注入对照）与 s16 Workflow 运行时（并发 pipeline + 断网部分续跑）",
+   "points": [
+    "s15 整合 Harness 核心是事件驱动的 while True（类比 iOS RunLoop / Node Event Loop），一半机制喂 context、一半挂关卡把关兜底；实测破案 system 每秒刷新 Current time 使主 agent 缓存死锁 256（命中率 6% vs 子 agent 75%）",
+    "对照 claw0 s09 真实注入 overflow / rate_limit / auth：s15 缺错误细分类（区分瞬时 429 与终态 insufficient_quota）、多 Key 冷却轮换（及 401 落盘现场 checkpoint）与多轮溢出压缩；最佳实践是把三层容错挂在单次 call_llm 边界而非包住整条 while",
+    "s16 把能固化的多步流程打包成宿主 Workflow 工具，模型决定何时调、脚本决定并发/流水线编排；内容哈希 journal 避开并发乱序，实测 Verify 断网后续跑 5 步全命中、仅补跑 1 步（344 token）",
+    "Workflow vs 自主 Agent 的核心分界线：是否需要大模型的发散探索（运行前能否定死下一步路径）"
+   ],
+   "note": "/post/learn-agent-2026-12-09/",
+   "review": {
+    "recall": [
+     8,
+     6
+    ],
+    "transfer": 0,
+    "think": 0
+   }
   }
  }
 }
