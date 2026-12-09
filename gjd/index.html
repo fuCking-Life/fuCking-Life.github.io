@@ -339,6 +339,7 @@ footer{color:var(--faint);font-size:12.5px;margin-top:44px;border-top:1px solid 
 </main>
 
 <main class="wrap" id="view-close">
+<section id="close-prelim" data-gjd-prelim="" hidden></section><script defer src="/gjd/prelim.js"></script>
 <div class="workNav" id="navClose" aria-label="复盘栏目"><button data-pane="basket" aria-pressed="true">份额总览</button><button data-pane="brief" aria-pressed="false">盘面解读</button><button data-pane="holders" aria-pressed="false">具名披露</button><button data-pane="research" aria-pressed="false">历史研究</button></div>
 <p class="close-asof" id="closeAsof"></p>
 <section class="sec" id="s-basket">
@@ -1408,6 +1409,7 @@ function setView(v){
 }
 function initialView(){
   var h=(location.hash||'').replace('#','');
+  if(h==='close-prelim') return 'close';
   if(h==='live'||h==='close') return h;
   var n=bjNow(); return (n.dow>=1&&n.dow<=5&&n.hm>='0915'&&n.hm<='1530')?'live':'close';
 }

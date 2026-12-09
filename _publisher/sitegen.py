@@ -871,6 +871,7 @@ def render_gjd_home(data: dict | None) -> str:
     return (
         '<section class="section gjd-home" id="追踪国家队">'
         + section_head("追踪国家队", "gjd", [("/gjd/", "完整看板 →")], date_note)
+        + f'<div data-gjd-prelim="{esc(data["date"])}" hidden></div><script defer src="/gjd/prelim.js"></script>'
         + '<div class="gjd-verdict">'
         + f'<div class="gjd-flags"><span class="{pill_class}">{esc(data["pill"])}</span></div>'
         + f'<h3>{esc(data["headline"])}</h3>'
