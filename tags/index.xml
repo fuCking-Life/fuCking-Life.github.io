@@ -5,20 +5,34 @@
     <link>https://fuCking-Life.github.io/tags/</link>
     <description>全部标签</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 09 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>容错与恢复</title>
-      <link>https://fuCking-Life.github.io/tags/容错与恢复/</link>
-      <pubDate>Wed, 09 Dec 2026 08:00:00 +0800</pubDate>
-      <guid>https://fuCking-Life.github.io/tags/容错与恢复/</guid>
+      <title>评估者分离</title>
+      <link>https://fuCking-Life.github.io/tags/评估者分离/</link>
+      <pubDate>Thu, 10 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/tags/评估者分离/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>目标闭环</title>
+      <link>https://fuCking-Life.github.io/tags/目标闭环/</link>
+      <pubDate>Thu, 10 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/tags/目标闭环/</guid>
       <description></description>
     </item>
     <item>
       <title>learn-claude-code</title>
       <link>https://fuCking-Life.github.io/tags/learn-claude-code/</link>
-      <pubDate>Wed, 09 Dec 2026 08:00:00 +0800</pubDate>
+      <pubDate>Thu, 10 Dec 2026 08:00:00 +0800</pubDate>
       <guid>https://fuCking-Life.github.io/tags/learn-claude-code/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>容错与恢复</title>
+      <link>https://fuCking-Life.github.io/tags/容错与恢复/</link>
+      <pubDate>Wed, 09 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/tags/容错与恢复/</guid>
       <description></description>
     </item>
     <item>

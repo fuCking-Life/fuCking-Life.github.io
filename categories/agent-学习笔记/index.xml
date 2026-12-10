@@ -5,8 +5,15 @@
     <link>https://fuCking-Life.github.io/categories/agent-学习笔记/</link>
     <description>Agent 学习笔记 栏目的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 09 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/categories/agent-学习笔记/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Agent 学习笔记（2026-12-10）：s17 目标闭环与独立判断器（阶段 0 通关）</title>
+      <link>https://fuCking-Life.github.io/post/learn-agent-2026-12-10/</link>
+      <pubDate>Thu, 10 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/learn-agent-2026-12-10/</guid>
+      <description>&lt;p&gt;今天完成了 &lt;code&gt;learn-claude-code&lt;/code&gt; 的最后一课 &lt;strong&gt;s17 目标闭环（独立判断器）&lt;/strong&gt;——至此，阶段 0 全部 17 课正式通关！今天用 6 步慢动作把 &lt;code&gt;/goal&lt;/code&gt; 拆透，跑了三幕真实对照实验（关掉判断器 vs 开启判断器 vs 实测反造假），并对照 &lt;code&gt;reflection_from_scratch&lt;/code&gt; 的四种审查者，把评审清单里&lt;strong&gt;旋钮 11（评估者分离）&lt;/strong&gt;的黄金标准彻底钉死。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Agent 学习笔记（2026-12-09）：s15 整合 Harness 与 s16 Workflow 运行时</title>
       <link>https://fuCking-Life.github.io/post/learn-agent-2026-12-09/</link>

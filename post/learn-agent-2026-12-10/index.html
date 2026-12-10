@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 学习笔记（2026-12-10）：s17 目标闭环与独立判断器（阶段 0 通关） · Fucking Life</title>
+<meta name="description" content="今天完成了 learn-claude-code 的最后一课 s17 目标闭环（独立判断器） ——至此，阶段 0 全部 17 课正式通关！今天用 6 步慢动作把 /goal 拆透，跑了三幕真实对照实验（关掉判断器 vs 开启判断器 vs 实测反造假），并对照 reflection_from_scratch 的四种审查者，把评审清单里 旋钮 11（评估者分离） ">
+<link rel="canonical" href="https://fuCking-Life.github.io/post/learn-agent-2026-12-10/">
+<meta property="og:title" content="Agent 学习笔记（2026-12-10）：s17 目标闭环与独立判断器（阶段 0 通关）">
+<meta property="og:description" content="今天完成了 learn-claude-code 的最后一课 s17 目标闭环（独立判断器） ——至此，阶段 0 全部 17 课正式通关！今天用 6 步慢动作把 /goal 拆透，跑了三幕真实对照实验（关掉判断器 vs 开启判断器 vs 实测反造假），并对照 reflection_from_scratch 的四种审查者，把评审清单里 旋钮 11（评估者分离） ">
+<meta property="og:url" content="https://fuCking-Life.github.io/post/learn-agent-2026-12-10/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fucking Life">
+<link rel="alternate" type="application/rss+xml" href="/index.xml" title="Fucking Life">
+<link rel="icon" href="/favicons/favicon.ico">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a956bdad14">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Fucking<span>·</span>Life</a><nav class="nav" aria-label="栏目"><a href="/">首页</a><a href="/daily/">日报</a><a href="/categories/每日交易资讯/">交易资讯</a><a class="on" aria-current="page" href="/categories/agent-学习笔记/">学习笔记</a><a href="/gjd/">追踪国家队</a><a href="/hyd/">行业 ETF</a><a href="/nasdaq/">纳指100</a><a href="/learn/">学习进度</a><a href="/post/">归档</a></nav><button type="button" class="theme-btn" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></div></header>
+<main class="wrap">
+<header class="post-head"><div class="crumb"><a href="/categories/agent-学习笔记/" style="color:var(--c-learn)">Agent 学习笔记</a> · <time datetime="2026-12-10T08:00:00+08:00">2026-12-10</time></div><h1>s17 目标闭环与独立判断器（阶段 0 通关）</h1><div class="post-meta"><span>约 3 分钟</span><a class="tag" href="/tags/learn-claude-code/">#learn-claude-code</a><a class="tag" href="/tags/评估者分离/">#评估者分离</a><a class="tag" href="/tags/目标闭环/">#目标闭环</a></div></header>
+<article class="prose" style="--col:var(--c-learn)">
+<p>今天完成了 <code>learn-claude-code</code> 的最后一课 <strong>s17 目标闭环（独立判断器）</strong>——至此，阶段 0 全部 17 课正式通关！今天用 6 步慢动作把 <code>/goal</code> 拆透，跑了三幕真实对照实验（关掉判断器 vs 开启判断器 vs 实测反造假），并对照 <code>reflection_from_scratch</code> 的四种审查者，把评审清单里<strong>旋钮 11（评估者分离）</strong>的黄金标准彻底钉死。</p>
+<h2 id="一6-步慢动作看懂-goal给出口装一个自动质检员">一、6 步慢动作看懂 <code>/goal</code>：给出口装一个“自动质检员”</h2>
+<p>从 s01 到 s16，循环退出的规则一直很单纯：<strong>只要主模型这轮回复里没有 <code>tool_use</code>，程序就以为干完了直接 <code>return</code></strong>。遇到“修到测试全过”这类任务，模型很容易改完一半就自信宣布“我修好了”提前下班。</p>
+<p>s17 在真正 <code>return</code> 之前加了一道会话级 <code>Stop</code> 闸门：</p>
+<ol><li><p>你下达一条<strong>可检查的验收条子</strong>（结束状态 &#43; 验证命令 &#43; 不能破坏什么），比如 <code>/goal 所有单测通过且写出 VERIFIED.txt</code>；</p></li><li><p>主模型照常改代码、调工具；</p></li><li><p>主模型自以为干完了、回复纯文本想下班；</p></li><li><p>门口闸门拦住它，把<strong>验收条子 &#43; 整段聊天记录</strong>发给<strong>另一次独立的无工具模型调用（质检裁判）</strong>；</p></li><li><p>裁判查不到验收证据就回 <code>ok=false</code> 并写明缺口，harness 自动往 <code>messages</code> 末尾塞一条催促消息，<code>while True</code> 直接 <code>continue</code> 逼它接着干；</p></li><li><p>直到聊天记录里真的出现验证命令与退出码证据，裁判回 <code>ok=true</code> 才真正放行（若还有后台任务在跑先 <code>defer</code> 暂缓判断；若裁判报错或连续拦停达上限，交回给人且<strong>绝不伪装成功</strong>）。</p></li></ol>
+<h2 id="二s17-三幕实测关掉裁判开启裁判与反造假测试">二、s17 三幕实测：关掉裁判、开启裁判与反造假测试</h2>
+<p>在独立沙箱放了藏着 2 个 bug（<code>divide</code> 除零、<code>parse_port</code> 边界）的 <code>calc.py</code> 与 4 个测试的 <code>test_calc.py</code>：</p>
+<ul><li><p><strong>实验 A（关掉独立判断器）</strong>：执行者只修了 <code>divide</code> 就自信回复 <code>&#34;Done — fixed divide...&#34;</code> 提前下班（3 次调用）；外部真实单测一跑 <strong><code>rc=1</code></strong>，<code>parse_port</code> 仍挂、<code>VERIFIED.txt</code> 压根没写。</p></li><li><p><strong>实验 B（开启 s17 <code>/goal</code> 独立判断器）</strong>：完全相同的偷懒开局，第 3 圈想下班时被门口裁判当场 <code>block</code> 打回 → 主模型自动续跑去读 <code>test_calc.py</code>、顺手修完 <code>parse_port</code>、真跑 <code>python3 -m unittest -v</code> 拿 <code>EXIT_CODE=0</code> 并写出 <code>VERIFIED.txt</code> → 裁判复审放行，外部真单测验收 <strong><code>rc=0</code></strong>。</p></li><li><p><strong>实验 C（实测反造假盲区）</strong>：</p><ul><li><p>纯嘴上吹牛“4 个测试全过” → 裁判 <code>ok=False</code> 识破（无工具输出）；</p></li><li><p>用 <code>bash(&#34;echo &#39;Ran 4 tests ... OK&#39;&#34;)</code> 假输出 → 裁判同样 <code>ok=False</code> 识破（因为聊天记录由 <strong>harness 记账</strong>，暴露了实际跑的是 <code>echo</code> 而非 <code>unittest</code>）。</p></li></ul></li></ul>
+<blockquote class="ln-fix">
+<p><strong>修正：</strong> 简单嘴吹或 <code>echo</code> 假输出骗不过 s17 裁判，因为工具名和命令由 harness 如实记在对话里。但只要裁判不下场验货，仍然防不住更隐蔽的<strong>“合法造假”</strong>——比如主模型先偷偷改松 <code>test_calc.py</code> 的断言再真跑 <code>unittest</code> 拿 <code>exit code 0</code>。</p></blockquote>
+<h2 id="三对照-reflectionfromscratch判断器什么时候才真正有用">三、对照 <code>reflection_from_scratch</code>：判断器什么时候才真正有用？</h2>
+<p><a href="https://github.com/NirDiamant/GenAI_Agents">NirDiamant/GenAI_Agents <code>reflection_from_scratch.ipynb</code></a> 在 12 个业务编码任务上实测了 4 种审查者，效果从差到好依次是：<strong>同上下文自查 &lt; 独立静态挑刺 &lt; 执行证据守卫审查者 &lt; 客观失败单测本身</strong>。</p>
+<blockquote class="ln-key">
+<p><strong>原则：</strong> 一个“独立判断器/审查者”只有满足一条才真正有用——<strong>真的下场执行，并拿到执行者不知道、也改不了的客观外部反馈</strong>（如只读隐藏单测、编译器、静态检查）。反过来，<strong>脱离执行的纯肉眼静态挑刺</strong>和<strong>又当运动员又当裁判员（同上下文自查）</strong>不仅白烧 token，还常常把原本对的改坏。</p></blockquote>
+<h2 id="下一步">下一步</h2>
+<p>阶段 0 全 17 课正式通关！下次先清 1 轮复习，做完阶段 0 总结（串起 17 个机制与 16 个评审旋钮），就正式回到 <strong>阶段 1：TradingAgents</strong>。</p>
+</article>
+<nav class="post-nav" aria-label="同栏目文章"><a class="prev" href="/post/learn-agent-2026-12-09/"><small>← 上一篇</small>s15 整合 Harness 与 s16 Workflow 运行时</a><span class="next none"><small>下一篇 →</small>没有了</span></nav>
+<section class="comments" id="comments" data-repo="fuCking-Life/fuCking-Life.github.io" data-issue-term="pathname"><h2>评论</h2></section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Ermao · <a href="/index.xml">RSS</a></span><span>交易资讯仅为信息整理，不构成投资建议</span></div></footer>
+<script src="/js/site.js?v=a956bdad14" defer></script>
+</body>
+</html>
