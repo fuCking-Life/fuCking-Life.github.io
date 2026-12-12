@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luna 全双工语音日报（2026-12-12） · Fucking Life</title>
+<meta name="description" content="RoCS-Turn：在真实用户录音上，现有话轮模型几乎退化成 VAD；把流式转写上下文和“用户还会不会接着说”一起建模，普通话的 complete / incomplete 明显高于 Smart Turn v3.2">
+<link rel="canonical" href="https://fuCking-Life.github.io/post/lumi-2026-12-12/">
+<meta property="og:title" content="Luna 全双工语音日报（2026-12-12）">
+<meta property="og:description" content="RoCS-Turn：在真实用户录音上，现有话轮模型几乎退化成 VAD；把流式转写上下文和“用户还会不会接着说”一起建模，普通话的 complete / incomplete 明显高于 Smart Turn v3.2">
+<meta property="og:url" content="https://fuCking-Life.github.io/post/lumi-2026-12-12/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fucking Life">
+<link rel="alternate" type="application/rss+xml" href="/index.xml" title="Fucking Life">
+<link rel="icon" href="/favicons/favicon.ico">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a956bdad14">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Fucking<span>·</span>Life</a><nav class="nav" aria-label="栏目"><a href="/">首页</a><a class="on" aria-current="page" href="/daily/">日报</a><a href="/categories/每日交易资讯/">交易资讯</a><a href="/categories/agent-学习笔记/">学习笔记</a><a href="/gjd/">追踪国家队</a><a href="/hyd/">行业 ETF</a><a href="/nasdaq/">纳指100</a><a href="/learn/">学习进度</a><a href="/post/">归档</a></nav><button type="button" class="theme-btn" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></div></header>
+<main class="wrap">
+<header class="post-head"><div class="crumb"><a href="/categories/日报/" style="color:var(--c-daily)">日报</a> · <time datetime="2026-12-12T08:00:00+08:00">2026-12-12</time></div><h1>Luna 全双工语音日报（2026-12-12）</h1><div class="post-meta"><span>约 24 分钟</span><a class="tag" href="/tags/lumi/">#lumi</a></div></header>
+<article class="prose" style="--col:var(--c-daily)">
+<p class="digest-meta">时间窗口：12-08 08:41 – 12-12 08:47（新加坡时间）。上一份日报是 12-08，12-09 至 12-11 没有生成日报，所以本期覆盖这四天，不只是最近 24 小时。</p>
+<p>本期 12 条：RoCS-Turn，在真实用户录音上，现有话轮模型几乎退化成 VAD，把流式转写上下文和“用户还会不会接着说”一起建模，普通话的 complete / incomplete 明显高于 Smart Turn v3.2；llama-voice.cpp v0.5.0 与 v0.6.0，第二阶段唤醒复核把噪声唤醒找回提到 92.2%，并接入约 200M 的立体声话轮模型 Srota-Turn，打断后只保留用户实际听到的词；Color 把端点从 LiveKit 的文本端点模型换成 8.68 MB 的 Smart Turn v3.2，检测调用从 92 ms 降到 36 ms，用户还要继续说时被提前接话的比例从 33% 降到 25%；VoxNexus 开源 28M 中文、24M 英文流式 Zipformer，同一套权重可做 0.96 秒因果流式，INT8 ONNX 在 iPhone 16 Pro 的 stock sherpa-onnx 上首词约 1.16 秒；Gradium 的端上 TTS Phonon 扩到 15 种语言，并与 FORVIA 合作把这套约 40M 的模型放进车机，15 种语言里没有中文；本地全双工工具调用，把语音特征注入冻结 LLM 的第 3 层，而不是输入层，作者称系统回声消除下的真人打断召回为 100%，神经回声消除为 0%；Ermis Voice，电话语音 agent 在 CPU 上把 99.3% 的轮次留在本地，最快的端点档会把 45.0% 的句中停顿提前切断，平衡档为 17.8%；端点检测的榜单提升只能部分迁移，在 eot-bench 上领先的训练源，换到另一套独立通话后，5% 误切预算下的优势不再显著；AmphionLive 开源全双工语音 agent，1.7B、4B、9B 的前台每 80 ms 做一次话轮和打断判断，后台异步跑工具，用户可以边听进度边打断或改任务；Sophon-Realtime v2，开源 29B 全双工模型边说边推理，作者称被打断后 0.25 秒停播，并能在说话时于后台调用工具；Familiar-1，27B 端到端全双工模型，不把思考交给另一个文本模型，官方真实通话中位首词 0.94 秒，被打断后中位 0.48 秒停止，但要一块 A100 80 GB；旧论文在本窗口被重新介绍，Qwen Audio 的 LPS-TC 用外挂话轮控制器决定何时开口、打断、附和或停下，论文本身发表于 2026 年 8 月。</p>
+<nav class="toc" aria-label="本期目录"><div class="toc-head">本期 12 条</div><ol><li><a href="#rocs-turn在真实用户录音上现有话轮模型几乎退化成-vad把流式转写上下文和用户还会不会接着说一起建模普通话的-complete--incomplete-明显高于-smart-turn-v32">RoCS-Turn：在真实用户录音上，现有话轮模型几乎退化成 VAD；把流式转写上下文和“用户还会不会接着说”一起建模，普通话的 complete / incomplete 明显高于 Smart Turn v3.2</a><span class="toc-rel hi" title="相关度 5/5">5</span></li><li><a href="#llama-voicecpp-v050-与-v060第二阶段唤醒复核把噪声唤醒找回提到-922并接入约-200m-的立体声话轮模型-srota-turn打断后只保留用户实际听到的词">llama-voice.cpp v0.5.0 与 v0.6.0：第二阶段唤醒复核把噪声唤醒找回提到 92.2%，并接入约 200M 的立体声话轮模型 Srota-Turn；打断后只保留用户实际听到的词</a><span class="toc-rel hi" title="相关度 5/5">5</span></li><li><a href="#color-把端点从-livekit-的文本端点模型换成-868-mb-的-smart-turn-v32检测调用从-92-ms-降到-36-ms用户还要继续说时被提前接话的比例从-33-降到-25">Color 把端点从 LiveKit 的文本端点模型换成 8.68 MB 的 Smart Turn v3.2：检测调用从 92 ms 降到 36 ms，用户还要继续说时被提前接话的比例从 33% 降到 25%</a><span class="toc-rel" title="相关度 4/5">4</span></li><li><a href="#voxnexus-开源-28m-中文24m-英文流式-zipformer同一套权重可做-096-秒因果流式int8-onnx-在-iphone-16-pro-的-stock-sherpa-onnx-上首词约-116-秒">VoxNexus 开源 28M 中文、24M 英文流式 Zipformer：同一套权重可做 0.96 秒因果流式，INT8 ONNX 在 iPhone 16 Pro 的 stock sherpa-onnx 上首词约 1.16 秒</a><span class="toc-rel" title="相关度 4/5">4</span></li><li><a href="#gradium-的端上-tts-phonon-扩到-15-种语言并与-forvia-合作把这套约-40m-的模型放进车机15-种语言里没有中文">Gradium 的端上 TTS Phonon 扩到 15 种语言，并与 FORVIA 合作把这套约 40M 的模型放进车机；15 种语言里没有中文</a><span class="toc-rel" title="相关度 4/5">4</span></li><li><a href="#本地全双工工具调用把语音特征注入冻结-llm-的第-3-层而不是输入层作者称系统回声消除下的真人打断召回为-100神经回声消除为-0">本地全双工工具调用：把语音特征注入冻结 LLM 的第 3 层，而不是输入层；作者称系统回声消除下的真人打断召回为 100%，神经回声消除为 0%</a><span class="toc-rel" title="相关度 4/5">4</span></li><li><a href="#ermis-voice电话语音-agent-在-cpu-上把-993-的轮次留在本地最快的端点档会把-450-的句中停顿提前切断平衡档为-178">Ermis Voice：电话语音 agent 在 CPU 上把 99.3% 的轮次留在本地；最快的端点档会把 45.0% 的句中停顿提前切断，平衡档为 17.8%</a><span class="toc-rel" title="相关度 4/5">4</span></li><li><a href="#端点检测的榜单提升只能部分迁移在-eot-bench-上领先的训练源换到另一套独立通话后5-误切预算下的优势不再显著">端点检测的榜单提升只能部分迁移：在 eot-bench 上领先的训练源，换到另一套独立通话后，5% 误切预算下的优势不再显著</a><span class="toc-rel" title="相关度 4/5">4</span></li><li><a href="#amphionlive-开源全双工语音-agent17b4b9b-的前台每-80-ms-做一次话轮和打断判断后台异步跑工具用户可以边听进度边打断或改任务">AmphionLive 开源全双工语音 agent：1.7B、4B、9B 的前台每 80 ms 做一次话轮和打断判断，后台异步跑工具，用户可以边听进度边打断或改任务</a><span class="toc-rel" title="相关度 3/5">3</span></li><li><a href="#sophon-realtime-v2开源-29b-全双工模型边说边推理作者称被打断后-025-秒停播并能在说话时于后台调用工具">Sophon-Realtime v2：开源 29B 全双工模型边说边推理；作者称被打断后 0.25 秒停播，并能在说话时于后台调用工具</a><span class="toc-rel" title="相关度 3/5">3</span></li><li><a href="#familiar-127b-端到端全双工模型不把思考交给另一个文本模型官方真实通话中位首词-094-秒被打断后中位-048-秒停止但要一块-a100-80-gb">Familiar-1：27B 端到端全双工模型，不把思考交给另一个文本模型；官方真实通话中位首词 0.94 秒，被打断后中位 0.48 秒停止，但要一块 A100 80 GB</a><span class="toc-rel" title="相关度 3/5">3</span></li><li><a href="#旧论文在本窗口被重新介绍qwen-audio-的-lps-tc-用外挂话轮控制器决定何时开口打断附和或停下论文本身发表于-2026-年-8-月">旧论文在本窗口被重新介绍：Qwen Audio 的 LPS-TC 用外挂话轮控制器决定何时开口、打断、附和或停下，论文本身发表于 2026 年 8 月</a><span class="toc-rel" title="相关度 3/5">3</span></li></ol></nav>
+<section class="item" id="rocs-turn在真实用户录音上现有话轮模型几乎退化成-vad把流式转写上下文和用户还会不会接着说一起建模普通话的-complete--incomplete-明显高于-smart-turn-v32">
+<h3 class="it-title"><span class="it-no">1</span><span>RoCS-Turn：在真实用户录音上，现有话轮模型几乎退化成 VAD；把流式转写上下文和“用户还会不会接着说”一起建模，普通话的 complete / incomplete 明显高于 Smart Turn v3.2</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 5/5" aria-label="相关度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="it-chip">话轮控制</span><span class="it-chip">论文</span></div>
+<p class="it-src">来源：arXiv:2612.10891  论文《Beyond Voice Activity: Robust Turn-Taking Prediction for Full-Duplex Speech Interaction with Real User Conversations》，作者 Heyang Liu 等（上海交通大学、蚂蚁集团）。12-11 有论文推送账号转发了这篇。我阅读了摘要和 HTML 全文中的方法、表 1 与局限，没有逐项核对附录里的分场景打断率。 发帖日期：2026-12-07（新加坡时间 19:48 提交；落在上一份日报窗口结束之后，此前日报没有收录）。</p>
+<p>作者用内部真实用户录音评估可插拔的流式状态预测模块，发现它们过度依赖声学线索、忽略对话上下文：行为接近 VAD，用户停顿时经常提前接话，对背景声也过于敏感；训练和评测又偏合成数据，分数偏乐观。RoCS-Turn 每 160 ms 预测一次交互状态（idle、nonidle、backchannel、complete、incomplete），输入是当前音频块、错相位的流式 ASR（文中用 Paraformer，单路解码块 480 ms）给出的增量文本，以及交互历史。另有一个恢复说话头，估计用户在未来多个时间范围内是否会实质性地接着说；基线在判为 incomplete 后固定再等 8 个 idle 块（1.28 秒），新策略则在“640 ms 内还会开口”的概率足够高时继续等。训练语料合计 6,090.55 小时。六个评测集上的块级 F1（complete / incomplete 允许 ±1 个 160 ms 块）里，RoCS-Turn 的 complete 为 0.729、incomplete 为 0.569、backchannel 为 0.375；对照的 Smart Turn v3.2 分别为 0.505、0.331，且不输出 backchannel。局限写明研究聚焦普通话，私有真实录音来自医疗问诊和通用语音助手，不能外推到其他语言，私有录音也无法独立复现。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+端点不要只看能量或停顿长度。Luna 已有端上流式 ASR，可以把增量转写和上一轮对话状态接到一个小的状态头上，专门区分“想词时的停顿”和“说完了”，并单独预测短时间内用户是否还会接着说，用来决定多等一会儿。评测要用真实车内对话，把导航地址、电话号码中间的停顿单列，不要只用合成停顿。它是外挂状态模块，不是手机模型，也没有端侧延迟数字。</p></blockquote>
+<p class="it-links">原帖：<a href="https://arxiv.org/abs/2612.10891">论文</a></p>
+</section>
+<section class="item" id="llama-voicecpp-v050-与-v060第二阶段唤醒复核把噪声唤醒找回提到-922并接入约-200m-的立体声话轮模型-srota-turn打断后只保留用户实际听到的词">
+<h3 class="it-title"><span class="it-no">2</span><span>llama-voice.cpp v0.5.0 与 v0.6.0：第二阶段唤醒复核把噪声唤醒找回提到 92.2%，并接入约 200M 的立体声话轮模型 Srota-Turn；打断后只保留用户实际听到的词</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 5/5" aria-label="相关度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="it-chip">唤醒与声纹</span><span class="it-chip">话轮控制</span><span class="it-chip">端上语音</span><span class="it-chip">开源发布</span></div>
+<p class="it-src">来源：@ArifiLabs  Arifi Labs，开源本地语音引擎 llama-voice.cpp 的维护方。我阅读了 v0.5.0、v0.6.0 的 GitHub 发布说明，以及 Srota-Turn 的 Hugging Face 模型卡。该账号在窗口内的原帖正文被截断，细节以发布说明为准。数字都是作者在 Beelink SER7（Radeon 780M）上的自测，没有 iOS 包。我没有下载或复跑。 发帖日期：2026-12-10（v0.5.0，新加坡时间 15:54）；2026-12-12（v0.6.0，新加坡时间 08:12）。同窗口还有 v0.4.3（12-08 15:55），发布说明几乎只有版本对比链接。</p>
+<p>v0.5.0 接入 Cohere Transcribe 2.0 的 GGUF。作者写第二阶段带缓存的 GPU 交叉注意力唤醒复核，把困难噪声下的唤醒找回做到 107/116（92.2%，风扇噪声 -6 dB 时为 65%），电视和同音误唤醒为 0/81。同版本还有 DPDFNet Natural Mode v3 降噪，以及带耐心 / 平衡 / 强势风格、咳嗽和 backchannel 拒绝的全双工 TurnController。v0.6.0 原生接入 Srota-Turn：模型卡写它约 200M、Apache-2.0、基于 Qwen3-ASR-0.6B 编码器，每 80 ms 同时判断用户是否说完，以及重叠说话是真打断还是 “mm-hm”；只支持英语，输入是用户和助手分轨的双声道。模型卡给出的 TurnBench v2 隐藏测试为端点 0.894、第三名，也是开放权重里最高；Apple M1 CPU 上每步约 65 ms（int8 为 30–40 ms），并写明这是研究发布，尚未用于线上产品。v0.6.0 还做了 Heard-Words-Only 打断截断：按实际播出的分句，把实时对话历史裁到用户真正听到的词；后台任务结果只在安静间隙播报。作者称远场厨房唤醒在 -20 dB 找回 6/6，会议片段、车主同音误唤醒和电视误唤醒分别拒绝 17/17、3/3、4/4。样本很小，且都是桌面自测。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+继续沿用两级唤醒：第一级常开，第二级用声纹或更强的确认挡住电视、同音词和自己的导航播报，但这些百分比不能直接当成车里的结果。打断后写入对话历史的，应是已经播出去的文本，而不是模型原本要说的全文，否则司机会听到助手接着讲一段没播过的内容。Srota-Turn 的“说完了没有”和“这是真打断还是附和”两个分数值得对照，但它只要英语、要双声道，而且约 200M，先在 Mac 上看中文导航场景会不会失效，不要直接放进 iPhone。</p></blockquote>
+<p class="it-links">原帖：<a href="https://github.com/ArifiLabs/llama-voice.cpp/releases/tag/v0.5.0">v0.5.0 发布说明</a> · <a href="https://github.com/ArifiLabs/llama-voice.cpp/releases/tag/v0.6.0">v0.6.0 发布说明</a> · <a href="https://huggingface.co/Suraj527/srota-turn">Srota-Turn 模型卡</a> · <a href="https://github.com/ArifiLabs/llama-voice.cpp">代码</a></p>
+</section>
+<section class="item" id="color-把端点从-livekit-的文本端点模型换成-868-mb-的-smart-turn-v32检测调用从-92-ms-降到-36-ms用户还要继续说时被提前接话的比例从-33-降到-25">
+<h3 class="it-title"><span class="it-no">3</span><span>Color 把端点从 LiveKit 的文本端点模型换成 8.68 MB 的 Smart Turn v3.2：检测调用从 92 ms 降到 36 ms，用户还要继续说时被提前接话的比例从 33% 降到 25%</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 4/5" aria-label="相关度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="it-chip">话轮控制</span><span class="it-chip">语音 agent 工程</span></div>
+<p class="it-src">来源：@andimarafioti  Andi Marafioti，Hugging Face 多模态负责人，huggingface/speech-to-speech 维护者。他在 12-11 00:29（新加坡时间）发帖介绍这篇案例。我阅读了 Hugging Face 博文《Accelerating Color’s beta development with open models》（2026-12-10）。这是服务端级联，不是手机部署。 发帖日期：2026-12-10（博文日期；发帖为 12-11 新加坡时间 00:29）。</p>
+<p>Color 是一个语音助手。它的语音管线基于 Hugging Face speech-to-speech，房间、工具和打断仍由 LiveKit Agents 编排。Alpha 阶段由 Silero VAD 发现停顿，再让 LiveKit 多语言端点模型读转写，判断这一轮是否结束。博文写这样分不清坚定的 “yes”（说完了）和犹豫的 “yes”（后面还有话），提前结束的情况偏多。新做法仍用 Silero 卡住短暂停顿，但改由 Pipecat Smart Turn v3.2 听用户的声音，而不只看说了什么，同时 Qwen3-ASR 完成转写。所用 ONNX 端点模型为 8.68 MB，比 LiveKit 多语言端点模型小 98%。同一批录音实时回放、并保持降噪和转写后端不变时：等待端点模型的中位时间从 92 ms 降到 36 ms；从最后一段语音到交出话轮，从 585 ms 降到 529 ms；在用户还会继续说的片段里，助手提前接话的比例从 33% 降到 25%。语音输入路径的启动从 1.63 秒降到 178 毫秒，处理一分钟音频的 CPU 时间从 6.33 秒降到 3.45 秒。博文还写，他们把定制音色收成 11 KB 的 speaker profile，从而不再维护 vLLM-Omni 的私有分支。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+这和 RoCS-Turn 的方向一致：只根据转写判断结束，会把犹豫的短答当成说完。Luna 可以让 VAD 只负责发现停顿，再由一个很小的声学端点模型看语气，并和流式 ASR 并行，而不是等转写完成。8.68 MB 的 Smart Turn 适合作为端上候选，但要在中文车内指令上重测提前接话率，不能直接用这篇的 25%。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/andimarafioti/status/2131063777970041271">原帖</a> · <a href="https://huggingface.co/blog/color-speech">博文</a></p>
+</section>
+<section class="item" id="voxnexus-开源-28m-中文24m-英文流式-zipformer同一套权重可做-096-秒因果流式int8-onnx-在-iphone-16-pro-的-stock-sherpa-onnx-上首词约-116-秒">
+<h3 class="it-title"><span class="it-no">4</span><span>VoxNexus 开源 28M 中文、24M 英文流式 Zipformer：同一套权重可做 0.96 秒因果流式，INT8 ONNX 在 iPhone 16 Pro 的 stock sherpa-onnx 上首词约 1.16 秒</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 4/5" aria-label="相关度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="it-chip">端上语音</span><span class="it-chip">论文</span><span class="it-chip">开源发布</span></div>
+<p class="it-src">来源：arXiv:2612.14803  技术报告《VoxNexus-ASR-v1: Compact On-Device Streaming Speech Recognition》，作者 Mingjie Chen 等。我阅读了摘要和 HTML 正文中的模型规格、Open VN 结果和手机延迟段落。没有下载权重。 发帖日期：2026-12-09（新加坡时间 19:21 提交）。</p>
+<p>报告发布 VoxNexus-ASR-zh-28M-v1（28M，INT8 为 28.3 MiB）和 VoxNexus-ASR-en-24M-v1（24M，INT8 为 26.0 MiB）。两者都是 Zipformer transducer，同一套权重支持 0.96 秒因果流式和整句离线解码，并提供 ONNX 与 8-bit MNN。作者同时开源 Open VN：普通话 20 个子集、英语 27 个子集，约 1,246 小时，覆盖对话、口音、语码转换和儿童 / 老人语音，而不只是干净朗读。0.96 秒流式下，Open VN 上普通话 CER 为 12.76%，英语 WER 为 13.09%；离线为 11.35% 和 11.81%。流式普通话里，对话 17.01%、口音 10.73%、语码转换 9.75%。作者称它在匹配块长时优于 154M X-ASR，英语也优于 Whisper large-v3-turbo。效率在六部零售手机上测到 2 GB、32 位入门机。公开的 0.96 秒 INT8 ONNX 在 iPhone 16 Pro 的 stock sherpa-onnx 上，首词提交为 1.16 秒；更快的首词数字来自他们自有引擎的 0.32 秒英文版本，不是这份公开导出。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+28M、约 28 MiB 的中文流式模型，而且能跑在 sherpa-onnx 上，值得作为端上 ASR 的体积和噪声对照，尤其看对话、口音和中英混说，而不是只看朗读 CER。0.96 秒一块、iPhone 16 Pro 上首词 1.16 秒，对需要马上接话的导航指令可能偏慢，要和现在的流式 ASR 比首个部分结果，而不是只比最终错误率。先确认许可和中文地名、路名的表现。</p></blockquote>
+<p class="it-links">原帖：<a href="https://arxiv.org/abs/2612.14803">论文</a> · <a href="https://huggingface.co/collections/voxnexusai/voxnexus-asr">权重</a></p>
+</section>
+<section class="item" id="gradium-的端上-tts-phonon-扩到-15-种语言并与-forvia-合作把这套约-40m-的模型放进车机15-种语言里没有中文">
+<h3 class="it-title"><span class="it-no">5</span><span>Gradium 的端上 TTS Phonon 扩到 15 种语言，并与 FORVIA 合作把这套约 40M 的模型放进车机；15 种语言里没有中文</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 4/5" aria-label="相关度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="it-chip">端上语音</span><span class="it-chip">开源发布</span></div>
+<p class="it-src">来源：@gradium  Gradium 官方账号。我阅读了 12-10 23:48（新加坡时间）的 15 语言原帖、12-11 02:03 的 FORVIA 合作原帖，以及 Gradium 的两篇博文。@eustachelb 补充说约 40M 参数、单 CPU 核 35 倍实时。我没有试听或在车上测试。 发帖日期：2026-12-10（15 语言帖，新加坡时间 23:48）；FORVIA 合作帖为 12-11 02:03。</p>
+<p>Phonon 在原有英语、法语、德语、西班牙语、葡萄牙语之外，新增阿拉伯语、荷兰语、芬兰语、印地语、意大利语、日语、韩语、挪威语、波兰语和瑞典语，共 15 种。博文列出的新语种模型是每种语言一个，例如 gradium/phonon-40m-ja。盲听里，母语听者在可测试的语言上，有 78% 到 97% 的票选了 Phonon，对照是各语言领先的开放端上模型。Open TTS Leaderboard 按转写错误率衡量清晰度：固定音色和声音克隆两项，Phonon 在 10 个新语言中的 9 个排第一。同一天，Gradium 宣布与汽车供应商 FORVIA 合作，经其 Appning 平台把 Phonon 适配到车机。博文写模型大约 65 MB 和 75 MB，完全在车辆硬件上运行，隧道、地下车库和无信号路段仍能播报，文本和音频不离开车。计划覆盖的场景包括座舱助手、导航播报（路名、距离、方向）、信息娱乐，以及按品牌定制音色。15 种语言的名单里没有中文。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+车载导航 TTS 的约束和这篇一致：没网也要能播，路名和距离要读清楚，数据留在车上。可以把 Phonon 放进端上 TTS 候选，测首包、离线可用性和导航用语；但当前语言列表没有中文，中文导航不能指望这次更新。若以后做多语言市场，再分别评估日语、韩语等新语种。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/gradium/status/2131053335583076786">原帖</a> · <a href="https://x.com/gradium/status/2131087542606864681">合作原帖</a> · <a href="https://gradium.ai/blog/phonon-15-languages-dec-2026">15 语言博文</a> · <a href="https://gradium.ai/blog/forvia-gradium-partnership-dec-2026">FORVIA 合作博文</a></p>
+</section>
+<section class="item" id="本地全双工工具调用把语音特征注入冻结-llm-的第-3-层而不是输入层作者称系统回声消除下的真人打断召回为-100神经回声消除为-0">
+<h3 class="it-title"><span class="it-no">6</span><span>本地全双工工具调用：把语音特征注入冻结 LLM 的第 3 层，而不是输入层；作者称系统回声消除下的真人打断召回为 100%，神经回声消除为 0%</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 4/5" aria-label="相关度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="it-chip">端上小模型</span><span class="it-chip">话轮控制</span><span class="it-chip">论文</span></div>
+<p class="it-src">来源：arXiv:2612.14970  论文《Mid-Layer Speech Alignment: From 2.4-Second Closed-Form Ridge to Local Full-Duplex Tool-Using Voice Agents》，作者 Aswin Chandrasekaran（HeyBubba AI）。我阅读了摘要和 HTML 中关于回声消除、工具调用和内存的段落，没有核对全部表格。 发帖日期：2026-12-09（新加坡时间 21:30 提交）。</p>
+<p>作者比较把音频特征接到冻结 LLM 输入嵌入（第 0 层）和接到更深的第 3 到 8 层。在四个冻结的 4-bit LLM 上，第 0 层的闭式岭回归口语问答只有 6.7% 到 23.3%；Qwen3.5-4B 的第 3 层升到 76.7%，在笔记本上用 2.42 秒完成。第二阶段用一个 17.68M、12.5 Hz 的桥，约 46 MB，从冻结 LLM 自己的文本 logits 做蒸馏，约 2.5 小时、一块 L4。Spoken BFCL-v3 Pass@1 为 52.5%，同样结构放在第 0 层只有 2.5%。作者称直接走第 3 层时，BFCL 的函数准确率 77.1%、参数准确率 70.2%，比 Whisper-turbo 级联高，并且快 369 ms。完整的 Pure-MLX agent 占用 3.15 GB MLX 内存，异步调用工具，不用 ASR 解码器。回声方面，作者写训练出来的神经回声消除在裸扬声器打断上召回为 0/60，系统的 VoiceProcessingIO 为 140/140；实验环境是笔记本扬声器，并使用 macOS 的内核回声消除。论文也写，跳过前几层足以做第一个 token 的工具调用，但多跳推理和否定句会变弱，所以另有一种先让模型复述听到的内容、再走完整 32 层的模式。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+播报时的打断，先保证系统回声消除真的在工作，再考虑用小网络从混合音频里判断是不是司机在抢话。这篇的对照是笔记本外放，车里还要加上路噪和导航本身的播报，需要重测。若评估“不经过文字、直接从音频做工具调用”，可以把它当作研究对照：它跑在 MLX 上、约占 3 GB，而且作者自己指出否定和多跳会变弱，不适合直接替换现在的 ASR 加意图级联。</p></blockquote>
+<p class="it-links">原帖：<a href="https://arxiv.org/abs/2612.14970">论文</a> · <a href="https://github.com/aswincsekar/l3-voice">代码</a> · <a href="https://huggingface.co/aswincsekar/L3Voice-4B">权重</a></p>
+</section>
+<section class="item" id="ermis-voice电话语音-agent-在-cpu-上把-993-的轮次留在本地最快的端点档会把-450-的句中停顿提前切断平衡档为-178">
+<h3 class="it-title"><span class="it-no">7</span><span>Ermis Voice：电话语音 agent 在 CPU 上把 99.3% 的轮次留在本地；最快的端点档会把 45.0% 的句中停顿提前切断，平衡档为 17.8%</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 4/5" aria-label="相关度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="it-chip">话轮控制</span><span class="it-chip">语音 agent 工程</span><span class="it-chip">论文</span></div>
+<p class="it-src">来源：arXiv:2612.12906  论文《Ermis Voice: Listening and Turn-Boundary Control for CPU-Based Telephone Voice Agents》，作者 Lucas Rafael Stefanel Gris 等。我阅读了摘要，没有读全文。 发帖日期：2026-12-08（新加坡时间 18:43 提交）。</p>
+<p>论文讨论在普通 CPU 上跑电话语音 agent：本地语音层和决策层处理 99.3% 的来电轮次，因此任务成败主要取决于两件事，一是在劣化的 8 kHz 电话线上听清短回答和口述信息，二是不要把犹豫切断。作者写，一味追求响应延迟会同时损害这两点。在真人语音的 eot-bench 上，决策最快的 latency 档会提前结束 45.0% 的句中停顿，生产默认的平衡档为 17.8%，两者校准后的延迟接近，模拟通话上打平。评测包括 2,039 通模拟电话，以及 1,492 条巴西葡萄牙语和英语真人录音。与文本对照配对的 240 通电话里，13% 只在有音频时失败，完美文本时为 2%。三层结构在 92 通配对电话上，把调用 LLM 的轮次从 58% 降到 0.7%，任务成功率没有显著差异（65.2% 对 59.8%）。作者列出的有效性限制包括：端点阈值是事后调的，生产压测没有经过真实电话网。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+不要用“回复越快越好”单独调端点。给端点准备至少两档，比较句中停顿被提前切断的比例，而不只比较平均等待时间。导航里口述地址、门牌和电话时，短暂停顿很常见，应默认偏耐心，再按场景收紧。这是电话 8 kHz 和服务器 CPU 的结果，不是车机麦克风。</p></blockquote>
+<p class="it-links">原帖：<a href="https://arxiv.org/abs/2612.12906">论文</a></p>
+</section>
+<section class="item" id="端点检测的榜单提升只能部分迁移在-eot-bench-上领先的训练源换到另一套独立通话后5-误切预算下的优势不再显著">
+<h3 class="it-title"><span class="it-no">8</span><span>端点检测的榜单提升只能部分迁移：在 eot-bench 上领先的训练源，换到另一套独立通话后，5% 误切预算下的优势不再显著</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 4/5" aria-label="相关度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="it-chip">话轮控制</span><span class="it-chip">论文</span></div>
+<p class="it-src">来源：arXiv:2612.17185  论文《Benchmark Gains in End-of-Turn Detection Only Partly Transfer: Seven Training Sources Tested on Independent Calls》，作者 Amro Eid。我阅读了摘要，没有读全文。 发帖日期：2026-12-11（新加坡时间 01:44 提交）。</p>
+<p>作者用同一种结构，即微调后的 Whisper-tiny 编码器加上 Smart Turn v3.2 分数，分别在七个来源上训练，这些来源的标签和信道也不相同。测试一边是 eot-bench，另一边是 4,303 个独立的角色扮演呼叫中心客户轮次（AppTek），决策规则事先固定。英语里，用 eot-bench 自身来源训练的模型，在 eot-bench 上优于四个外部来源；在 5% 误切预算下，相对 SpokenWOZ 快 388 ms。到了 AppTek，同样 5% 预算下，它相对任务通话语音的领先检测不到（-48 ms，区间 -192 到 13 ms），事先声明的假设不被支持；10% 预算下只有很小但可检出的优势（&#43;47 ms）。闲聊和会议语料在 5% 预算下落后 222 到 252 ms。作者的结论是：榜单上的提升，应当在另一条录音链路录下的通话上再确认一次。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+选端点模型时，不要只看 eot-bench 或 Smart Turn 测试集。用 Trucker Path 自己的车内录音、同一套麦克风和回声消除链路，固定误切预算，再比较等待时间。电话客服和车内导航的停顿习惯不同，榜单第一不一定在车上仍然第一。</p></blockquote>
+<p class="it-links">原帖：<a href="https://arxiv.org/abs/2612.17185">论文</a></p>
+</section>
+<section class="item" id="amphionlive-开源全双工语音-agent17b4b9b-的前台每-80-ms-做一次话轮和打断判断后台异步跑工具用户可以边听进度边打断或改任务">
+<h3 class="it-title"><span class="it-no">9</span><span>AmphionLive 开源全双工语音 agent：1.7B、4B、9B 的前台每 80 ms 做一次话轮和打断判断，后台异步跑工具，用户可以边听进度边打断或改任务</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 3/5" aria-label="相关度 3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="it-chip">话轮控制</span><span class="it-chip">前沿语音模型</span><span class="it-chip">论文</span><span class="it-chip">开源发布</span></div>
+<p class="it-src">来源：arXiv:2612.13684  技术报告《AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent》，作者 Jiaqi Li 等。窗口内有多条论文推送和 @TeksEdge 的转述，称有从 0.6B 起的全双工家族；报告本身写的是 1.7B、4B 和 9B。我阅读了摘要，没有读全文，也没有核对代码仓库。 发帖日期：2026-12-09（新加坡时间 02:56 提交）。</p>
+<p>AmphionLive 把一个始终在线的口语前台和异步的后台 LLM agent 配在一起，处理直接对话和工具调用，并让用户听到进度、打断或调整正在进行的任务。数据覆盖交错的语音和键入或粘贴的文本，包括代码、精确标识和通话中的改口。EmiliaDuplex 提供 55.8k 小时生成的多语种双声道对话。AmphionLive-1.0 用单机 LoRA 把公开文本 LLM 改成 Thinker-Talker 前台，每 80 ms 决定话轮和打断，使说话、工具调用和倾听可以同时进行。作者称 9B 在 Full-Duplex-Bench v1.0、v1.5、v3，以及 τ-Voice、VoiceBench、OpenAudioBench 上延迟低、话轮自然，并在工具使用上领先所评测的开放全双工模型。数据、模型和 agent harness 开源，harness 可接入 Claude Code 和 Codex CLI。摘要没有给出手机或端侧数字。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+可以借鉴的是分工，而不是把 9B 前台放进手机：前台只负责听、说和判断要不要让出话轮，耗时的工具放到后台，并且允许司机在任务进行中改口。若要对照，先看它的 80 ms 决策和打断处理，再决定有没有能缩小到端上的部分。第三方帖子里的 0.6B 与报告写的型号不一致，以报告为准。</p></blockquote>
+<p class="it-links">原帖：<a href="https://arxiv.org/abs/2612.13684">论文</a> · <a href="https://github.com/AmphionTeam/AmphionLive">代码</a></p>
+</section>
+<section class="item" id="sophon-realtime-v2开源-29b-全双工模型边说边推理作者称被打断后-025-秒停播并能在说话时于后台调用工具">
+<h3 class="it-title"><span class="it-no">10</span><span>Sophon-Realtime v2：开源 29B 全双工模型边说边推理；作者称被打断后 0.25 秒停播，并能在说话时于后台调用工具</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 3/5" aria-label="相关度 3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="it-chip">前沿语音模型</span><span class="it-chip">话轮控制</span><span class="it-chip">开源发布</span></div>
+<p class="it-src">来源：@BKJinAI  BK Jin，Adventists AI，Sophon-Realtime 的作者。我阅读了 v2.0.0 发布说明，以及他关于 Full-Duplex-Bench 和工具调用的原帖。没有下载 29B 权重。 发帖日期：2026-12-08（v2.0.0 发布于新加坡时间 10:08）；打断数字来自 12-10 21:30 的原帖，工具调用帖为 12-09 22:24。</p>
+<p>Sophon-Realtime v2 于 12-08 10:08（新加坡时间）发布，Apache-2.0。发布说明写它是会边说边想的开放全双工模型：用户停下后大约半秒开始说，另一条并行的思考流继续推理并引导每一句。权重有完整精度（一块 80 GB GPU）、4bit（一块 32 GB GPU），以及约 23 GB 的 Apple Silicon MLX 版。自测结果包括 Big Bench Audio 97.3、Full-Duplex-Bench v1.0 为 93.8；用户说 “mm-hm” 时它接过话轮的比例从 v1 的 34.5% 降到 10.9%；Full-Duplex-Bench v3 工具调用 Pass@1 从 43% 到 49%。技术报告 arXiv:2612.12517 把这套分工叫做主播和制片人：可以先开口，但在推理支持之前不说出结论或数字；同一权重上，这一承诺策略把口头答案准确率从 83.1% 提到 97.6%，撤回从 11.6% 降到 2.2%，首个声音多延迟 0.34 秒。12-10 的原帖写，在 Full-Duplex-Bench v1.5 全部 498 条上，打断后 0.25 秒停止，并在 91% 的情况下回应打断内容。12-09 的原帖写，用户停说后约 0.7 秒开始回答，工具在后台运行，结果回来之前不把数字说出来。29B 和约 23 GB 的 MLX 版本都不是手机模型。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+值得借的是行为，不是模型：附和 “嗯” 时不要抢走话轮；工具结果没回来之前，不要先报一个可能要撤回的数字或路线结论。打断后的历史仍只保留已经播出的内容。它可以作为云端或 Mac 上的全双工对照，用来比较 Luna 级联在打断和工具播报上的差距。</p></blockquote>
+<p class="it-links">原帖：<a href="https://github.com/adventists-ai/sophon-realtime/releases/tag/v2.0.0">发布说明</a> · <a href="https://x.com/BKJinAI/status/2131018816201392589">打断原帖</a> · <a href="https://x.com/BKJinAI/status/2130669917779398670">工具调用原帖</a> · <a href="https://arxiv.org/abs/2612.12517">论文</a></p>
+</section>
+<section class="item" id="familiar-127b-端到端全双工模型不把思考交给另一个文本模型官方真实通话中位首词-094-秒被打断后中位-048-秒停止但要一块-a100-80-gb">
+<h3 class="it-title"><span class="it-no">11</span><span>Familiar-1：27B 端到端全双工模型，不把思考交给另一个文本模型；官方真实通话中位首词 0.94 秒，被打断后中位 0.48 秒停止，但要一块 A100 80 GB</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 3/5" aria-label="相关度 3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="it-chip">前沿语音模型</span><span class="it-chip">话轮控制</span></div>
+<p class="it-src">来源：Familiar 官方博文《Introducing Familiar-1》（2026-12-08）。窗口内的全网关键词检索出现多条介绍帖，但发布方不在关注名单中。我阅读了博文前半部分，包括架构、延迟和话轮评测；后文关于不同规模转换效果的部分没有读完。 发帖日期：2026-12-08（博文日期）。</p>
+<p>Familiar 发布 27B 的端到端全双工语音模型，并称有一套把文本 LLM 转成全双工语音模型、同时尽量保住原有能力的做法。模型按 80 ms 一行运行，每一行听入下一段 80 ms 音频，并决定保持安静、开始说、吐出下一个词或让出话轮，因此说话时仍在听对方。架构上最快可在 160 ms 内开始回应，但真实通话里按人类录音的节奏调过话轮。官方真人通话的中位首词时间为 0.94 秒，对照 GPT-Live 为 1.25 秒，人人通话为 0.88 秒。话轮没有只看 Full-Duplex-Bench v1.5：作者指出其中合成 backchannel 和正常话轮的响度中位差为 0 dB，听起来像另一个人在抢话。他们改用 12 月 6 日的真人销售电话，每边 30 通。被打断后继续说的中位时间，Familiar-1 为 0.48 秒，GPT-Live 为 1.28 秒；服务端计时，若按用户听到的时间再加约 258 ms 往返。Familiar-1 在对方还在说时抢话的比例为 0%，GPT-Live 为 2.2%；两者都没有因为 “mm-hm” 这类附和而停下。单块 A100 80 GB 上，每个 80 ms 行约 54–55 ms。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+27B 和 A100 不适合端上，但它提醒两件评测上的事：合成附和如果和正常说话一样响，会把“嗯”误判成抢话；打断是否成功，要分开统计停播时间和是否把附和当成打断。Luna 的车内评测也应把乘客的附和、司机的真打断分开标注。</p></blockquote>
+<p class="it-links">原帖：<a href="https://familiar.io/blog/introducing-familiar-1">博文</a></p>
+</section>
+<section class="item" id="旧论文在本窗口被重新介绍qwen-audio-的-lps-tc-用外挂话轮控制器决定何时开口打断附和或停下论文本身发表于-2026-年-8-月">
+<h3 class="it-title"><span class="it-no">12</span><span>旧论文在本窗口被重新介绍：Qwen Audio 的 LPS-TC 用外挂话轮控制器决定何时开口、打断、附和或停下，论文本身发表于 2026 年 8 月</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 3/5" aria-label="相关度 3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="it-chip">话轮控制</span><span class="it-chip">论文</span></div>
+<p class="it-src">来源：@TONGYI_SpeechAI  阿里 Qwen 语音团队。我阅读了 12-09 的原帖线程，以及 arXiv:2608.28630 的摘要。这是较早的论文，不是本窗口的新稿，因为官方在本窗口重新介绍，所以单独标出。 发帖日期：2026-12-09（原帖新加坡时间 11:11）；论文为 2026-08-04。</p>
+<p>线程介绍 ACM MM 2026 论文《Enabling Proactive Spoken Turns via a Generalized Style-Aware Full-Duplex Framework》。LPS-TC 是可插拔的轻量话轮控制器，负责决定下一步做什么，主语音模型负责组织回复内容。动作包括用户说完后开口、用户没说完就开口、短附和、被打断时停止生成，以及保持当前状态。WildTurn 约 2,981 小时，来自面对面和电话里的英语多轮立体声对话。线程给出的数字是：接到 Qwen2.5-Omni 后，普通话轮 F1 从 0.40 到 0.60，主动介入 F1 从 0.52 到 0.64，介入时内容合适的比例从 53.0% 到 72.8%，附和内容合适的比例从 52.1% 到 93.0%。线程也写，训练数据以英语为主，带真实历史的多轮评测仍然有限。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+可以把“何时说、何时附和、何时停”从生成回复的模型里拆出来，做成独立的小控制器。车上默认应少主动插话，附和也不要抢走司机的话轮。这是英语数据和服务器侧控制器，不能直接当作中文车内方案；而且论文是 8 月的旧稿。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/TONGYI_SpeechAI/status/2130500542241931385">原帖</a> · <a href="https://arxiv.org/abs/2608.28630">论文</a></p>
+<p>窗口为 12-08 08:41 至 12-12 08:47（新加坡时间），因为 12-09 至 12-11 没有日报。49 个关注账号中，36 个发了原创且非回复的帖子。与 Luna 相关并写入卡片的包括 @ArifiLabs、@gradium、@andimarafioti、@BKJinAI 和 @TONGYI_SpeechAI。其余多数是闲聊、招聘、图像或其他产品：@TslShahir 测了 Cohere Transcribe 2.0 Nano 在 8 GB M1 MacBook Pro 的 Neural Engine 上，1 小时语音 25.3 秒、峰值内存 67 MB，仍是离线模型和 Mac 数字，未单列；@0xShug0 介绍 audio.cpp v0.9.8 接入 Cohere Transcribe 2.0；@livekit 发布 Agent Evals 和云端 ASR/TTS 接入；@ozgul_oncel 介绍 Odesa-1 Pro 开源语音识别。关注名单仓库在窗口内有 12 个正式发布，包括 llama-voice.cpp v0.4.3 / v0.5.0 / v0.6.0、Sophon-Realtime v2.0.0、sherpa-onnx v2.0.4、audio.cpp v0.9.8、FluidAudio v0.18.6、mlx-audio-swift v0.2.2、LiveKit Agents 1.9.2、Voxt v2.2.0、AG-UI 的 2026-12-08 发布，以及 sherpa-onnx 的 js-vad。llama.cpp 的构建和 Voxt 每日 beta 未计入。sherpa-onnx 在 v2.0.4 之后合入 FireRedVAD，并增加 C/C&#43;&#43; 接口，但没有新的正式版号，未单列。sherpa-onnx v2.0.4 主要是热词切分、Supertonic 停止、说话人分段参数和若干校验修复。论文方面，窗口内与 Luna 相关并单列的新稿有 2612.10891、2612.14803、2612.14970、2612.12906、2612.17185、2612.13684，另有较早的 2608.28630 因本窗口被重新介绍而标为旧论文；X-Live（2612.14829）、DuplexWorld-Omni（2612.14354）和 Cekura Bench（2612.12131）与语音 agent 有关，但更偏后台长任务、视听仿真或电话评测，未单列。端上小模型做意图和工具调用没有单独的新发布，相关内容放在本地工具调用论文里；agent 与界面没有可单列的语音或 App Intents 更新。</p>
+</section>
+</article>
+<nav class="post-nav" aria-label="同栏目文章"><a class="prev" href="/post/lumi-2026-12-08/"><small>← 上一篇</small>Luna 全双工语音日报（2026-12-08）</a><span class="next none"><small>下一篇 →</small>没有了</span></nav>
+<section class="comments" id="comments" data-repo="fuCking-Life/fuCking-Life.github.io" data-issue-term="pathname"><h2>评论</h2></section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Ermao · <a href="/index.xml">RSS</a></span><span>交易资讯仅为信息整理，不构成投资建议</span></div></footer>
+<script src="/js/site.js?v=a956bdad14" defer></script>
+</body>
+</html>

@@ -5,8 +5,22 @@
     <link>https://fuCking-Life.github.io/categories/日报/</link>
     <description>日报 栏目的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 08 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/categories/日报/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Luna 全双工语音日报（2026-12-12）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-12-12/</link>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-12-12/</guid>
+      <description>&lt;p&gt;RoCS-Turn：在真实用户录音上，现有话轮模型几乎退化成 VAD；把流式转写上下文和“用户还会不会接着说”一起建模，普通话的 complete / incomplete 明显高于 Smart Turn v3.2&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Luna 全双工语音日报（2026-12-08）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-12-08/</link>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-12-08/</guid>
+      <description>&lt;p&gt;全双工论文：模型内部其实分得清“真打断”和“旁人干扰”，错在解码环节；两个轻量门把 DuplexAct 上的话轮执行拉回来&lt;/p&gt;</description>
+    </item>
     <item>
       <title>每日 AI 与移动端智能体简报（2026-12-08）</title>
       <link>https://fuCking-Life.github.io/post/agent-app-2026-12-08/</link>
