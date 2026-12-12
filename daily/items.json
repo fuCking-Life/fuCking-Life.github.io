@@ -1,5 +1,537 @@
 [
   {
+    "id": "lumi-2026-12-12-rocs-turn",
+    "date": "2026-12-12",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "RoCS-Turn：在真实用户录音上，现有话轮模型几乎退化成 VAD；把流式转写上下文和“用户还会不会接着说”一起建模，普通话的 complete / incomplete 明显高于 Smart Turn v3.2",
+    "summary": "RoCS-Turn，在真实用户录音上，现有话轮模型几乎退化成 VAD，把流式转写上下文和“用户还会不会接着说”一起建模，普通话的 complete / incomplete 明显高于 Smart Turn v3.2。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "端点不要只看能量或停顿长度。Luna 已有端上流式 ASR，可以把增量转写和上一轮对话状态接到一个小的状态头上，专门区分“想词时的停顿”和“说完了”，并单独预测短时间内用户是否还会接着说，用来决定多等一会儿。评测要用真实车内对话，把导航地址、电话号码中间的停顿单列，不要只用合成停顿。它是外挂状态模块，不是手机模型，也没有端侧延迟数字。"
+    },
+    "relevance": 5,
+    "domains": [
+      "打断与轮次",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "话轮控制",
+      "论文"
+    ],
+    "source": {
+      "name": "RoCS-Turn（arXiv:2612.10891）",
+      "handle": "",
+      "identity": "arXiv:2612.10891  论文《Beyond Voice Activity: Robust Turn-Taking Prediction for Full-Duplex Speech Interaction with Real User Conversations》，作者 Heyang Liu 等（上海交通大学、蚂蚁集团）。12-11 有论文推送账号转发了这篇。我阅读了摘要和 HTML 全文中的方法、表 1 与局限，没有逐项核对附录里的分场景打断率。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.10891"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-12/",
+    "posted_at": "2026-12-07"
+  },
+  {
+    "id": "lumi-2026-12-12-llama-voice-cpp-v050-v060",
+    "date": "2026-12-12",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "llama-voice.cpp v0.5.0 与 v0.6.0：第二阶段唤醒复核把噪声唤醒找回提到 92.2%，并接入约 200M 的立体声话轮模型 Srota-Turn；打断后只保留用户实际听到的词",
+    "summary": "llama-voice.cpp v0.5.0 与 v0.6.0，第二阶段唤醒复核把噪声唤醒找回提到 92.2%，并接入约 200M 的立体声话轮模型 Srota-Turn，打断后只保留用户实际听到的词。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "继续沿用两级唤醒：第一级常开，第二级用声纹或更强的确认挡住电视、同音词和自己的导航播报，但这些百分比不能直接当成车里的结果。打断后写入对话历史的，应是已经播出去的文本，而不是模型原本要说的全文，否则司机会听到助手接着讲一段没播过的内容。Srota-Turn 的“说完了没有”和“这是真打断还是附和”两个分数值得对照，但它只要英语、要双声道，而且约 200M，先在 Mac 上看中文导航场景会不会失效，不要直接放进 iPhone。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "打断与轮次",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "产品发布"
+    ],
+    "tags": [
+      "唤醒与声纹",
+      "话轮控制",
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Arifi Labs",
+      "handle": "@ArifiLabs",
+      "identity": "@ArifiLabs  Arifi Labs，开源本地语音引擎 llama-voice.cpp 的维护方。我阅读了 v0.5.0、v0.6.0 的 GitHub 发布说明，以及 Srota-Turn 的 Hugging Face 模型卡。该账号在窗口内的原帖正文被截断，细节以发布说明为准。数字都是作者在 Beelink SER7（Radeon 780M）上的自测，没有 iOS 包。我没有下载或复跑。"
+    },
+    "links": [
+      {
+        "label": "v0.5.0 发布说明",
+        "url": "https://github.com/ArifiLabs/llama-voice.cpp/releases/tag/v0.5.0"
+      },
+      {
+        "label": "v0.6.0 发布说明",
+        "url": "https://github.com/ArifiLabs/llama-voice.cpp/releases/tag/v0.6.0"
+      },
+      {
+        "label": "Srota-Turn 模型卡",
+        "url": "https://huggingface.co/Suraj527/srota-turn"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/ArifiLabs/llama-voice.cpp"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-12/",
+    "posted_at": "2026-12-10"
+  },
+  {
+    "id": "lumi-2026-12-12-color-smart-turn",
+    "date": "2026-12-12",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "Color 把端点从 LiveKit 的文本端点模型换成 8.68 MB 的 Smart Turn v3.2：检测调用从 92 ms 降到 36 ms，用户还要继续说时被提前接话的比例从 33% 降到 25%",
+    "summary": "Color 把端点从 LiveKit 的文本端点模型换成 8.68 MB 的 Smart Turn v3.2，检测调用从 92 ms 降到 36 ms，用户还要继续说时被提前接话的比例从 33% 降到 25%。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "这和 RoCS-Turn 的方向一致：只根据转写判断结束，会把犹豫的短答当成说完。Luna 可以让 VAD 只负责发现停顿，再由一个很小的声学端点模型看语气，并和流式 ASR 并行，而不是等转写完成。8.68 MB 的 Smart Turn 适合作为端上候选，但要在中文车内指令上重测提前接话率，不能直接用这篇的 25%。"
+    },
+    "relevance": 4,
+    "domains": [
+      "打断与轮次",
+      "语音 Agent"
+    ],
+    "types": [
+      "技术解读"
+    ],
+    "tags": [
+      "话轮控制",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "Andi Marafioti",
+      "handle": "@andimarafioti",
+      "identity": "@andimarafioti  Andi Marafioti，Hugging Face 多模态负责人，huggingface/speech-to-speech 维护者。他在 12-11 00:29（新加坡时间）发帖介绍这篇案例。我阅读了 Hugging Face 博文《Accelerating Color’s beta development with open models》（2026-12-10）。这是服务端级联，不是手机部署。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/andimarafioti/status/2131063777970041271"
+      },
+      {
+        "label": "博文",
+        "url": "https://huggingface.co/blog/color-speech"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-12/",
+    "posted_at": "2026-12-10"
+  },
+  {
+    "id": "lumi-2026-12-12-voxnexus-asr",
+    "date": "2026-12-12",
+    "seq": 4,
+    "source_brief": "lumi",
+    "title": "VoxNexus 开源 28M 中文、24M 英文流式 Zipformer：同一套权重可做 0.96 秒因果流式，INT8 ONNX 在 iPhone 16 Pro 的 stock sherpa-onnx 上首词约 1.16 秒",
+    "summary": "VoxNexus 开源 28M 中文、24M 英文流式 Zipformer，同一套权重可做 0.96 秒因果流式，INT8 ONNX 在 iPhone 16 Pro 的 stock sherpa-onnx 上首词约 1.16 秒。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "28M、约 28 MiB 的中文流式模型，而且能跑在 sherpa-onnx 上，值得作为端上 ASR 的体积和噪声对照，尤其看对话、口音和中英混说，而不是只看朗读 CER。0.96 秒一块、iPhone 16 Pro 上首词 1.16 秒，对需要马上接话的导航指令可能偏慢，要和现在的流式 ASR 比首个部分结果，而不是只比最终错误率。先确认许可和中文地名、路名的表现。"
+    },
+    "relevance": 4,
+    "domains": [
+      "语音识别 ASR",
+      "端侧",
+      "开源",
+      "论文"
+    ],
+    "types": [
+      "论文",
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "端上语音",
+      "论文",
+      "开源发布"
+    ],
+    "source": {
+      "name": "VoxNexus（arXiv:2612.14803）",
+      "handle": "",
+      "identity": "arXiv:2612.14803  技术报告《VoxNexus-ASR-v1: Compact On-Device Streaming Speech Recognition》，作者 Mingjie Chen 等。我阅读了摘要和 HTML 正文中的模型规格、Open VN 结果和手机延迟段落。没有下载权重。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.14803"
+      },
+      {
+        "label": "权重",
+        "url": "https://huggingface.co/collections/voxnexusai/voxnexus-asr"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-12/",
+    "posted_at": "2026-12-09"
+  },
+  {
+    "id": "lumi-2026-12-12-gradium-phonon",
+    "date": "2026-12-12",
+    "seq": 5,
+    "source_brief": "lumi",
+    "title": "Gradium 的端上 TTS Phonon 扩到 15 种语言，并与 FORVIA 合作把这套约 40M 的模型放进车机；15 种语言里没有中文",
+    "summary": "Gradium 的端上 TTS Phonon 扩到 15 种语言，并与 FORVIA 合作把这套约 40M 的模型放进车机，15 种语言里没有中文。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "车载导航 TTS 的约束和这篇一致：没网也要能播，路名和距离要读清楚，数据留在车上。可以把 Phonon 放进端上 TTS 候选，测首包、离线可用性和导航用语；但当前语言列表没有中文，中文导航不能指望这次更新。若以后做多语言市场，再分别评估日语、韩语等新语种。"
+    },
+    "relevance": 4,
+    "domains": [
+      "语音合成 TTS",
+      "端侧",
+      "开源"
+    ],
+    "types": [
+      "模型发布"
+    ],
+    "tags": [
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Gradium",
+      "handle": "@gradium",
+      "identity": "@gradium  Gradium 官方账号。我阅读了 12-10 23:48（新加坡时间）的 15 语言原帖、12-11 02:03 的 FORVIA 合作原帖，以及 Gradium 的两篇博文。@eustachelb 补充说约 40M 参数、单 CPU 核 35 倍实时。我没有试听或在车上测试。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/gradium/status/2131053335583076786"
+      },
+      {
+        "label": "合作原帖",
+        "url": "https://x.com/gradium/status/2131087542606864681"
+      },
+      {
+        "label": "15 语言博文",
+        "url": "https://gradium.ai/blog/phonon-15-languages-dec-2026"
+      },
+      {
+        "label": "FORVIA 合作博文",
+        "url": "https://gradium.ai/blog/forvia-gradium-partnership-dec-2026"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-12/",
+    "posted_at": "2026-12-10"
+  },
+  {
+    "id": "lumi-2026-12-12-mid-layer-speech-alignment",
+    "date": "2026-12-12",
+    "seq": 6,
+    "source_brief": "lumi",
+    "title": "本地全双工工具调用：把语音特征注入冻结 LLM 的第 3 层，而不是输入层；作者称系统回声消除下的真人打断召回为 100%，神经回声消除为 0%",
+    "summary": "本地全双工工具调用，把语音特征注入冻结 LLM 的第 3 层，而不是输入层，作者称系统回声消除下的真人打断召回为 100%，神经回声消除为 0%。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "播报时的打断，先保证系统回声消除真的在工作，再考虑用小网络从混合音频里判断是不是司机在抢话。这篇的对照是笔记本外放，车里还要加上路噪和导航本身的播报，需要重测。若评估“不经过文字、直接从音频做工具调用”，可以把它当作研究对照：它跑在 MLX 上、约占 3 GB，而且作者自己指出否定和多跳会变弱，不适合直接替换现在的 ASR 加意图级联。"
+    },
+    "relevance": 4,
+    "domains": [
+      "端侧",
+      "打断与轮次",
+      "工具与 MCP",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "端上小模型",
+      "话轮控制",
+      "论文"
+    ],
+    "source": {
+      "name": "Mid-Layer Speech Alignment（arXiv:2612.14970）",
+      "handle": "",
+      "identity": "arXiv:2612.14970  论文《Mid-Layer Speech Alignment: From 2.4-Second Closed-Form Ridge to Local Full-Duplex Tool-Using Voice Agents》，作者 Aswin Chandrasekaran（HeyBubba AI）。我阅读了摘要和 HTML 中关于回声消除、工具调用和内存的段落，没有核对全部表格。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.14970"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/aswincsekar/l3-voice"
+      },
+      {
+        "label": "权重",
+        "url": "https://huggingface.co/aswincsekar/L3Voice-4B"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-12/",
+    "posted_at": "2026-12-09"
+  },
+  {
+    "id": "lumi-2026-12-12-ermis-voice",
+    "date": "2026-12-12",
+    "seq": 7,
+    "source_brief": "lumi",
+    "title": "Ermis Voice：电话语音 agent 在 CPU 上把 99.3% 的轮次留在本地；最快的端点档会把 45.0% 的句中停顿提前切断，平衡档为 17.8%",
+    "summary": "Ermis Voice，电话语音 agent 在 CPU 上把 99.3% 的轮次留在本地，最快的端点档会把 45.0% 的句中停顿提前切断，平衡档为 17.8%。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "不要用“回复越快越好”单独调端点。给端点准备至少两档，比较句中停顿被提前切断的比例，而不只比较平均等待时间。导航里口述地址、门牌和电话时，短暂停顿很常见，应默认偏耐心，再按场景收紧。这是电话 8 kHz 和服务器 CPU 的结果，不是车机麦克风。"
+    },
+    "relevance": 4,
+    "domains": [
+      "打断与轮次",
+      "语音 Agent",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "话轮控制",
+      "语音 agent 工程",
+      "论文"
+    ],
+    "source": {
+      "name": "Ermis Voice（arXiv:2612.12906）",
+      "handle": "",
+      "identity": "arXiv:2612.12906  论文《Ermis Voice: Listening and Turn-Boundary Control for CPU-Based Telephone Voice Agents》，作者 Lucas Rafael Stefanel Gris 等。我阅读了摘要，没有读全文。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.12906"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-12/",
+    "posted_at": "2026-12-08"
+  },
+  {
+    "id": "lumi-2026-12-12-eot-benchmark-transfer",
+    "date": "2026-12-12",
+    "seq": 8,
+    "source_brief": "lumi",
+    "title": "端点检测的榜单提升只能部分迁移：在 eot-bench 上领先的训练源，换到另一套独立通话后，5% 误切预算下的优势不再显著",
+    "summary": "端点检测的榜单提升只能部分迁移，在 eot-bench 上领先的训练源，换到另一套独立通话后，5% 误切预算下的优势不再显著。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "选端点模型时，不要只看 eot-bench 或 Smart Turn 测试集。用 Trucker Path 自己的车内录音、同一套麦克风和回声消除链路，固定误切预算，再比较等待时间。电话客服和车内导航的停顿习惯不同，榜单第一不一定在车上仍然第一。"
+    },
+    "relevance": 4,
+    "domains": [
+      "打断与轮次",
+      "评测与榜单",
+      "论文"
+    ],
+    "types": [
+      "论文",
+      "评测结果"
+    ],
+    "tags": [
+      "话轮控制",
+      "论文"
+    ],
+    "source": {
+      "name": "端点检测迁移（arXiv:2612.17185）",
+      "handle": "",
+      "identity": "arXiv:2612.17185  论文《Benchmark Gains in End-of-Turn Detection Only Partly Transfer: Seven Training Sources Tested on Independent Calls》，作者 Amro Eid。我阅读了摘要，没有读全文。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.17185"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-12/",
+    "posted_at": "2026-12-11"
+  },
+  {
+    "id": "lumi-2026-12-12-amphionlive",
+    "date": "2026-12-12",
+    "seq": 9,
+    "source_brief": "lumi",
+    "title": "AmphionLive 开源全双工语音 agent：1.7B、4B、9B 的前台每 80 ms 做一次话轮和打断判断，后台异步跑工具，用户可以边听进度边打断或改任务",
+    "summary": "AmphionLive 开源全双工语音 agent，1.7B、4B、9B 的前台每 80 ms 做一次话轮和打断判断，后台异步跑工具，用户可以边听进度边打断或改任务。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "可以借鉴的是分工，而不是把 9B 前台放进手机：前台只负责听、说和判断要不要让出话轮，耗时的工具放到后台，并且允许司机在任务进行中改口。若要对照，先看它的 80 ms 决策和打断处理，再决定有没有能缩小到端上的部分。第三方帖子里的 0.6B 与报告写的型号不一致，以报告为准。"
+    },
+    "relevance": 3,
+    "domains": [
+      "全双工",
+      "打断与轮次",
+      "语音 Agent",
+      "开源",
+      "论文"
+    ],
+    "types": [
+      "论文",
+      "开源"
+    ],
+    "tags": [
+      "话轮控制",
+      "前沿语音模型",
+      "论文",
+      "开源发布"
+    ],
+    "source": {
+      "name": "AmphionLive（arXiv:2612.13684）",
+      "handle": "",
+      "identity": "arXiv:2612.13684  技术报告《AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent》，作者 Jiaqi Li 等。窗口内有多条论文推送和 @TeksEdge 的转述，称有从 0.6B 起的全双工家族；报告本身写的是 1.7B、4B 和 9B。我阅读了摘要，没有读全文，也没有核对代码仓库。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.13684"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/AmphionTeam/AmphionLive"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-12/",
+    "posted_at": "2026-12-09"
+  },
+  {
+    "id": "lumi-2026-12-12-sophon-realtime-v2",
+    "date": "2026-12-12",
+    "seq": 10,
+    "source_brief": "lumi",
+    "title": "Sophon-Realtime v2：开源 29B 全双工模型边说边推理；作者称被打断后 0.25 秒停播，并能在说话时于后台调用工具",
+    "summary": "Sophon-Realtime v2，开源 29B 全双工模型边说边推理，作者称被打断后 0.25 秒停播，并能在说话时于后台调用工具。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "值得借的是行为，不是模型：附和 “嗯” 时不要抢走话轮；工具结果没回来之前，不要先报一个可能要撤回的数字或路线结论。打断后的历史仍只保留已经播出的内容。它可以作为云端或 Mac 上的全双工对照，用来比较 Luna 级联在打断和工具播报上的差距。"
+    },
+    "relevance": 3,
+    "domains": [
+      "全双工",
+      "打断与轮次",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "模型发布"
+    ],
+    "tags": [
+      "前沿语音模型",
+      "话轮控制",
+      "开源发布"
+    ],
+    "source": {
+      "name": "BK Jin / Adventists AI",
+      "handle": "@BKJinAI",
+      "identity": "@BKJinAI  BK Jin，Adventists AI，Sophon-Realtime 的作者。我阅读了 v2.0.0 发布说明，以及他关于 Full-Duplex-Bench 和工具调用的原帖。没有下载 29B 权重。"
+    },
+    "links": [
+      {
+        "label": "发布说明",
+        "url": "https://github.com/adventists-ai/sophon-realtime/releases/tag/v2.0.0"
+      },
+      {
+        "label": "打断原帖",
+        "url": "https://x.com/BKJinAI/status/2131018816201392589"
+      },
+      {
+        "label": "工具调用原帖",
+        "url": "https://x.com/BKJinAI/status/2130669917779398670"
+      },
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.12517"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-12/",
+    "posted_at": "2026-12-08"
+  },
+  {
+    "id": "lumi-2026-12-12-familiar-1",
+    "date": "2026-12-12",
+    "seq": 11,
+    "source_brief": "lumi",
+    "title": "Familiar-1：27B 端到端全双工模型，不把思考交给另一个文本模型；官方真实通话中位首词 0.94 秒，被打断后中位 0.48 秒停止，但要一块 A100 80 GB",
+    "summary": "Familiar-1，27B 端到端全双工模型，不把思考交给另一个文本模型，官方真实通话中位首词 0.94 秒，被打断后中位 0.48 秒停止，但要一块 A100 80 GB。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "27B 和 A100 不适合端上，但它提醒两件评测上的事：合成附和如果和正常说话一样响，会把“嗯”误判成抢话；打断是否成功，要分开统计停播时间和是否把附和当成打断。Luna 的车内评测也应把乘客的附和、司机的真打断分开标注。"
+    },
+    "relevance": 3,
+    "domains": [
+      "全双工",
+      "打断与轮次",
+      "端到端语音"
+    ],
+    "types": [
+      "模型发布"
+    ],
+    "tags": [
+      "前沿语音模型",
+      "话轮控制"
+    ],
+    "source": {
+      "name": "Familiar",
+      "handle": "",
+      "identity": "Familiar 官方博文《Introducing Familiar-1》（2026-12-08）。窗口内的全网关键词检索出现多条介绍帖，但发布方不在关注名单中。我阅读了博文前半部分，包括架构、延迟和话轮评测；后文关于不同规模转换效果的部分没有读完。"
+    },
+    "links": [
+      {
+        "label": "博文",
+        "url": "https://familiar.io/blog/introducing-familiar-1"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-12/",
+    "posted_at": "2026-12-08"
+  },
+  {
+    "id": "lumi-2026-12-12-qwen-lps-tc",
+    "date": "2026-12-12",
+    "seq": 12,
+    "source_brief": "lumi",
+    "title": "旧论文在本窗口被重新介绍：Qwen Audio 的 LPS-TC 用外挂话轮控制器决定何时开口、打断、附和或停下，论文本身发表于 2026 年 8 月",
+    "summary": "旧论文在本窗口被重新介绍，Qwen Audio 的 LPS-TC 用外挂话轮控制器决定何时开口、打断、附和或停下，论文本身发表于 2026 年 8 月。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "可以把“何时说、何时附和、何时停”从生成回复的模型里拆出来，做成独立的小控制器。车上默认应少主动插话，附和也不要抢走司机的话轮。这是英语数据和服务器侧控制器，不能直接当作中文车内方案；而且论文是 8 月的旧稿。"
+    },
+    "relevance": 3,
+    "domains": [
+      "全双工",
+      "打断与轮次",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "话轮控制",
+      "论文"
+    ],
+    "source": {
+      "name": "阿里 Qwen 语音团队",
+      "handle": "@TONGYI_SpeechAI",
+      "identity": "@TONGYI_SpeechAI  阿里 Qwen 语音团队。我阅读了 12-09 的原帖线程，以及 arXiv:2608.28630 的摘要。这是较早的论文，不是本窗口的新稿，因为官方在本窗口重新介绍，所以单独标出。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/TONGYI_SpeechAI/status/2130500542241931385"
+      },
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2608.28630"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-12/",
+    "posted_at": "2026-12-09"
+  },
+  {
     "id": "agent-app-2026-12-08-cohere-transcribe-2-nano",
     "date": "2026-12-08",
     "seq": 1,
@@ -53,6 +585,45 @@
     "posted_at": "2026-12-07"
   },
   {
+    "id": "lumi-2026-12-08-duplex-bridge",
+    "date": "2026-12-08",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "全双工论文：模型内部其实分得清“真打断”和“旁人干扰”，错在解码环节；两个轻量门把 DuplexAct 上的话轮执行拉回来",
+    "summary": "全双工论文，模型内部其实分得清“真打断”和“旁人干扰”，错在解码环节，两个轻量门把 DuplexAct 上的话轮执行拉回来。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "这和第 12-06 期 SGLang Omni 的结论一致：只靠 VAD 起点决定停不停播，会把旁人说话和背景噪声当成抢话，Freeze-Omni 在背景噪声下 0.19 秒就切断 TTS 就是例子。Luna 的级联可以把“是否让出话轮”做成一个独立的小判断头，输入不只是能量，而是 ASR 编码器或端点模型的中间特征，分别训练“播报中被打断”和“用户说话中是否该接话”两个方向，并在评测里把旁人说话、乘客插话和车载广播单列。BRIDGE 本身是针对服务器级全双工主干的后接门，没有端上或 iOS 数据，借鉴的是拆法和评测维度，不是直接搬模型。"
+    },
+    "relevance": 4,
+    "domains": [
+      "全双工",
+      "打断与轮次",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "话轮控制",
+      "前沿语音模型",
+      "论文"
+    ],
+    "source": {
+      "name": "BRIDGE（arXiv:2612.07578）",
+      "handle": "",
+      "identity": "arXiv:2612.07578  论文《Known in Latent, Lost in Decoding: The Representation–Execution Gap in Full-Duplex Speech》，作者 Haoyu Zhang 等（腾讯、香港城市大学等）。论文 12-04 22:45（新加坡时间）提交，出现在 12-07 的 arXiv 公告里，此前日报没有收录。我阅读了摘要和 HTML 全文的引言部分；结果表格里 BRIDGE 相对基线的具体提升幅度没有逐项核对。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.07578"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-08/",
+    "posted_at": "2026-12-04"
+  },
+  {
     "id": "agent-app-2026-12-08-interoperable-context",
     "date": "2026-12-08",
     "seq": 2,
@@ -95,6 +666,65 @@
       }
     ],
     "archive_url": "/post/agent-app-2026-12-08/",
+    "posted_at": "2026-12-07"
+  },
+  {
+    "id": "lumi-2026-12-08-cohere-transcribe-2",
+    "date": "2026-12-08",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "Cohere 开源 Transcribe 2 与 450M 的 Nano：Apache-2.0，非语音幻觉从上一代的 48.71% 降到 Nano 的 0.61%，FluidAudio 当天给出 Core ML 导出；但没有原生流式",
+    "summary": "Cohere 开源 Transcribe 2 与 450M 的 Nano，Apache-2.0，非语音幻觉从上一代的 48.71% 降到 Nano 的 0.61%，FluidAudio 当天给出 Core ML 导出，但没有原生流式。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "Nano 没有原生流式，不适合直接替换 Luna 的端上流式 ASR 主路径；更合适的用法是在 VAD 切出一段后做“二次精修”，或者做离线回放评测。值得单独测的是 HushBench 这类非语音幻觉：车里收音机、路噪、导航播报被麦克风采回时，ASR 凭空吐字会直接触发误指令，上一代的 48.71% 到 Nano 的 0.61%，这个差距值得在车噪录音上复现。另一点是它不支持自定义词表，地名、路名、POI 的偏置仍要在外部做。先在 iPhone 上用 FluidAudio 的 Core ML Nano 测内存和延迟，再决定是否纳入对照。"
+    },
+    "relevance": 4,
+    "domains": [
+      "语音识别 ASR",
+      "端侧",
+      "开源"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Prince Canuma / Neywa Labs",
+      "handle": "@Prince_Canuma",
+      "identity": "@Prince_Canuma  Prince Canuma，mlx-audio / mlx-audio-swift 作者（Neywa Labs）。我阅读了他 12-08 07:40（新加坡时间）的原帖全文、它引用的 @cohere 发布帖、Cohere 官方博文和 Hugging Face 上 Nano 的模型卡，以及 FluidAudio 合入的 #1234（Core ML 导出）和 mlx-audio v0.6.10 发布说明。我没有下载权重或在设备上跑。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/Prince_Canuma/status/2130085057251491918"
+      },
+      {
+        "label": "Cohere 发布帖",
+        "url": "https://x.com/cohere/status/2129946885452615697"
+      },
+      {
+        "label": "Cohere 博文",
+        "url": "https://cohere.com/blog/transcribe-2"
+      },
+      {
+        "label": "Nano 模型卡",
+        "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
+      },
+      {
+        "label": "FluidAudio #1234",
+        "url": "https://github.com/FluidInference/FluidAudio/commit/5ce731476a5e815c42635ea79e58bf37642fcb5c"
+      },
+      {
+        "label": "mlx-audio v0.6.10",
+        "url": "https://github.com/Neywa-Labs/mlx-audio/releases/tag/v0.6.10"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-08/",
     "posted_at": "2026-12-07"
   },
   {
@@ -141,6 +771,98 @@
     ],
     "archive_url": "/post/agent-app-2026-12-08/",
     "posted_at": "2026-12-07"
+  },
+  {
+    "id": "lumi-2026-12-08-llama-voice-cpp-v042",
+    "date": "2026-12-08",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "llama-voice.cpp v0.4.2：在 VAD 和流式 ASR 前串入 2–4 MiB 的 DPDFNet 降噪，作者称噪声下第二阶段唤醒找回多 75%",
+    "summary": "llama-voice.cpp v0.4.2，在 VAD 和流式 ASR 前串入 2–4 MiB 的 DPDFNet 降噪，作者称噪声下第二阶段唤醒找回多 75%。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "可以借鉴“降噪 → VAD → 流式 ASR”串起来一起评的做法：在车噪录音上同时看唤醒找回率、非目标声音误接受和噪声 WER，而不是只看降噪本身的音质。DPDFNet 2–4 MiB 的体积适合放进端上前端候选，但要先确认它在 iOS 上用 Core ML 或 ONNX Runtime 跑的延迟，以及降噪会不会损伤唤醒词和声纹特征；作者的 75% 和 0% 是桌面自测，不能直接当车里结果。"
+    },
+    "relevance": 3,
+    "domains": [
+      "端侧",
+      "开源"
+    ],
+    "types": [
+      "产品发布",
+      "开源"
+    ],
+    "tags": [
+      "唤醒与声纹",
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Arifi Labs",
+      "handle": "@ArifiLabs",
+      "identity": "@ArifiLabs  Arifi Labs，llama-voice.cpp 维护方，昨日已补入关注名单。我阅读了 v0.4.2 原帖全文和仓库 README 中 v0.4.2 的条目；GitHub 发布页正文很短，没有额外说明。我没有下载二进制或复跑。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/ArifiLabs/status/2129855295602012606"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/ArifiLabs/llama-voice.cpp"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-08/",
+    "posted_at": "2026-12-07"
+  },
+  {
+    "id": "lumi-2026-12-08-voxtream3",
+    "date": "2026-12-08",
+    "seq": 4,
+    "source_brief": "lumi",
+    "title": "VoXtream3：0.47B 全流式多语种 TTS，文本边输入边播报，8-bit 版在 Apple M4 单核上 4 倍实时；权重为 CC BY-NC 4.0",
+    "summary": "VoXtream3，0.47B 全流式多语种 TTS，文本边输入边播报，8-bit 版在 Apple M4 单核上 4 倍实时，权重为 CC BY-NC 4.0。",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "“文本流式输入 + 音频流式输出”正是级联里 LLM 边生成、TTS 边播的接口，可用来压缩首音频延迟。但 0.47B 对手机偏大，而且权重是非商用许可，不能直接进 Trucker Path 的产品；可作为流式 TTS 的质量对照。若评估端上 TTS，优先看它在单核 CPU 上的实时倍率和首包，再和 Pocket TTS、sherpa-onnx 里的小 TTS 比较中文地名和数字读法。"
+    },
+    "relevance": 3,
+    "domains": [
+      "语音合成 TTS",
+      "端侧",
+      "开源",
+      "论文"
+    ],
+    "types": [
+      "论文",
+      "模型发布"
+    ],
+    "tags": [
+      "端上语音",
+      "前沿语音模型",
+      "论文"
+    ],
+    "source": {
+      "name": "VoXtream3（arXiv:2612.07804）",
+      "handle": "",
+      "identity": "arXiv:2612.07804  论文《VoXtream3: Efficient Streaming Multilingual TTS》，作者 Nikita Torgashov、Gustav Eje Henter、Gabriel Skantze。论文 12-05 00:53（新加坡时间）提交，出现在 12-07 的 arXiv 公告里，此前日报没有收录。我阅读了摘要和 HTML 全文中的结果概述。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.07804"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/herimor/voxtream"
+      },
+      {
+        "label": "权重",
+        "url": "https://huggingface.co/herimor/voxtream3"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-08/",
+    "posted_at": "2026-12-05"
   },
   {
     "id": "agent-app-2026-12-07-qwen4-35b-a3b",
