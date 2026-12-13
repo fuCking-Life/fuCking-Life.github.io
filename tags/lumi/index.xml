@@ -5,8 +5,15 @@
     <link>https://fuCking-Life.github.io/tags/lumi/</link>
     <description>带 #lumi 标签的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 12 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/tags/lumi/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Luna 全双工语音日报（2026-12-13）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-12-13/</link>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-12-13/</guid>
+      <description>&lt;p&gt;SGLang Omni 合入级联的“误打断恢复”：VAD 一检测到声音先暂停播报，ASR 最终结果为空就接着播原来的回复，非空才真正打断&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Luna 全双工语音日报（2026-12-12）</title>
       <link>https://fuCking-Life.github.io/post/lumi-2026-12-12/</link>
