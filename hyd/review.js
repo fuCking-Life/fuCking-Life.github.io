@@ -6,6 +6,24 @@
   let end=dates.length-1,stats=[],sorted=1,dir=-1,key='flow',chart,market=false,metric='multiple',marketDir=-1;
   for(let i=end;i>=20;i--)$('day').add(new Option(dates[i],i));
   const progress=el('section','');progress.hidden=true;$('archive-title').closest('section').before(progress);
+  const exchange=el('section','');exchange.id='exchange';exchange.hidden=true;progress.before(exchange);
+  fetch('/hyd/exchange.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
+    if(!d?.count)return;
+    const title=el('div',''),status=el('a','数据状态');status.href='/status/';title.className='tools';
+    title.append(el('h2','交易所盘后 · '+d.day),status);
+    exchange.append(title,el('p',`沿用 ${d.roster} 名单 · 沪深交易所份额 ${d.count}/${d.total} 只可比 · 单位：亿份`));
+    const all=[...d.sectors].sort((a,b)=>(b[1].flow??-Infinity)-(a[1].flow??-Infinity));
+    const full=all.filter(r=>r[1].count===r.total);
+    for(const [label,rows] of [['净增',full.filter(r=>r[1].flow>0)],['净减',full.filter(r=>r[1].flow<0).reverse()]]){
+      const line=el('p','');line.append(el('strong',label+'：'),el('span',rows.slice(0,3).map(r=>r.name+' '+fmt(r[1].flow)).join('、')||'暂无'));exchange.append(line);
+    }
+    const more=el('details',''),wrap=el('div',''),table=el('table',''),head=el('tr','');wrap.className='scroll';
+    more.append(el('summary',`全部 ${all.length} 个板块 · 当日及近 5、20 日净变化`));
+    for(const text of ['板块','当日','近 5 日','近 20 日'])head.append(el('th',text));table.append(head);
+    for(const item of all){const row=el('tr','');row.append(el('td',item.name));for(const n of [1,5,20])num(row,item[n].flow,'',item[n].count===item.total?'':`${item[n].count}/${item.total} 可比`);table.append(row);}
+    wrap.append(table);more.append(wrap);exchange.append(more);exchange.hidden=end!==dates.length-1;
+    $('day').addEventListener('change',()=>{exchange.hidden=end!==dates.length-1;});
+  }).catch(()=>{});
   let progressDay='';
   function showProgress(){progress.hidden=!(end===dates.length-1 && progressDay>dates[end]);}
   fetch('/hyd/progress.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(p=>{

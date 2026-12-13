@@ -1047,6 +1047,7 @@ def render_hyd_home(data: dict | None) -> str:
         + f"<h2>{dot('hyd')}<span class=\"hyd-sec-title\">行业 ETF 复盘</span>{date_note}</h2>"
         + '<div class="sec-links"><a class="more" href="/hyd/">完整复盘 →</a></div>'
         + "</div>"
+        + '<p id="exchange-home" class="sec-desc" hidden><a href="/hyd/#exchange"></a></p>'
         + f'<p class="sec-desc" id="hyd-progress-home" data-complete="{esc(data["as_of"])}" hidden><a href="/hyd/"></a></p>'
         + '<script defer src="/hyd/home-progress.js"></script>'
         + f'<p class="sec-desc">{esc(desc)}</p>'
@@ -1096,6 +1097,7 @@ def render_home(
         f'<a href="{GITHUB_URL}" rel="me">GitHub</a>'
         f'<a href="mailto:{EMAIL}">邮箱</a>'
         '<a href="/index.xml">RSS</a>'
+        '<a href="/status/">数据状态</a>'
         "</div></div></section>"
     )
     # Wide screens: the daily briefs fill the main column; the other columns

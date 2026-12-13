@@ -1,6 +1,12 @@
 (() => {
   const note = document.getElementById('hyd-progress-home');
   if (!note) return;
+  const current = document.getElementById('exchange-home');
+  if (current) fetch('/hyd/exchange.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
+    if (!d?.count) return;
+    current.querySelector('a').textContent = `交易所盘后 ${d.day} · 固定样本 ${d.count}/${d.total} 只 · 下方为集思录 ${note.dataset.complete} 盘前榜`;
+    current.hidden=false;
+  }).catch(()=>{});
   fetch('/hyd/progress.json', {cache: 'no-cache'})
     .then(response => response.ok ? response.json() : null)
     .then(data => {

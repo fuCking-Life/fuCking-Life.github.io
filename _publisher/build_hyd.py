@@ -33,6 +33,10 @@ def build(db, snapshot, report_dir=None):
     shell=Shell(version('css/site.css'),int(end[:4]),build_nav())
     css=f'<link rel="stylesheet" href="/hyd/review.css?v={version("hyd/review.css")}">'
     reports={}
+    # Keep a link to the last verified archive even if it predates the chart.
+    prior=sorted(p for p in (ROOT/'hyd/reports').glob('*/summary.json') if p.parent.name < dates[20])
+    if prior:
+        reports[prior[-1].parent.name]=json.loads(prior[-1].read_text(encoding='utf8'))
     for day in dates[20:]:
         dest=ROOT/'hyd/reports'/day
         if report_dir and (report_dir/'csv'/f'daily_quick_{day}.csv').is_file():
@@ -43,7 +47,7 @@ def build(db, snapshot, report_dir=None):
     body=(ROOT/'_publisher/templates/hyd.html').read_text(encoding='utf-8').replace('<!--DATA-->',f'<script type="application/json" id="records">{payload}</script>')
     def script(p):return f'<script defer src="/{p}?v={version(p)}"></script>\n'
     page=Shell(version('css/site.css'),int(end[:4]),build_nav()).page(title='行业 ETF 复盘',description='行业与主题 ETF 的价格、份额变化和参与广度',path='/hyd/',current='hyd',body=body,extra_head=f'<link rel="stylesheet" href="/hyd/review.css?v={version("hyd/review.css")}">',extra_body=''.join(script(p) for p in ['gjd/echarts.min.js','hyd/review-math.js','hyd/review.js']))
-    (ROOT/'hyd/index.html').write_text(page,encoding='utf-8');print(end,len(sectors),len(names),len(dates))
+    (ROOT/'hyd/index.html').write_bytes(page.encode('utf-8'));print(end,len(sectors),len(names),len(dates))
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--db',type=Path,required=True);parser.add_argument('--snapshot',type=Path,required=True);parser.add_argument('--report-dir',type=Path,help='Analysis output folder containing csv/ and reports/');a=parser.parse_args();build(a.db,a.snapshot,a.report_dir)

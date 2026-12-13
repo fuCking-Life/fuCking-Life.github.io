@@ -392,7 +392,7 @@ class GjdHomeTests(unittest.TestCase):
         return html[start:html.index("</section>", start) + len("</section>")]
 
     def test_seed_is_the_approved_2026_11_27_copy(self):
-        data = json.loads((SITE / "_publisher" / "gjd-home.json").read_text(encoding="utf-8"))
+        data = json.loads((HERE / "test_fixtures" / "gjd-home.json").read_text(encoding="utf-8"))
         self.assertEqual(data["date"], "2026-11-27")
         self.assertEqual(data["phase"], "盘后")
         self.assertEqual(data["pill"], "弱信号 · 64 分")
@@ -427,7 +427,7 @@ class GjdHomeTests(unittest.TestCase):
         self.assertNotIn("gjd-home", before)
         self.assertNotIn("追踪国家队", before.split("<main", 1)[1])
 
-        live = json.loads((SITE / "_publisher" / "gjd-home.json").read_text(encoding="utf-8"))
+        live = json.loads((HERE / "test_fixtures" / "gjd-home.json").read_text(encoding="utf-8"))
         self._write(live)
         self.assertEqual(publish.rebuild_only(self.tmp).count("index.html"), 1)
         home = self.read("index.html")
@@ -822,7 +822,7 @@ class HydHomeTests(unittest.TestCase):
         self.assertIn("https://fuCking-Life.github.io/hyd/", files["sitemap.xml"])
 
     def test_module_matches_the_reconcile_and_sits_under_gjd(self):
-        data = json.loads((SITE / "_publisher" / "hyd-home.json").read_text(encoding="utf-8"))
+        data = json.loads((HERE / "test_fixtures" / "hyd-home.json").read_text(encoding="utf-8"))
         self.assertEqual(data["as_of"], "2026-12-03")
         self.assertEqual(data["sse_corresponding"], "2026-12-02")
         self.assertEqual([row["sector"] for row in data["leaders_in"]], ["半导体", "卫星", "券商保险"])
@@ -846,7 +846,9 @@ class HydHomeTests(unittest.TestCase):
         self.assertEqual(sector("d5", "机器人")["shares_yi"], 22.1)
         self.assertEqual((detail["d20"]["n_comparable"], detail["d20"]["n_total"]), (781, 790))
 
-        loaded = sitegen.load_hyd_home(SITE)
+        (self.tmp / '_publisher').mkdir(exist_ok=True)
+        shutil.copyfile(HERE / 'test_fixtures/hyd-home.json', self.tmp / '_publisher/hyd-home.json')
+        loaded = sitegen.load_hyd_home(self.tmp)
         shell = sitegen.Shell(asset_version="test", year=2026, nav=sitegen.build_nav())
         home = sitegen.render_home(
             shell, [], gjd=sitegen.load_gjd_home(SITE), hyd=loaded, hyd_css=sitegen.hyd_stylesheet(SITE)
