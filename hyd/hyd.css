@@ -281,9 +281,9 @@
     min-width: 0;
   }
   .hyd-home .sec-date {
-    flex: 1 0 100%;
+    flex: 1 1 calc(100% - 19px);
     margin-left: 19px; /* 9px dot + 10px gap, sits under the title */
-    white-space: nowrap;
+    white-space: normal;
   }
   .hyd-home .sec-links { flex: none; }
   .hyd-page .page-head h1 { white-space: nowrap; }
