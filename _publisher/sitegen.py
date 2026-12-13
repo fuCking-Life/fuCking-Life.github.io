@@ -38,6 +38,7 @@ GJD_NOTE = "净流入为份额变动 × 当日均价，是近似值。大涨日�
 GJD_HOME_REL = "_publisher/gjd-home.json"
 # Homepage 行业 ETF 复盘 module. /hyd/ itself is static and is not rewritten.
 HYD_HOME_REL = "_publisher/hyd-home.json"
+STOCK_HOME_REL = "stock-review/summary.json"
 # Phrases that belong to the local preview, not a public page.
 _HYD_INTERNAL = (
     "本环境实采",
@@ -1080,13 +1081,33 @@ def hyd_stylesheet(root: Path) -> str:
 # ----------------------------------------------------------------------- pages
 
 
+def render_stock_home(data: dict) -> str:
+    when = datetime.strptime(data['day'], '%Y-%m-%d').replace(tzinfo=TZ)
+    note = f'<span class="sec-date"><b>{month_day(when)}</b>{weekday_zh(when)}</span>'
+    metrics = [
+        ('涨停', f"{data['up']} 只", f"首板 {data['up']-data['consecutive']} 只"),
+        ('连板', f"{data['consecutive']} 只", f"最高 {data['high']} 板"),
+        ('炸板', f"{data['broken']} 只", f"炸板率 {data['broken']/(data['up']+data['broken']):.2%}"),
+        ('昨日涨停股', f"{data['yesterday']:+.2f}%", f"{data['sample']} 只涨幅中位数"),
+    ]
+    cells = ''.join(f'<div class="gjd-kpi"><span class="lbl">{label}</span><b>{esc(value)}</b>'
+                    f'<em>{esc(detail)}</em></div>' for label, value, detail in metrics)
+    return ('<section class="section" id="个股复盘">'
+            + section_head('个股复盘', 'trade', [('/stock-review/', '完整复盘 →')], note)
+            + f'<div class="gjd-kpis">{cells}</div>'
+            + f'<p class="sec-desc">龙虎榜单日机构净额 {esc(data["org"])} 只 · '
+              f'<a href="/stock-review/{when:%Y-%m-%d}.html">当日存档</a></p></section>')
+
+
 def render_home(
     shell: Shell,
     posts: list[PostRecord],
     gjd: dict | None = None,
     hyd: dict | None = None,
     hyd_css: str = "",
+    stock: dict | None = None,
 ) -> str:
+    review_link = '<a href="/stock-review/">个股复盘</a>' if stock else ''
     intro = (
         '<section class="intro">'
         f'<img src="{PROFILE_IMAGE}" alt="{AUTHOR} 的头像" width="72" height="72">'
@@ -1098,6 +1119,7 @@ def render_home(
         f'<a href="mailto:{EMAIL}">邮箱</a>'
         '<a href="/index.xml">RSS</a>'
         '<a href="/status/">数据状态</a>'
+        f'{review_link}'
         "</div></div></section>"
     )
     # Wide screens: the daily briefs fill the main column; the other columns
@@ -1114,6 +1136,8 @@ def render_home(
     hyd_html = render_hyd_home(hyd)
     if hyd_html:
         main.append(hyd_html)
+    if stock:
+        main.append(render_stock_home(stock))
     claimed = {column.name for column in COLUMNS}
     others: dict[str, list[PostRecord]] = {}
     for post in posts:
@@ -1423,7 +1447,9 @@ def build_site(root: Path, records: list[PostRecord], daily_dates: list[str] | N
     files: dict[str, str] = {}
 
     hyd = load_hyd_home(root)
-    files["index.html"] = render_home(shell, posts, load_gjd_home(root), hyd, hyd_stylesheet(root))
+    stock_path = root / STOCK_HOME_REL
+    stock = json.loads(stock_path.read_text(encoding='utf-8')) if stock_path.exists() else None
+    files["index.html"] = render_home(shell, posts, load_gjd_home(root), hyd, hyd_stylesheet(root), stock)
     files["404.html"] = render_404(shell)
     files["post/index.html"] = render_archive(shell, posts)
 
@@ -1504,6 +1530,8 @@ def build_site(root: Path, records: list[PostRecord], daily_dates: list[str] | N
     sitemap.append(("/learn/", None))
     sitemap.append(("/gjd/", None))
     sitemap.append(("/hyd/", None))
+    if stock:
+        sitemap.append(("/stock-review/", datetime.strptime(stock['day'], '%Y-%m-%d').replace(tzinfo=TZ)))
     sitemap.append(("/categories/", newest))
     sitemap.extend((f"/categories/{urlize(name)}/", ps[0].when) for name, ps in categories)
     if tags:
