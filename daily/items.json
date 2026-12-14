@@ -1,5 +1,54 @@
 [
   {
+    "id": "agent-app-2026-12-14-anemll-forge-local-agent",
+    "date": "2026-12-14",
+    "seq": 1,
+    "source_brief": "agent-app",
+    "title": "Anemll Forge v0.1.3 让 iPhone 在本机运行 Qwen4-35B-A3B，并加入完全在本机执行的 Local Agent Mode",
+    "summary": "Anemll Forge v0.1.3 让 iPhone 在本机运行 Qwen4-35B-A3B，并加入完全在本机执行的 Local Agent Mode",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "在 iPhone 上做多步工具调用，主要开销之一是每一轮都重新 prefill 系统提示。可以借鉴的做法是让系统提示和工具定义逐字节保持一致，把时间、电量这类会变的信息放到后面的消息里，再把前缀状态缓存下来复用。另外，调用快捷指令、打开链接这类对外动作，在执行前让用户在界面里逐次确认，适合作为端侧语音助手执行动作时的默认安全设计。上线前仍应在目标机型上自己测内存、发热和长时间运行的稳定性。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "iOS",
+      "个人 Agent"
+    ],
+    "types": [
+      "产品发布",
+      "开源"
+    ],
+    "tags": [
+      "端侧 Agent",
+      "iOS",
+      "Qwen4",
+      "ANE/Metal"
+    ],
+    "source": {
+      "name": "ANEMLL",
+      "handle": "@anemll",
+      "identity": "@anemll，开源项目 ANEMLL（Advanced Neural Engine Machine Learning Library）的官方账号"
+    },
+    "links": [
+      {
+        "label": "X：v0.1.3 上线 TestFlight",
+        "url": "https://x.com/anemll/status/2132075097968287914"
+      },
+      {
+        "label": "X：Local Agent Mode 细节",
+        "url": "https://x.com/anemll/status/2131834758720360671"
+      },
+      {
+        "label": "GitHub：anemll-forge（qwen4-35B 分支）",
+        "url": "https://github.com/Anemll/anemll-forge/tree/qwen4-35B"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-14/",
+    "posted_at": "2026-12-13"
+  },
+  {
     "id": "lumi-2026-12-14-amphionlive-iphone",
     "date": "2026-12-14",
     "seq": 1,
@@ -53,6 +102,58 @@
     "posted_at": "2026-12-13"
   },
   {
+    "id": "agent-app-2026-12-14-apple-foundation-models-siri",
+    "date": "2026-12-14",
+    "seq": 2,
+    "source_brief": "agent-app",
+    "title": "Apple 12 月开发者通讯附带新文档：说明如何判断设备上的 Foundation Models 型号，以及接入 Siri AI 工具 intent 后 App Shortcuts 在 Siri 中不可用",
+    "summary": "Apple 12 月开发者通讯附带新文档：说明如何判断设备上的 Foundation Models 型号，以及接入 Siri AI 工具 intent 后 App Shortcuts 在 Siri 中不可用",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "端侧模型的参数量和上下文长度随机型不同（3B 对 20B），云端模型还有按人计算的配额。iOS 语音助手最好在运行时读取 variant 判断可用模型，并准备降级路径：Core Advanced、Core、PCC，再到自带的本地模型。如果要把 App 功能交给 Siri AI，就要按「工具 intent 取代 App Shortcuts 在 Siri 中的入口」来重新设计 App Intents，同时保留 App Shortcuts 供 Spotlight 和操作按钮使用。"
+    },
+    "relevance": 4,
+    "domains": [
+      "苹果生态",
+      "iOS",
+      "端侧"
+    ],
+    "types": [
+      "技术解读"
+    ],
+    "tags": [
+      "Apple Foundation Models",
+      "Siri AI",
+      "App Intents",
+      "开发者文档"
+    ],
+    "source": {
+      "name": "Apple Developer",
+      "handle": "",
+      "identity": "Apple Developer，「Hello Developer: December 2026」通讯及其链接的新文档；PPC Land（转述）"
+    },
+    "links": [
+      {
+        "label": "Apple Developer：Hello Developer: December 2026",
+        "url": "https://developer.apple.com/news/?id=z7a901rb"
+      },
+      {
+        "label": "文档：Detecting available Apple Foundation Models",
+        "url": "https://developer.apple.com/documentation/foundationmodels/detecting-available-apple-foundation-models"
+      },
+      {
+        "label": "文档：Bringing custom actions and content to Siri",
+        "url": "https://developer.apple.com/documentation/appintents/bringing-custom-actions-and-content-to-siri"
+      },
+      {
+        "label": "转述：PPC Land",
+        "url": "https://ppc.land/apps-that-add-siri-ai-tools-lose-their-app-shortcuts-in-siri-apple-says/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-14/",
+    "posted_at": "2026-12-08"
+  },
+  {
     "id": "lumi-2026-12-14-voxt-streaming-asr",
     "date": "2026-12-14",
     "seq": 2,
@@ -96,6 +197,51 @@
     "posted_at": "2026-12-14"
   },
   {
+    "id": "agent-app-2026-12-14-ml-kit-decisions",
+    "date": "2026-12-14",
+    "seq": 3,
+    "source_brief": "agent-app",
+    "title": "Google 推出端侧结构化决策：Android 上是 ML Kit Decisions API（Alpha），iOS 等平台可用 MediaPipe Decision Maker，一次前向就能给出是/否、选项或评分",
+    "summary": "Google 推出端侧结构化决策：Android 上是 ML Kit Decisions API（Alpha），iOS 等平台可用 MediaPipe Decision Maker，一次前向就能给出是/否、选项或评分",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "语音助手里有不少环节只需要一个判断，比如这句话要不要交给云端、该路由到哪个 App 内功能、当前输入是否完整。这类环节可以交给一次前向的决策模型，不必让 LLM 生成文本，从而降低首响延迟和耗电。iOS 上可以试用 MediaPipe Decision Maker 配合小模型做本地路由，并利用返回的置信度决定何时升级到更大的模型或云端。"
+    },
+    "relevance": 4,
+    "domains": [
+      "端侧",
+      "大模型",
+      "Agent 架构"
+    ],
+    "types": [
+      "产品发布",
+      "技术解读"
+    ],
+    "tags": [
+      "端侧推理",
+      "Gemini Nano",
+      "MediaPipe",
+      "意图路由"
+    ],
+    "source": {
+      "name": "Google",
+      "handle": "",
+      "identity": "Google，Android Developers Blog（David Chou 撰文）与 Google Developers Blog（Google AI Edge 团队）"
+    },
+    "links": [
+      {
+        "label": "Android Developers Blog：ML Kit Decisions API",
+        "url": "https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api"
+      },
+      {
+        "label": "Google Developers Blog：AI Edge Gallery 端侧决策",
+        "url": "https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-14/",
+    "posted_at": "2026-12-08"
+  },
+  {
     "id": "lumi-2026-12-14-speech-condenser",
     "date": "2026-12-14",
     "seq": 3,
@@ -132,6 +278,182 @@
     ],
     "archive_url": "/post/lumi-2026-12-14/",
     "posted_at": "2026-12-14"
+  },
+  {
+    "id": "agent-app-2026-12-14-transcribepsy2",
+    "date": "2026-12-14",
+    "seq": 4,
+    "source_brief": "agent-app",
+    "title": "Tether 的 QVAC 发布第二代端侧语音识别模型 TranscribePsy2，支持 25 种欧洲语言，并提供可在手机上运行的 GGUF 版本",
+    "summary": "Tether 的 QVAC 发布第二代端侧语音识别模型 TranscribePsy2，支持 25 种欧洲语言，并提供可在手机上运行的 GGUF 版本",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "在较旧的 iPhone 上也能以远超实时的速度离线转写，适合语音备忘、会议记录这类场景。但它不支持流式，也不支持中文，所以不能直接作为中文实时语音助手的前端。实时语音助手可以考虑两段式：说话过程中用流式小模型出字幕，说完后再用高精度模型做一次整段校正。"
+    },
+    "relevance": 4,
+    "domains": [
+      "语音识别 ASR",
+      "端侧",
+      "开源"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "端侧 ASR",
+      "语音识别",
+      "GGUF",
+      "开源模型"
+    ],
+    "source": {
+      "name": "QVAC",
+      "handle": "",
+      "identity": "QVAC（Tether AI Research），官方博客与 Hugging Face"
+    },
+    "links": [
+      {
+        "label": "QVAC 博客：TranscribePsy2",
+        "url": "https://qvac.tether.io/blog/on-device-speech-recognition-transcribepsy2"
+      },
+      {
+        "label": "Hugging Face 博客",
+        "url": "https://huggingface.co/blog/qvac/transcribepsy2"
+      },
+      {
+        "label": "Hugging Face：GGUF",
+        "url": "https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-14/",
+    "posted_at": "2026-12-10"
+  },
+  {
+    "id": "agent-app-2026-12-14-kanana-2-o",
+    "date": "2026-12-14",
+    "seq": 5,
+    "source_brief": "agent-app",
+    "title": "Kakao 开源面向端侧的全模态小模型 Kanana-2-o-1.3b，能同时理解文本、图像和语音，并支持流式听写、翻译和工具调用",
+    "summary": "Kakao 开源面向端侧的全模态小模型 Kanana-2-o-1.3b，能同时理解文本、图像和语音，并支持流式听写、翻译和工具调用",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "一个约 1.5B、四位量化后约 1.2 GB 的模型，就能同时处理看图并用语音提问、流式字幕和语音触发的工具调用，可以作为端侧语音助手把感知和理解放进同一个模型的参考。要注意它目前只输出文本、只支持韩语和英语，而且缺少手机端性能数据，选型前需要自己在 iPhone 上实测。"
+    },
+    "relevance": 4,
+    "domains": [
+      "端侧",
+      "多模态",
+      "开源"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "端侧小模型",
+      "全模态",
+      "流式 ASR",
+      "工具调用"
+    ],
+    "source": {
+      "name": "Kakao",
+      "handle": "",
+      "identity": "Kakao，Kakao Tech 博客（韩文）与 Hugging Face 模型卡"
+    },
+    "links": [
+      {
+        "label": "Hugging Face：kakaocorp/kanana-2-o-1.3b",
+        "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b"
+      },
+      {
+        "label": "Kakao Tech 博客（韩文）",
+        "url": "https://tech.kakao.com/posts/853"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-14/",
+    "posted_at": "2026-12-11"
+  },
+  {
+    "id": "agent-app-2026-12-14-gpt-6-3-astra",
+    "date": "2026-12-14",
+    "seq": 6,
+    "source_brief": "agent-app",
+    "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra，首次能直接理解音频和视频中的动作与声音",
+    "summary": "OpenAI 发布旗舰模型 GPT-6.3 Astra，首次能直接理解音频和视频中的动作与声音",
+    "insight": {
+      "heading": "对大模型与语音 Agent 的启发",
+      "body": "这是云端旗舰模型，不是端侧发布。但它能直接理解音频里的语气、重叠说话和打断时机，说明语音交互的评测正在从「转写成文字再理解」走向直接分析声音本身。做手机语音助手时，可以把打断时机、说话人重叠这类情况纳入自己的评测集；如果将来需要云端兜底，这类音频理解能力值得关注。"
+    },
+    "relevance": 3,
+    "domains": [
+      "大模型",
+      "语音 Agent"
+    ],
+    "types": [
+      "模型发布"
+    ],
+    "tags": [
+      "大模型",
+      "OpenAI",
+      "音频理解",
+      "Agent"
+    ],
+    "source": {
+      "name": "OpenAI",
+      "handle": "",
+      "identity": "OpenAI 官方发布页；ChatGPT Learn 更新说明"
+    },
+    "links": [
+      {
+        "label": "OpenAI：Introducing GPT-6.3 Astra",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      },
+      {
+        "label": "ChatGPT Learn：GPT-6.3 Astra",
+        "url": "https://learn.chatgpt.com/docs/whats-new/gpt-63-astra"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-14/",
+    "posted_at": "2026-12-11"
+  },
+  {
+    "id": "agent-app-2026-12-14-gemini-live-redesign",
+    "date": "2026-12-14",
+    "seq": 7,
+    "source_brief": "agent-app",
+    "title": "Gemini Live 改版：语音对话进行中可以直接打字提问，Android 和 iOS 都在推送",
+    "summary": "Gemini Live 改版：语音对话进行中可以直接打字提问，Android 和 iOS 都在推送",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "语音和文字在同一个会话里随时切换，是主流语音助手的交互方向：拼写、数字、代码这类说不清楚的内容可以改用打字，同时保留语音会话的连续性。做手机端侧语音助手时，可以考虑让语音会话保持打开，允许中途插入文字输入，并支持用户随时打断朗读。"
+    },
+    "relevance": 3,
+    "domains": [
+      "语音 Agent",
+      "个人 Agent"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "Gemini Live",
+      "语音助手",
+      "交互设计",
+      "移动端"
+    ],
+    "source": {
+      "name": "9to5Google",
+      "handle": "",
+      "identity": "9to5Google（Abner Li 撰文），Google 新闻网站"
+    },
+    "links": [
+      {
+        "label": "9to5Google：Gemini Live redesign",
+        "url": "https://9to5google.com/2026/12/12/gemini-live-redesign-type-talk/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-14/",
+    "posted_at": "2026-12-12"
   },
   {
     "id": "lumi-2026-12-13-sglang-omni-false-barge-in",

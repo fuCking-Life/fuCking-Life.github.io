@@ -15,6 +15,13 @@
       <description>&lt;p&gt;社区把 AmphionLive-1.0 1.7B 全双工模型移植到 iPhone：在 iPhone Air（12 GB）上飞行模式下完整运行，占用 5.0–5.3 GB 内存，但被打断后要 1.5–2.4 秒才停下，连续说话约 40 秒后会因发热降频&lt;/p&gt;</description>
     </item>
     <item>
+      <title>每日 AI 与移动端智能体简报（2026-12-14）</title>
+      <link>https://fuCking-Life.github.io/post/agent-app-2026-12-14/</link>
+      <pubDate>Mon, 14 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/agent-app-2026-12-14/</guid>
+      <description>&lt;p&gt;Anemll Forge v0.1.3 让 iPhone 在本机运行 Qwen4-35B-A3B，并加入完全在本机执行的 Local Agent Mode&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>Luna 全双工语音日报（2026-12-13）</title>
       <link>https://fuCking-Life.github.io/post/lumi-2026-12-13/</link>
       <pubDate>Sun, 13 Dec 2026 08:00:00 +0800</pubDate>
