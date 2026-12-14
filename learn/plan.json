@@ -1,7 +1,7 @@
 {
  "title": "Agent 学习冲刺",
- "subtitle": "跟着别人的项目和经验学 agent：learn-claude-code → TradingAgents → Claude Code → DeepSeek Harness / Hermes → Codex → 一线团队经验 → 上下文工程 → 评估与错误分析 → 评估闭环与自动优化 → 工具接口 → 安全与约束 → 可观测与持久执行 → 训练入门和框架对比",
- "hours": "每天约 3 小时；每周日是复盘 + 补课日",
+ "subtitle": "Agent 系统学习：用开源项目读懂机制，闭卷解释，再用陌生案例检验判断",
+ "hours": "第 4 周起周一至周六每天 90 分钟，周日 30 分钟，包含复习与随堂题",
  "start": "2026-11-23",
  "end": "2027-03-07",
  "note": "计划可以往后加周：在 weeks 末尾追加，页面会自动显示。",
@@ -1062,175 +1062,268 @@
   {
    "n": 4,
    "title": "第 4 周",
-   "theme": "TradingAgents 拆解",
+   "theme": "完成与评估",
    "days": [
     {
      "date": "2026-12-14",
-     "label": "读 TradingAgents 的 trace",
-     "goal": "拆解流程第 3 步：读 trace",
+     "label": "从 s17 读懂完成证据",
+     "goal": "看 s17 的修改断言案例，区分通过记录和原始目标",
      "tasks": [
       {
-       "id": "20261214-1",
-       "text": "打开 full_states_log_*.json，逐个节点看 state 怎么变",
-       "min": 70
-      },
-      {
-       "id": "20261214-2",
-       "text": "标出：哪里信息丢了、哪里浪费了 token",
-       "min": 40
-      },
-      {
-       "id": "20261214-3",
-       "text": "统计一次运行的模型调用次数和成本",
-       "min": 30
-      },
-      {
-       "id": "20261214-4",
-       "text": "写当天笔记",
+       "id": "20261214-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20261214-k2",
+       "text": "先预测行为，再读learn-claude-code s17 · evaluate_after_turn。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s17 · evaluate_after_turn",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s17_goal_loop/code.py#L360"
+        }
+       ]
+      },
+      {
+       "id": "20261214-k3",
+       "text": "回看 s17 改断言的记录。先预测裁判能看到什么，再找无法由日志独自确认的事实。",
+       "min": 20
+      },
+      {
+       "id": "20261214-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“验收条件也能被执行者改动时，哪类证据仍可信”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20261214-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2026-12-15",
-     "label": "记忆闭环",
-     "goal": "memory/settlement.py + 对照记忆分层",
+     "label": "TradingAgents 的延迟反馈",
+     "goal": "读 settlement 和 reflection，画出谁在何时得到外部反馈",
      "tasks": [
       {
-       "id": "20261215-1",
-       "text": "读 settlement.py：决策什么时候结算、怎么算 alpha",
-       "min": 50,
+       "id": "20261215-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20261215-k2",
+       "text": "先预测行为，再读TradingAgents · settle_pending 与 TradingAgents · reflect_on_final_decision。",
+       "min": 30,
        "links": [
         {
-         "label": "settlement.py",
-         "url": "https://github.com/TauricResearch/TradingAgents/blob/v0.7.1/tradingagents/memory/settlement.py"
+         "label": "TradingAgents · settle_pending",
+         "url": "https://github.com/TauricResearch/TradingAgents/blob/c4544913a14ed3df5f1ed7b9e8483270ce20682a/tradingagents/memory/settlement.py#L136"
+        },
+        {
+         "label": "TradingAgents · reflect_on_final_decision",
+         "url": "https://github.com/TauricResearch/TradingAgents/blob/c4544913a14ed3df5f1ed7b9e8483270ce20682a/tradingagents/memory/reflection.py#L36"
         }
        ]
       },
       {
-       "id": "20261215-2",
-       "text": "理解 as_of：回测时为什么不能看到未来",
-       "min": 30
-      },
-      {
-       "id": "20261215-3",
-       "text": "对照 Anthropic 记忆分层：它属于哪一层？缺什么？",
-       "min": 40
-      },
-      {
-       "id": "20261215-4",
-       "text": "写当天笔记",
+       "id": "20261215-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20261215-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“验收条件也能被执行者改动时，哪类证据仍可信”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20261215-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2026-12-16",
-     "label": "破坏实验 1",
-     "goal": "删角色、改辩论轮数",
+     "label": "结果与轨迹",
+     "goal": "终点相同但中途多做了一件事，应该怎样评分？",
      "tasks": [
       {
-       "id": "20261216-1",
-       "text": "删掉一个分析师，对比决策和成本",
-       "min": 60
+       "id": "20261216-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
       },
       {
-       "id": "20261216-2",
-       "text": "辩论 1 轮 vs 3 轮，对比结果和调用次数",
-       "min": 60
+       "id": "20261216-k2",
+       "text": "先预测行为，再读learn-claude-code s17 · transcript_text。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s17 · transcript_text",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s17_goal_loop/code.py#L154"
+        }
+       ]
       },
       {
-       "id": "20261216-3",
-       "text": "把结论写进笔记",
-       "min": 30
+       "id": "20261216-k3",
+       "text": "同一任务给出正确结果但多调用了工具。对照已有记录，说明何时结果正确仍不可接受。",
+       "min": 20
+      },
+      {
+       "id": "20261216-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“验收条件也能被执行者改动时，哪类证据仍可信”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20261216-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2026-12-17",
-     "label": "破坏实验 2",
-     "goal": "固定节点 vs 自主 agent",
+     "label": "打分器与误判",
+     "goal": "给人工、规则和模型各举一个误判例子",
      "tasks": [
       {
-       "id": "20261217-1",
-       "text": "把一个固定节点换成能自主循环的 agent，对比可控性",
-       "min": 70
-      },
-      {
-       "id": "20261217-2",
-       "text": "把辩论改成“达成共识就停”，看收敛速度",
-       "min": 50
-      },
-      {
-       "id": "20261217-3",
-       "text": "写当天笔记",
+       "id": "20261217-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20261217-k2",
+       "text": "先预测行为，再读learn-claude-code s16 · verify 与 learn-claude-code s17 · evaluate。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s16 · verify",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s16_workflow_runtime/code.py#L707"
+        },
+        {
+         "label": "learn-claude-code s17 · evaluate",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s17_goal_loop/code.py#L231"
+        }
+       ]
+      },
+      {
+       "id": "20261217-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20261217-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“验收条件也能被执行者改动时，哪类证据仍可信”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20261217-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2026-12-18",
-     "label": "写修改意见",
-     "goal": "拆解流程第 6–7 步",
+     "label": "区分偶然成功和稳定成功",
+     "goal": "用同一组假想结果解释多试几次能成功与每次都成功的差别",
      "tasks": [
       {
-       "id": "20261218-1",
-       "text": "写 3 条设计层修改意见，至少 1 条用上 2026 年的新思路",
-       "min": 50
+       "id": "20261218-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
       },
       {
-       "id": "20261218-2",
-       "text": "让 AI 按意见实现",
-       "min": 50
+       "id": "20261218-k2",
+       "text": "先预测行为，再读learn-claude-code s17 · status。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s17 · status",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s17_goal_loop/code.py#L335"
+        }
+       ]
       },
       {
-       "id": "20261218-3",
-       "text": "用固定用例对比修改前后的结果和轨迹",
-       "min": 50
+       "id": "20261218-k3",
+       "text": "纸上比较四次里一次成功与四次都成功，问清用户有没有四次尝试机会。",
+       "min": 20
+      },
+      {
+       "id": "20261218-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“验收条件也能被执行者改动时，哪类证据仍可信”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20261218-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2026-12-19",
-     "label": "TradingAgents 拆解文章",
-     "goal": "阶段 1 产出",
+     "label": "迁移判断：完成与评估",
+     "goal": "助手说已订好会议室，日历却没有事件。还缺哪条证据，谁能提供？",
      "tasks": [
       {
-       "id": "20261219-1",
-       "text": "写《TradingAgents 设计拆解》：架构图 + 设计决策 + 3 条改进",
-       "min": 100
+       "id": "20261219-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
       },
       {
-       "id": "20261219-2",
-       "text": "整理发到 blog 学习笔记栏目",
-       "min": 30
+       "id": "20261219-k2",
+       "text": "先独立回答上方情境，再对照TradingAgents · fetch_returns 与 learn-claude-code s17 · evaluate_after_turn。",
+       "min": 30,
+       "links": [
+        {
+         "label": "TradingAgents · fetch_returns",
+         "url": "https://github.com/TauricResearch/TradingAgents/blob/c4544913a14ed3df5f1ed7b9e8483270ce20682a/tradingagents/memory/settlement.py#L60"
+        },
+        {
+         "label": "learn-claude-code s17 · evaluate_after_turn",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s17_goal_loop/code.py#L360"
+        }
+       ]
+      },
+      {
+       "id": "20261219-k3",
+       "text": "对比本周另一实现，写出只改一处的意见、代价和验证办法。",
+       "min": 20
+      },
+      {
+       "id": "20261219-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“验收条件也能被执行者改动时，哪类证据仍可信”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20261219-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2026-12-20",
-     "label": "第 4 周复盘",
-     "goal": "复盘 + 补课日：没做完的任务在今天补上",
+     "label": "第 4 周轻复盘",
+     "goal": "复盘本周的一个判断：验收条件也能被执行者改动时，哪类证据仍可信",
      "tasks": [
       {
-       "id": "20261220-1",
-       "text": "补完本周没做完的任务",
-       "min": 60
+       "id": "20261220-k1",
+       "text": "先做一项到期的延迟题；没有到期项就选一条旧误解闭卷复述。",
+       "min": 15
       },
       {
-       "id": "20261220-2",
-       "text": "把本周笔记汇总成一篇周记，挑一篇整理发到 blog",
-       "min": 40
-      },
-      {
-       "id": "20261220-3",
-       "text": "review 清单：补本周见过的例子（TradingAgents 涉及的所有旋钮）",
-       "min": 20
-      },
-      {
-       "id": "20261220-4",
-       "text": "看一眼下周计划，有疑问就记下来",
-       "min": 10
+       "id": "20261220-k2",
+       "text": "选至多两个本周关键判断，核对首答与下次日期；不重复建卡。",
+       "min": 15,
+       "links": [
+        {
+         "label": "review 清单",
+         "url": "https://github.com/fuCking-Life/agent-learning/blob/main/checklist/agent-design-review.md"
+        }
+       ]
       }
      ]
     }
@@ -1239,212 +1332,260 @@
   {
    "n": 5,
    "title": "第 5 周",
-   "theme": "Claude Code：成熟的 harness 长什么样",
+   "theme": "工具契约",
    "days": [
     {
      "date": "2026-12-21",
-     "label": "读自己的会话 trace",
-     "goal": "~/.claude/projects/ 下的 .jsonl",
+     "label": "工具粒度",
+     "goal": "把查找与执行拆开或合并，各有什么代价？",
      "tasks": [
       {
-       "id": "20261221-1",
-       "text": "挑一次真实会话，理出工具调用顺序",
-       "min": 60
-      },
-      {
-       "id": "20261221-2",
-       "text": "找出它什么时候派子 agent、什么时候压缩上下文",
-       "min": 40
-      },
-      {
-       "id": "20261221-3",
-       "text": "对照 learn-claude-code：哪些机制你认得出来？",
-       "min": 40
-      },
-      {
-       "id": "20261221-4",
-       "text": "写当天笔记",
+       "id": "20261221-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20261221-k2",
+       "text": "先预测行为，再读learn-claude-code s02 · run_read。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s02 · run_read",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s02_tool_use/code.py#L88"
+        }
+       ]
+      },
+      {
+       "id": "20261221-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20261221-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“超时后重试会不会产生两份结果”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20261221-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2026-12-22",
-     "label": "工具与上下文",
-     "goal": "对照 s02 / s06 / s08",
+     "label": "参数与返回值",
+     "goal": "区分成功、空结果、无法判断三种返回",
      "tasks": [
       {
-       "id": "20261222-1",
-       "text": "为什么读、改、搜要拆成不同工具？编辑为什么用字符串替换？",
-       "min": 50
-      },
-      {
-       "id": "20261222-2",
-       "text": "工具按需搜索和加载是怎么做的？",
-       "min": 40
-      },
-      {
-       "id": "20261222-3",
-       "text": "和你在 s08 做的压缩对比，写下差异",
-       "min": 40
-      },
-      {
-       "id": "20261222-4",
-       "text": "写当天笔记",
+       "id": "20261222-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20261222-k2",
+       "text": "先预测行为，再读learn-claude-code s14 · call_tool。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s14 · call_tool",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s14_mcp_plugin/code.py#L190"
+        }
+       ]
+      },
+      {
+       "id": "20261222-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20261222-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“超时后重试会不会产生两份结果”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20261222-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2026-12-23",
-     "label": "权限与 hooks",
-     "goal": "安全边界",
+     "label": "结构化输出的局限",
+     "goal": "给出一个格式完全正确但业务上无效的调用",
      "tasks": [
       {
-       "id": "20261223-1",
-       "text": "读权限模式和 hooks 的官方文档",
-       "min": 40
-      },
-      {
-       "id": "20261223-2",
-       "text": "写一个 hook：拦截危险命令",
-       "min": 60
-      },
-      {
-       "id": "20261223-3",
-       "text": "故意触发一次，看它是否被拦住",
-       "min": 30
-      },
-      {
-       "id": "20261223-4",
-       "text": "写当天笔记",
+       "id": "20261223-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20261223-k2",
+       "text": "先预测行为，再读learn-claude-code s16 · validate。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s16 · validate",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s16_workflow_runtime/code.py#L164"
+        }
+       ]
+      },
+      {
+       "id": "20261223-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20261223-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“超时后重试会不会产生两份结果”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20261223-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2026-12-24",
-     "label": "写一个 skill",
-     "goal": "按 Agent Skills 标准",
+     "label": "超时与重复副作用",
+     "goal": "画出请求丢失和回执丢失两条路径",
      "tasks": [
       {
-       "id": "20261224-1",
-       "text": "挑工作里一个重复流程",
+       "id": "20261224-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
       },
       {
-       "id": "20261224-2",
-       "text": "按 Agent Skills 标准写成 skill",
-       "min": 70
+       "id": "20261224-k2",
+       "text": "先预测行为，再读claw0 s08 · ack。",
+       "min": 30,
+       "links": [
+        {
+         "label": "claw0 s08 · ack",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s08_delivery.py#L220"
+        }
+       ]
       },
       {
-       "id": "20261224-3",
-       "text": "在 Claude Code 里跑通，再想想它能不能在别的 agent 里用",
-       "min": 40
-      },
-      {
-       "id": "20261224-4",
-       "text": "写当天笔记",
+       "id": "20261224-k3",
+       "text": "只改回执抵达时间，画出发送、落地和确认的顺序，标出调用方看不见的状态。",
        "min": 20
+      },
+      {
+       "id": "20261224-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“超时后重试会不会产生两份结果”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20261224-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2026-12-25",
-     "label": "写一个 MCP server",
-     "goal": "按 2026-07-28 新规范，用 Python SDK v2 接入一个只读数据源",
+     "label": "函数与 MCP 的边界",
+     "goal": "比较同一能力做本地函数与远程工具的权限、错误和成本",
      "tasks": [
       {
-       "id": "20261225-1",
-       "text": "先读 MCP 2026-07-28 规范的更新说明：无状态、input_required（MRTR）、哪些功能废弃了。网上 2025 年的教程大多过时",
+       "id": "20261225-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20261225-k2",
+       "text": "先预测行为，再读learn-claude-code s14 · assemble_tool_pool 与 learn-claude-code s02 · agent_loop。",
        "min": 30,
        "links": [
         {
-         "label": "规范更新说明",
-         "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/changelog.mdx"
-        }
-       ]
-      },
-      {
-       "id": "20261225-2",
-       "text": "设计工具：粒度、描述、返回多大；让 AI 用 v2 SDK 写一个 server（2 个工具 + 1 个 resource），接进 Claude Code",
-       "min": 70,
-       "links": [
-        {
-         "label": "Python SDK",
-         "url": "https://github.com/modelcontextprotocol/python-sdk"
+         "label": "learn-claude-code s14 · assemble_tool_pool",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s14_mcp_plugin/code.py#L328"
         },
         {
-         "label": "构建 server 教程",
-         "url": "https://modelcontextprotocol.io/docs/develop/build-server"
+         "label": "learn-claude-code s02 · agent_loop",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s02_tool_use/code.py#L163"
         }
        ]
       },
       {
-       "id": "20261225-3",
-       "text": "故意把一个工具描述写得和 Claude Code 自带工具相似，看它选哪个；用 Inspector 看原始 JSON 消息",
-       "min": 40,
-       "links": [
-        {
-         "label": "MCP Inspector",
-         "url": "https://github.com/modelcontextprotocol/inspector"
-        }
-       ]
-      },
-      {
-       "id": "20261225-4",
-       "text": "写当天笔记",
+       "id": "20261225-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20261225-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“超时后重试会不会产生两份结果”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20261225-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2026-12-26",
-     "label": "Agent SDK",
-     "goal": "把 Claude Code 的 harness 当库来用",
+     "label": "迁移判断：工具契约",
+     "goal": "创建工单超时，怎样判断能不能重试？",
      "tasks": [
       {
-       "id": "20261226-1",
-       "text": "用 Claude Agent SDK 做 s01 的同一个任务（ANTHROPIC_BASE_URL 指向 DeepSeek），对比轮数和 token",
-       "min": 70,
+       "id": "20261226-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20261226-k2",
+       "text": "先独立回答上方情境，再对照claw0 s08 · _recovery_scan。",
+       "min": 30,
        "links": [
         {
-         "label": "Claude Agent SDK",
-         "url": "https://github.com/anthropics/claude-agent-sdk-python"
+         "label": "claw0 s08 · _recovery_scan",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s08_delivery.py#L367"
         }
        ]
       },
       {
-       "id": "20261226-2",
-       "text": "用 can_use_tool 拒绝一个工具，再用 PreToolUse hook 拦截一次，读会话记录里两种拒绝分别怎么呈现给模型",
-       "min": 50
+       "id": "20261226-k3",
+       "text": "对比本周另一实现，写出只改一处的意见、代价和验证办法。",
+       "min": 20
       },
       {
-       "id": "20261226-3",
-       "text": "写当天笔记",
-       "min": 20
+       "id": "20261226-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“超时后重试会不会产生两份结果”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20261226-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2026-12-27",
-     "label": "第 5 周复盘",
-     "goal": "复盘 + 《Claude Code 设计拆解》",
+     "label": "第 5 周轻复盘",
+     "goal": "复盘本周的一个判断：超时后重试会不会产生两份结果",
      "tasks": [
       {
-       "id": "20261227-1",
-       "text": "补完本周没做完的任务",
-       "min": 50
+       "id": "20261227-k1",
+       "text": "先做一项到期的延迟题；没有到期项就选一条旧误解闭卷复述。",
+       "min": 15
       },
       {
-       "id": "20261227-2",
-       "text": "写《Claude Code 设计拆解》",
-       "min": 70
-      },
-      {
-       "id": "20261227-3",
-       "text": "review 清单：补本周见过的例子",
-       "min": 20
+       "id": "20261227-k2",
+       "text": "双周复盘：看实际满 7 天的陌生题和深挖耗时，只决定一项保留或缩减。",
+       "min": 15,
+       "links": [
+        {
+         "label": "review 清单",
+         "url": "https://github.com/fuCking-Life/agent-learning/blob/main/checklist/agent-design-review.md"
+        }
+       ]
       }
      ]
     }
@@ -1453,310 +1594,272 @@
   {
    "n": 6,
    "title": "第 6 周",
-   "theme": "DeepSeek Harness 与常驻 agent",
+   "theme": "上下文与推理成本",
    "days": [
     {
      "date": "2026-12-28",
-     "label": "dsh：插件树",
-     "goal": "连 loop 都是插件：每个零件挂在哪",
+     "label": "模型实际看到什么",
+     "goal": "按一份历史记录还原某轮模型可见的输入",
      "tasks": [
       {
-       "id": "20261228-1",
-       "text": "用 npx @deepseek-ai/dsh web 跑起来，在设置里填 DeepSeek key；注意它还是预发布版本，会有破坏性变更",
-       "min": 40,
-       "links": [
-        {
-         "label": "模型配置说明",
-         "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/providers.zh.md"
-        }
-       ]
+       "id": "20261228-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
       },
       {
-       "id": "20261228-2",
-       "text": "读架构文档和 Cordis 入门：服务、inject、可撤销的注册",
-       "min": 50,
+       "id": "20261228-k2",
+       "text": "先预测行为，再读learn-claude-code s15 · call_llm 与 Transformers · LlamaDecoderLayer。",
+       "min": 30,
        "links": [
         {
-         "label": "架构",
-         "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.zh.md"
+         "label": "learn-claude-code s15 · call_llm",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s15_integrated_harness/code.py#L3142"
         },
         {
-         "label": "Cordis 入门",
-         "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cordis-primer.zh.md"
+         "label": "Transformers · LlamaDecoderLayer",
+         "url": "https://github.com/huggingface/transformers/blob/v4.53.0/src/transformers/models/llama/modeling_llama.py#L263"
         }
        ]
       },
       {
-       "id": "20261228-3",
-       "text": "用 --dump-config 看整棵插件树，用 headless --json 跑一个任务读事件流，画出 loop、工具、模型各挂在哪",
-       "min": 50,
-       "links": [
-        {
-         "label": "CLI 说明",
-         "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cli-help.zh.md"
-        }
-       ]
-      },
-      {
-       "id": "20261228-4",
-       "text": "写当天笔记",
+       "id": "20261228-k3",
+       "text": "可选下钻 15 分钟：在解码层中只追输入、注意力和输出，判断删去历史会改变什么。",
        "min": 20
+      },
+      {
+       "id": "20261228-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“哪些输入变化会让公共前缀变短”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20261228-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2026-12-29",
-     "label": "dsh：工具流水线与沙箱",
-     "goal": "一旦拒绝，后面谁也不能放行",
+     "label": "前缀缓存与成本",
+     "goal": "回看 s14，分清修改前缀和追加消息",
      "tasks": [
       {
-       "id": "20261229-1",
-       "text": "读工具执行流水线：pre-execute → 单调 guard → execute → post-execute，对照 s03 权限、s04 hooks",
-       "min": 40,
-       "links": [
-        {
-         "label": "工具流水线",
-         "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/tool-execution-pipeline.zh.md"
-        }
-       ]
+       "id": "20261229-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
       },
       {
-       "id": "20261229-2",
-       "text": "照 cookbook 的权限门禁例子，让 AI 写一个拦截 rm 的插件，诱导模型删文件，读事件流",
-       "min": 60,
+       "id": "20261229-k2",
+       "text": "先预测行为，再读Transformers · LlamaAttention 与 vLLM · get_computed_blocks。",
+       "min": 30,
        "links": [
         {
-         "label": "扩展 cookbook",
-         "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.zh.md"
-        }
-       ]
-      },
-      {
-       "id": "20261229-3",
-       "text": "沙箱两档对比：workspace-write 下让它往工作区外写文件，再换 danger-full-access 跑同一个任务",
-       "min": 40,
-       "links": [
-        {
-         "label": "沙箱",
-         "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/sandbox.zh.md"
+         "label": "Transformers · LlamaAttention",
+         "url": "https://github.com/huggingface/transformers/blob/v4.53.0/src/transformers/models/llama/modeling_llama.py#L193"
         },
         {
-         "label": "权限预设",
-         "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/permission-presets.zh.md"
+         "label": "vLLM · get_computed_blocks",
+         "url": "https://github.com/vllm-project/vllm/blob/v0.10.0/vllm/v1/core/kv_cache_manager.py#L144"
         }
        ]
       },
       {
-       "id": "20261229-4",
-       "text": "写当天笔记",
+       "id": "20261229-k3",
+       "text": "可选下钻 15 分钟：区分单次生成复用 KV 与跨请求复用前缀。回看 s14 加工具的记录，不把某次命中率当通则。",
        "min": 20
+      },
+      {
+       "id": "20261229-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“哪些输入变化会让公共前缀变短”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20261229-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2026-12-30",
-     "label": "dsh：PTC 与自我修改",
-     "goal": "模型写程序批量调工具；agent 能不能改自己",
+     "label": "工具按需加载",
+     "goal": "比较少量常用工具与大量冷门工具的加载方式",
      "tasks": [
       {
-       "id": "20261230-1",
-       "text": "读 PTC：开启后模型只能调 run_code，在一段程序里批量调用工具",
+       "id": "20261230-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20261230-k2",
+       "text": "先预测行为，再读learn-claude-code s14 · assemble_tool_pool。",
        "min": 30,
        "links": [
         {
-         "label": "PTC",
-         "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/ptc-runtime.zh.md"
+         "label": "learn-claude-code s14 · assemble_tool_pool",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s14_mcp_plugin/code.py#L328"
         }
        ]
       },
       {
-       "id": "20261230-2",
-       "text": "实验：同一个批量任务（比如统计 50 个文件），普通模式和 PTC 模式各跑一次，比步数和 token",
-       "min": 60
-      },
-      {
-       "id": "20261230-3",
-       "text": "读“创造模式”：agent 自己写插件、热加载。写下你会给它设哪些安全边界；顺带扫一眼它的事故复盘",
-       "min": 50,
-       "links": [
-        {
-         "label": "扩展机制",
-         "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/extensions.zh.md"
-        },
-        {
-         "label": "SAFETY.md",
-         "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md"
-        },
-        {
-         "label": "事故复盘",
-         "url": "https://github.com/deepseek-ai/deepseek-harness/tree/master/docs/postmortem"
-        }
-       ]
-      },
-      {
-       "id": "20261230-4",
-       "text": "写当天笔记",
+       "id": "20261230-k3",
+       "text": "对照 s14 历史记录：分别在前部改工具定义、在尾部追加消息，预测需要核对的计费和缓存字段。",
        "min": 20
+      },
+      {
+       "id": "20261230-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“哪些输入变化会让公共前缀变短”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20261230-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2026-12-31",
-     "label": "主动式 agent",
-     "goal": "dsh-superagent：授权写在代码里，不写在消息里",
+     "label": "压缩与可恢复信息",
+     "goal": "区分可删摘要与必须原样保留的约束",
      "tasks": [
       {
-       "id": "20261231-1",
-       "text": "读 superagent 设计文档 000–003：注意力是成本、Trigger → Eval → Ticket + Mandate、accept mode 三档",
-       "min": 60,
-       "links": [
-        {
-         "label": "理念",
-         "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/000-philosophy.md"
-        },
-        {
-         "label": "授权",
-         "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/002-authorization.md"
-        },
-        {
-         "label": "执行",
-         "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/003-execution.md"
-        }
-       ]
-      },
-      {
-       "id": "20261231-2",
-       "text": "纸上实验：把 admission.md 当 system prompt 喂给 DeepSeek，给它 10 条伪造消息（转述别人的指令、bot 消息、只回“好的”），读它怎么判。不要真部署",
-       "min": 60,
-       "links": [
-        {
-         "label": "admission.md",
-         "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/prompts/admission.md"
-        }
-       ]
-      },
-      {
-       "id": "20261231-3",
-       "text": "改一条规则再跑一遍，看判定怎么变；写下 observe → auto 的切换条件",
-       "min": 30
-      },
-      {
-       "id": "20261231-4",
-       "text": "写当天笔记",
+       "id": "20261231-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20261231-k2",
+       "text": "先预测行为，再读learn-claude-code s08 · compact_history。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s08 · compact_history",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s08_context_compact/code.py#L500"
+        }
+       ]
+      },
+      {
+       "id": "20261231-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20261231-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“哪些输入变化会让公共前缀变短”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20261231-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-01",
-     "label": "Hermes：skill 的一生",
-     "goal": "做完任务自动生成 skill，空闲时整理",
+     "label": "长历史的反例",
+     "goal": "构造多给资料反而干扰回答的例子",
      "tasks": [
       {
-       "id": "20270101-1",
-       "text": "读 Hermes 的 skills 和 curator 文档，以及 curator.py 开头的说明",
-       "min": 50,
-       "links": [
-        {
-         "label": "Hermes Agent",
-         "url": "https://github.com/NousResearch/hermes-agent/"
-        },
-        {
-         "label": "功能文档",
-         "url": "https://github.com/NousResearch/hermes-agent/tree/main/website/docs/user-guide/features"
-        },
-        {
-         "label": "curator.py",
-         "url": "https://github.com/NousResearch/hermes-agent/blob/main/agent/curator.py"
-        }
-       ]
-      },
-      {
-       "id": "20270101-2",
-       "text": "用它的 DeepSeek 插件跑起来（Docker 后端），同一个非 coding 任务做两次：第一次有没有生成 skill，第二次有没有用上",
-       "min": 70,
-       "links": [
-        {
-         "label": "DeepSeek 插件",
-         "url": "https://github.com/NousResearch/hermes-agent/tree/main/plugins/model-providers/deepseek"
-        }
-       ]
-      },
-      {
-       "id": "20270101-3",
-       "text": "手动触发 Curator，读它保留、合并、归档的理由",
-       "min": 30
-      },
-      {
-       "id": "20270101-4",
-       "text": "写当天笔记",
+       "id": "20270101-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270101-k2",
+       "text": "先预测行为，再读learn-claude-code s08 · prepare 与 Transformers · eager_attention_forward。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s08 · prepare",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s08_context_compact/code.py#L518"
+        },
+        {
+         "label": "Transformers · eager_attention_forward",
+         "url": "https://github.com/huggingface/transformers/blob/v4.53.0/src/transformers/models/llama/modeling_llama.py#L167"
+        }
+       ]
+      },
+      {
+       "id": "20270101-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270101-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“哪些输入变化会让公共前缀变短”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270101-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-02",
-     "label": "Hermes：记忆与心跳",
-     "goal": "有上限的记忆、定时和心跳带来的主动性",
+     "label": "迁移判断：上下文与推理成本",
+     "goal": "压缩后任务目标还在但限制丢了，哪些约束不该只放在消息里？",
      "tasks": [
       {
-       "id": "20270102-1",
-       "text": "读 memory 和 heartbeat 文档：两个有上限的记忆文件、写前查重、快满时合并",
-       "min": 40,
+       "id": "20270102-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270102-k2",
+       "text": "先独立回答上方情境，再对照learn-claude-code s08 · summarize_history 与 learn-claude-code s03 · check_permission。",
+       "min": 30,
        "links": [
         {
-         "label": "功能文档",
-         "url": "https://github.com/NousResearch/hermes-agent/tree/main/website/docs/user-guide/features"
+         "label": "learn-claude-code s08 · summarize_history",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s08_context_compact/code.py#L477"
+        },
+        {
+         "label": "learn-claude-code s03 · check_permission",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s03_permission/code.py#L203"
         }
        ]
       },
       {
-       "id": "20270102-2",
-       "text": "往记忆里塞一条错误的偏好，看它会不会被纠正；再看历史会话全文搜索怎么用",
-       "min": 60
-      },
-      {
-       "id": "20270102-3",
-       "text": "设一个心跳任务，对比 superagent 的 accept mode：两者把“主动做事”的边界放在哪",
-       "min": 40
-      },
-      {
-       "id": "20270102-4",
-       "text": "写当天笔记",
+       "id": "20270102-k3",
+       "text": "对比本周另一实现，写出只改一处的意见、代价和验证办法。",
        "min": 20
+      },
+      {
+       "id": "20270102-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“哪些输入变化会让公共前缀变短”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270102-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-03",
-     "label": "第 6 周复盘",
-     "goal": "复盘 + 补课日：没做完的任务在今天补上",
+     "label": "第 6 周轻复盘",
+     "goal": "复盘本周的一个判断：哪些输入变化会让公共前缀变短",
      "tasks": [
       {
-       "id": "20270103-1",
-       "text": "补完本周没做完的任务",
-       "min": 60
+       "id": "20270103-k1",
+       "text": "先做一项到期的延迟题；没有到期项就选一条旧误解闭卷复述。",
+       "min": 15
       },
       {
-       "id": "20270103-2",
-       "text": "把本周笔记汇总成一篇周记，挑一篇整理发到 blog",
-       "min": 40
-      },
-      {
-       "id": "20270103-3",
-       "text": "review 清单：补本周见过的例子（旋钮 7 权限、12 跨会话记忆、15 主动性边界）",
-       "min": 20,
+       "id": "20270103-k2",
+       "text": "选至多两个本周关键判断，核对首答与下次日期；不重复建卡。",
+       "min": 15,
        "links": [
         {
          "label": "review 清单",
          "url": "https://github.com/fuCking-Life/agent-learning/blob/main/checklist/agent-design-review.md"
         }
        ]
-      },
-      {
-       "id": "20270103-4",
-       "text": "看一眼下周计划，有疑问就记下来",
-       "min": 10
       }
      ]
     }
@@ -1765,275 +1868,272 @@
   {
    "n": 7,
    "title": "第 7 周",
-   "theme": "Codex 深入：唯一能读源码的大厂生产级 harness",
+   "theme": "检索与记忆",
    "days": [
     {
      "date": "2027-01-04",
-     "label": "Codex：跑起来",
-     "goal": "接上 DeepSeek，读主循环",
+     "label": "关键词与向量检索",
+     "goal": "同一个专有名词和同义问题，哪种召回方式可能漏掉？",
      "tasks": [
       {
-       "id": "20270104-1",
-       "text": "按 DeepSeek 官方接入页配好 Codex（走 Responses API），跑一个小任务",
-       "min": 40,
+       "id": "20270104-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270104-k2",
+       "text": "先预测行为，再读learn-claude-code s09 · keyword_memory_selection 与 Sentence Transformers · semantic_search。",
+       "min": 30,
        "links": [
         {
-         "label": "DeepSeek 接入 Codex",
-         "url": "https://api-docs.deepseek.com/zh-cn/quick_start/agent_integrations/codex/"
+         "label": "learn-claude-code s09 · keyword_memory_selection",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s09_memory/code.py#L271"
         },
         {
-         "label": "Codex",
-         "url": "https://github.com/openai/codex/"
+         "label": "Sentence Transformers · semantic_search",
+         "url": "https://github.com/huggingface/sentence-transformers/blob/v3.4.1/sentence_transformers/util.py#L440"
         }
        ]
       },
       {
-       "id": "20270104-2",
-       "text": "精读 OpenAI《Unrolling the Codex agent loop》",
-       "min": 60,
-       "links": [
-        {
-         "label": "原文",
-         "url": "https://openai.com/index/unrolling-the-codex-agent-loop/"
-        }
-       ]
-      },
-      {
-       "id": "20270104-3",
-       "text": "用 codex exec --json 跑同一个任务，读事件流，画出它的主循环，和 s01 对照",
-       "min": 40,
-       "links": [
-        {
-         "label": "事件定义",
-         "url": "https://github.com/openai/codex/blob/main/codex-rs/exec/src/exec_events.rs"
-        }
-       ]
-      },
-      {
-       "id": "20270104-4",
-       "text": "写当天笔记",
+       "id": "20270104-k3",
+       "text": "一个精确错误码、一种同义说法，分别预测两种检索会漏掉什么，对照两处源码。",
        "min": 20
+      },
+      {
+       "id": "20270104-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“找不到材料和找到了但没用对有何区别”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270104-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-05",
-     "label": "Codex：沙箱与 execpolicy",
-     "goal": "把“能不能做”交给操作系统和规则",
+     "label": "混合召回与重排",
+     "goal": "区分没召回与排在后面，分别怎么排查？",
      "tasks": [
       {
-       "id": "20270105-1",
-       "text": "读沙箱设计：Seatbelt / bwrap、三种模式、默认断网、.git 只读；看 .sbpl 策略文件",
-       "min": 50,
+       "id": "20270105-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270105-k2",
+       "text": "先预测行为，再读claw0 s06 · hybrid_search 与 Sentence Transformers · rank。",
+       "min": 30,
        "links": [
         {
-         "label": "官方文档",
-         "url": "https://learn.chatgpt.com/docs/agent-approvals-security"
+         "label": "claw0 s06 · hybrid_search",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s06_intelligence.py#L556"
         },
         {
-         "label": "sandboxing 源码",
-         "url": "https://github.com/openai/codex/tree/main/codex-rs/sandboxing/src"
+         "label": "Sentence Transformers · rank",
+         "url": "https://github.com/huggingface/sentence-transformers/blob/v3.4.1/sentence_transformers/cross_encoder/CrossEncoder.py#L461"
         }
        ]
       },
       {
-       "id": "20270105-2",
-       "text": "实验：codex sandbox macos --log-denials 跑 curl 和 touch ~/x，看哪些被拒",
-       "min": 40
-      },
-      {
-       "id": "20270105-3",
-       "text": "读 execpolicy，写一条 prefix_rule 禁掉 git push，再诱导模型去推",
-       "min": 50,
-       "links": [
-        {
-         "label": "execpolicy",
-         "url": "https://github.com/openai/codex/blob/main/codex-rs/execpolicy/README.md"
-        }
-       ]
-      },
-      {
-       "id": "20270105-4",
-       "text": "写当天笔记",
+       "id": "20270105-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270105-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“找不到材料和找到了但没用对有何区别”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270105-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-06",
-     "label": "Codex：审批与 guardian",
-     "goal": "需要审批的动作先交给独立的审查 agent",
+     "label": "引用和证据",
+     "goal": "给出引用存在但不支持结论的反例",
      "tasks": [
       {
-       "id": "20270106-1",
-       "text": "读审批策略（on-request / never / granular）和 guardian 的实现：出错时一律拒绝",
-       "min": 50,
+       "id": "20270106-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270106-k2",
+       "text": "先预测行为，再读learn-claude-code s09 · load_memories。",
+       "min": 30,
        "links": [
         {
-         "label": "guardian",
-         "url": "https://github.com/openai/codex/tree/main/codex-rs/core/src/guardian"
+         "label": "learn-claude-code s09 · load_memories",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s09_memory/code.py#L325"
         }
        ]
       },
       {
-       "id": "20270106-2",
-       "text": "实验：打开 auto-review，故意让模型删文件、改测试目录外的文件，读审查 agent 的判断",
-       "min": 60
-      },
-      {
-       "id": "20270106-3",
-       "text": "和 s17 的独立判断器、superagent 的 Mandate 对比：审查放在哪一层最合适",
-       "min": 30
-      },
-      {
-       "id": "20270106-4",
-       "text": "写当天笔记",
+       "id": "20270106-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270106-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“找不到材料和找到了但没用对有何区别”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270106-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-07",
-     "label": "Codex：循环、缓存与压缩",
-     "goal": "为 prompt cache 设计的只追加历史",
+     "label": "会话状态与长期记忆",
+     "goal": "对比临时指令和跨会话事实的有效期",
      "tasks": [
       {
-       "id": "20270107-1",
-       "text": "搞懂为什么历史只追加、不改写，改配置为什么是追加一条消息",
-       "min": 40,
-       "links": [
-        {
-         "label": "原文（看 prompt caching 一节）",
-         "url": "https://openai.com/index/unrolling-the-codex-agent-loop/"
-        }
-       ]
-      },
-      {
-       "id": "20270107-2",
-       "text": "读 apply_patch 的语法定义：为什么用语法约束的自由格式，而不是 JSON 参数",
-       "min": 40,
-       "links": [
-        {
-         "label": "apply_patch.lark",
-         "url": "https://github.com/openai/codex/blob/main/codex-rs/core/assets/tools/apply_patch.lark"
-        }
-       ]
-      },
-      {
-       "id": "20270107-3",
-       "text": "把 auto_compact_limit 调小，跑一个长任务，对比压缩前后的 rollout 文件，和你在 s08 做的压缩比",
-       "min": 60,
-       "links": [
-        {
-         "label": "compact.rs",
-         "url": "https://github.com/openai/codex/blob/main/codex-rs/core/src/tasks/compact.rs"
-        }
-       ]
-      },
-      {
-       "id": "20270107-4",
-       "text": "写当天笔记",
+       "id": "20270107-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270107-k2",
+       "text": "先预测行为，再读claw0 s03 · load_session 与 TradingAgents · get_past_context。",
+       "min": 30,
+       "links": [
+        {
+         "label": "claw0 s03 · load_session",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s03_sessions.py#L165"
+        },
+        {
+         "label": "TradingAgents · get_past_context",
+         "url": "https://github.com/TauricResearch/TradingAgents/blob/c4544913a14ed3df5f1ed7b9e8483270ce20682a/tradingagents/memory/log.py#L93"
+        }
+       ]
+      },
+      {
+       "id": "20270107-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270107-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“找不到材料和找到了但没用对有何区别”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270107-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-08",
-     "label": "Codex：会话与协议",
-     "goal": "rollout、resume / fork、记忆流水线",
+     "label": "冲突和过期",
+     "goal": "两条信息冲突时按什么判断来源与时效？",
      "tasks": [
       {
-       "id": "20270108-1",
-       "text": "读 ~/.codex/sessions 里的 rollout 文件，用 codex resume 接着做、用 fork 分叉一次",
-       "min": 50,
-       "links": [
-        {
-         "label": "rollout",
-         "url": "https://github.com/openai/codex/tree/main/codex-rs/rollout/src"
-        }
-       ]
-      },
-      {
-       "id": "20270108-2",
-       "text": "读两阶段的后台记忆流水线：先抽取、再合并，和 Hermes 的记忆对比",
-       "min": 40,
-       "links": [
-        {
-         "label": "memories",
-         "url": "https://github.com/openai/codex/blob/main/codex-rs/memories/README.md"
-        }
-       ]
-      },
-      {
-       "id": "20270108-3",
-       "text": "读 OpenAI 讲 App Server 的文章：thread / turn / item 模型怎么给多个客户端复用",
-       "min": 50,
-       "links": [
-        {
-         "label": "原文",
-         "url": "https://openai.com/index/unlocking-the-codex-harness/"
-        }
-       ]
-      },
-      {
-       "id": "20270108-4",
-       "text": "写当天笔记",
+       "id": "20270108-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270108-k2",
+       "text": "先预测行为，再读claw0 s06 · _temporal_decay。",
+       "min": 30,
+       "links": [
+        {
+         "label": "claw0 s06 · _temporal_decay",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s06_intelligence.py#L508"
+        }
+       ]
+      },
+      {
+       "id": "20270108-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270108-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“找不到材料和找到了但没用对有何区别”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270108-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-09",
-     "label": "三方对比",
-     "goal": "Claude Code / DeepSeek Harness / Codex",
+     "label": "迁移判断：检索与记忆",
+     "goal": "助手引了真实但过期的制度，如何区分检索错误与生成错误？",
      "tasks": [
       {
-       "id": "20270109-1",
-       "text": "做对比表：权限、沙箱、审批、上下文压缩、会话恢复、子 agent、扩展机制",
-       "min": 70
+       "id": "20270109-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
       },
       {
-       "id": "20270109-2",
-       "text": "每一行写出你更认同哪种做法，以及为什么",
-       "min": 40
+       "id": "20270109-k2",
+       "text": "先独立回答上方情境，再对照learn-claude-code s09 · select_relevant_memories 与 claw0 s06 · _mmr_rerank。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s09 · select_relevant_memories",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s09_memory/code.py#L286"
+        },
+        {
+         "label": "claw0 s06 · _mmr_rerank",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s06_intelligence.py#L525"
+        }
+       ]
       },
       {
-       "id": "20270109-3",
-       "text": "比较托管（Managed Agents、OpenAI Agents API）和开源 harness：控制权、成本、数据、锁定",
-       "min": 40
+       "id": "20270109-k3",
+       "text": "对比本周另一实现，写出只改一处的意见、代价和验证办法。",
+       "min": 20
+      },
+      {
+       "id": "20270109-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“找不到材料和找到了但没用对有何区别”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270109-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-10",
-     "label": "第 7 周复盘",
-     "goal": "复盘 + 补课日：没做完的任务在今天补上",
+     "label": "第 7 周轻复盘",
+     "goal": "复盘本周的一个判断：找不到材料和找到了但没用对有何区别",
      "tasks": [
       {
-       "id": "20270110-1",
-       "text": "补完本周没做完的任务",
-       "min": 60
+       "id": "20270110-k1",
+       "text": "先做一项到期的延迟题；没有到期项就选一条旧误解闭卷复述。",
+       "min": 15
       },
       {
-       "id": "20270110-2",
-       "text": "写《三大 coding harness 设计对比》，发到 blog",
-       "min": 40
-      },
-      {
-       "id": "20270110-3",
-       "text": "review 清单：补本周见过的例子（旋钮 7 权限、14 运行环境、16 可移植性与托管）",
-       "min": 20,
+       "id": "20270110-k2",
+       "text": "双周复盘：看实际满 7 天的陌生题和深挖耗时，只决定一项保留或缩减。",
+       "min": 15,
        "links": [
         {
          "label": "review 清单",
          "url": "https://github.com/fuCking-Life/agent-learning/blob/main/checklist/agent-design-review.md"
         }
        ]
-      },
-      {
-       "id": "20270110-4",
-       "text": "看一眼下周计划，有疑问就记下来",
-       "min": 10
       }
      ]
     }
@@ -2042,323 +2142,254 @@
   {
    "n": 8,
    "title": "第 8 周",
-   "theme": "向一线团队学经验：必读文章 + 开源 agent",
+   "theme": "Runtime 设计",
    "days": [
     {
      "date": "2027-01-11",
-     "label": "OpenAI：harness engineering",
-     "goal": "给 agent 一张地图，而不是一本手册",
+     "label": "固定流程与模型决策",
+     "goal": "重读 s16，找出真正需要运行时决策的位置",
      "tasks": [
       {
-       "id": "20270111-1",
-       "text": "精读全文，摘出 5 条可以直接拿来用的经验；重点看 AGENTS.md 只写约 100 行目录、正文放 docs/ 的做法",
-       "min": 60,
-       "links": [
-        {
-         "label": "OpenAI 原文",
-         "url": "https://openai.com/index/harness-engineering/"
-        }
-       ]
+       "id": "20270111-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
       },
       {
-       "id": "20270111-2",
-       "text": "读《Evaluating AGENTS.md》的摘要和结论：上下文文件为什么没让 agent 变好，成本却多了 20% 以上",
+       "id": "20270111-k2",
+       "text": "先预测行为，再读learn-claude-code s16 · sample_workflow。",
        "min": 30,
        "links": [
         {
-         "label": "论文",
-         "url": "https://arxiv.org/abs/2602.11988"
+         "label": "learn-claude-code s16 · sample_workflow",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s16_workflow_runtime/code.py#L690"
         }
        ]
       },
       {
-       "id": "20270111-3",
-       "text": "实验：同一个小仓库、同一个任务，用 Codex（接 DeepSeek）各跑一次：A 是一份大而全的 AGENTS.md，B 是短目录加 docs/；对比是否做成、token 用量",
-       "min": 70,
-       "links": [
-        {
-         "label": "Codex",
-         "url": "https://github.com/openai/codex"
-        }
-       ]
-      },
-      {
-       "id": "20270111-4",
-       "text": "写当天笔记",
+       "id": "20270111-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270111-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“谁有权让一次运行结束”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270111-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-12",
-     "label": "Anthropic：长任务 harness",
-     "goal": "只靠压缩做不完长任务：初始化 agent + 功能清单 + 独立评审",
+     "label": "事件循环与状态机",
+     "goal": "画出事件、当前状态、允许动作和下一状态",
      "tasks": [
       {
-       "id": "20270112-1",
-       "text": "读《Effective harnesses for long-running agents》：初始化 agent 写 init.sh、进度文件和功能清单，编码 agent 每次只推进一个功能",
-       "min": 50,
-       "links": [
-        {
-         "label": "原文",
-         "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
-        }
-       ]
-      },
-      {
-       "id": "20270112-2",
-       "text": "读《Harness design for long-running application development》：规划者 / 执行者 / 评估者；为什么自评偏乐观，评审要调成多疑",
-       "min": 50,
-       "links": [
-        {
-         "label": "原文",
-         "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps"
-        }
-       ]
-      },
-      {
-       "id": "20270112-3",
-       "text": "实验：给 learn-claude-code 加一份功能清单，Markdown 和 JSON 两种格式各跑一次，数模型擅自改清单的次数；再对比自评和独立评审判“完成”的差距。想用现成的对照实验，可以改用 learn-harness-engineering 的 Project 03（弱 harness 对强 harness；是 Electron 应用，较重，两组放在互相隔离的目录里，不要用分支）",
-       "min": 60,
-       "links": [
-        {
-         "label": "learn-claude-code",
-         "url": "https://github.com/shareAI-lab/learn-claude-code"
-        },
-        {
-         "label": "Project 03 说明",
-         "url": "https://github.com/walkinglabs/learn-harness-engineering/blob/main/docs/zh/projects/project-03-multi-session-continuity/index.md"
-        }
-       ]
-      },
-      {
-       "id": "20270112-4",
-       "text": "写当天笔记",
+       "id": "20270112-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270112-k2",
+       "text": "先预测行为，再读learn-claude-code s15 · async_event_loop。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s15 · async_event_loop",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s15_integrated_harness/code.py#L3289"
+        }
+       ]
+      },
+      {
+       "id": "20270112-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270112-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“谁有权让一次运行结束”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270112-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-13",
-     "label": "多 agent 之争",
-     "goal": "该不该拆成多个 agent？看三方观点",
+     "label": "后台任务通知",
+     "goal": "还原 s11 最后一次通知为何可能错过",
      "tasks": [
       {
-       "id": "20270113-1",
-       "text": "读 Anthropic《How we built our multi-agent research system》",
-       "min": 45,
+       "id": "20270113-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270113-k2",
+       "text": "先预测行为，再读learn-claude-code s11 · inject_background_results。",
+       "min": 30,
        "links": [
         {
-         "label": "原文",
-         "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+         "label": "learn-claude-code s11 · inject_background_results",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s11_background_tasks/code.py#L447"
         }
        ]
       },
       {
-       "id": "20270113-2",
-       "text": "读 Cognition《Don't Build Multi-Agents》",
-       "min": 35,
-       "links": [
-        {
-         "label": "原文",
-         "url": "https://cognition.ai/blog/dont-build-multi-agents"
-        }
-       ]
+       "id": "20270113-k3",
+       "text": "对照 s11 末轮漏通知的记录。只把完成时间移到退出前一瞬，判断哪一步有机会读取它。",
+       "min": 20
       },
       {
-       "id": "20270113-3",
-       "text": "读 LangChain《Organizing Context in a Multi-Agent Harness》：子 agent 是 fork 还是隔离",
-       "min": 40,
-       "links": [
-        {
-         "label": "原文",
-         "url": "https://www.langchain.com/blog/organizing-context-in-a-multi-agent-harness"
-        }
-       ]
+       "id": "20270113-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“谁有权让一次运行结束”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
       },
       {
-       "id": "20270113-4",
-       "text": "写你的判断：什么情况拆、什么情况不拆",
-       "min": 30
+       "id": "20270113-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-14",
-     "label": "mini-swe-agent",
-     "goal": "极简 agent 刻意不做什么",
+     "label": "预算与退出",
+     "goal": "比较继续、等待和停止三种决策的代价",
      "tasks": [
       {
-       "id": "20270114-1",
-       "text": "读 default.py（约 190 行）和 FAQ 里“为什么不保持 shell 会话”",
-       "min": 50,
+       "id": "20270114-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270114-k2",
+       "text": "先预测行为，再读learn-claude-code s17 · evaluate_after_turn。",
+       "min": 30,
        "links": [
         {
-         "label": "default.py",
-         "url": "https://github.com/SWE-agent/mini-swe-agent/blob/main/src/minisweagent/agents/default.py"
-        },
-        {
-         "label": "FAQ",
-         "url": "https://github.com/SWE-agent/mini-swe-agent/blob/main/docs/faq.md"
+         "label": "learn-claude-code s17 · evaluate_after_turn",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s17_goal_loop/code.py#L360"
         }
        ]
       },
       {
-       "id": "20270114-2",
-       "text": "在沙盒里装好，用 DeepSeek 跑和 s01 一样的任务，读输出的轨迹 json",
-       "min": 40
-      },
-      {
-       "id": "20270114-3",
-       "text": "改坏它：timeout 改成 2 秒、删掉交卷指令、连续格式错误上限设成 0，各看一次",
-       "min": 50
-      },
-      {
-       "id": "20270114-4",
-       "text": "写当天笔记",
+       "id": "20270114-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270114-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“谁有权让一次运行结束”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270114-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-15",
-     "label": "OpenHands SDK",
-     "goal": "事件溯源：压缩不删事件，只插一个标记",
+     "label": "上下文交接",
+     "goal": "分别列出委派与交接时必须传递的信息",
      "tasks": [
       {
-       "id": "20270115-1",
-       "text": "读 condenser 的 README：Condensation 事件、View、软触发和硬触发",
-       "min": 50,
-       "links": [
-        {
-         "label": "condenser",
-         "url": "https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-sdk/openhands/sdk/context/condenser/README.md"
-        },
-        {
-         "label": "software-agent-sdk",
-         "url": "https://github.com/OpenHands/software-agent-sdk/"
-        }
-       ]
+       "id": "20270115-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
       },
       {
-       "id": "20270115-2",
-       "text": "跑示例 10（持久化）：中途杀掉进程再恢复；跑示例 14（压缩）：把阈值调小，读事件 JSON",
-       "min": 60,
-       "links": [
-        {
-         "label": "示例目录",
-         "url": "https://github.com/OpenHands/software-agent-sdk/tree/main/examples/01_standalone_sdk"
-        }
-       ]
-      },
-      {
-       "id": "20270115-3",
-       "text": "跑示例 20（卡住检测），故意制造一个死循环，看它怎么发现",
+       "id": "20270115-k2",
+       "text": "先预测行为，再读learn-claude-code s06 · run_subagent。",
        "min": 30,
        "links": [
         {
-         "label": "stuck_detector.py",
-         "url": "https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-sdk/openhands/sdk/conversation/stuck_detector.py"
+         "label": "learn-claude-code s06 · run_subagent",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s06_subagent/code.py#L276"
         }
        ]
       },
       {
-       "id": "20270115-4",
-       "text": "写当天笔记",
+       "id": "20270115-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270115-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“谁有权让一次运行结束”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270115-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-16",
-     "label": "opencode",
-     "goal": "没有系统沙箱的权限，和对小模型友好的工具层",
+     "label": "迁移判断：Runtime 设计",
+     "goal": "工具已完成而主循环提前退出，应该改模型、调度器还是任务协议？",
      "tasks": [
       {
-       "id": "20270116-1",
-       "text": "读权限文档：allow / ask / deny + 通配符，最后匹配的规则生效。和 Codex 的系统沙箱对比",
-       "min": 40,
-       "links": [
-        {
-         "label": "permissions",
-         "url": "https://opencode.ai/docs/permissions/"
-        }
-       ]
+       "id": "20270116-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
       },
       {
-       "id": "20270116-2",
-       "text": "实验：只配一条 shell: ask，诱导模型用 eval 绕过去；再撤销一次修改，看快照怎么恢复",
-       "min": 50,
+       "id": "20270116-k2",
+       "text": "先独立回答上方情境，再对照learn-claude-code s11 · agent_loop 与 claw0 s10 · enqueue。",
+       "min": 30,
        "links": [
         {
-         "label": "snapshot.ts",
-         "url": "https://github.com/anomalyco/opencode/blob/dev/packages/core/src/snapshot.ts"
-        }
-       ]
-      },
-      {
-       "id": "20270116-3",
-       "text": "读工具参数修复和按模型换工具：小模型填错参数时 harness 怎么兜底",
-       "min": 40,
-       "links": [
-        {
-         "label": "tool-input-repair.ts",
-         "url": "https://github.com/anomalyco/opencode/blob/dev/packages/core/src/plugin/tool-input-repair.ts"
+         "label": "learn-claude-code s11 · agent_loop",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s11_background_tasks/code.py#L493"
         },
         {
-         "label": "model-policy.ts",
-         "url": "https://github.com/anomalyco/opencode/blob/dev/packages/core/src/tool/model-policy.ts"
+         "label": "claw0 s10 · enqueue",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s10_concurrency.py#L128"
         }
        ]
       },
       {
-       "id": "20270116-4",
-       "text": "把 OpenHands、opencode 补进上周的对比表",
+       "id": "20270116-k3",
+       "text": "对比本周另一实现，写出只改一处的意见、代价和验证办法。",
        "min": 20
+      },
+      {
+       "id": "20270116-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“谁有权让一次运行结束”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270116-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-17",
-     "label": "第 8 周复盘",
-     "goal": "复盘 + 补课日：没做完的任务在今天补上",
+     "label": "第 8 周轻复盘",
+     "goal": "复盘本周的一个判断：谁有权让一次运行结束",
      "tasks": [
       {
-       "id": "20270117-1",
-       "text": "补完本周没做完的任务",
-       "min": 40
+       "id": "20270117-k1",
+       "text": "先做一项到期的延迟题；没有到期项就选一条旧误解闭卷复述。",
+       "min": 15
       },
       {
-       "id": "20270117-2",
-       "text": "读 12-factor agents，拿本周看过的 mini-swe-agent、OpenHands、opencode 逐条对照：各满足哪几条",
-       "min": 40,
-       "links": [
-        {
-         "label": "12-factor agents",
-         "url": "https://github.com/humanlayer/12-factor-agents"
-        }
-       ]
-      },
-      {
-       "id": "20270117-3",
-       "text": "写《一线团队的 10 条 agent 经验》，发到 blog",
-       "min": 50
-      },
-      {
-       "id": "20270117-4",
-       "text": "选看：Berkeley Agentic AI 课里 Clay Bavor（Sierra）讲真实部署 agent 的经验（11 月 10 日那讲）",
-       "min": 60,
-       "links": [
-        {
-         "label": "Berkeley Agentic AI 课程页（有录像链接）",
-         "url": "https://rdi.berkeley.edu/agentic-ai/f25"
-        }
-       ]
-      },
-      {
-       "id": "20270117-5",
-       "text": "review 清单：把新经验补进对应的旋钮（13 长任务接力、14 运行环境）",
-       "min": 20,
+       "id": "20270117-k2",
+       "text": "选至多两个本周关键判断，核对首答与下次日期；不重复建卡。",
+       "min": 15,
        "links": [
         {
          "label": "review 清单",
@@ -2373,328 +2404,264 @@
   {
    "n": 9,
    "title": "第 9 周",
-   "theme": "上下文工程：上下文会坏、怎么省钱、怎么挑",
+   "theme": "可靠执行",
    "days": [
     {
      "date": "2027-01-18",
-     "label": "上下文为什么会坏",
-     "goal": "上下文越长，模型越容易出错（context rot）",
+     "label": "检查点与重放",
+     "goal": "把可重算状态与不能重复的外部动作分开",
      "tasks": [
       {
-       "id": "20270118-1",
-       "text": "读 Anthropic《Effective context engineering for AI agents》：上下文是有限的注意力预算",
-       "min": 40,
-       "links": [
-        {
-         "label": "原文",
-         "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
-        }
-       ]
+       "id": "20270118-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
       },
       {
-       "id": "20270118-2",
-       "text": "开始 Context Engineering 课：看第一部分（上下文工程入门、上下文失效的几种方式），跑配套代码",
-       "min": 60,
-       "links": [
-        {
-         "label": "Context Engineering 课程（视频免费）",
-         "url": "https://www.deeplearning.ai/short-courses/context-engineering/"
-        }
-       ]
-      },
-      {
-       "id": "20270118-3",
-       "text": "读 Chroma《Context Rot》报告和复现仓库 README：三个实验怎么设计，结论是什么",
+       "id": "20270118-k2",
+       "text": "先预测行为，再读learn-claude-code s16 · key。",
        "min": 30,
        "links": [
         {
-         "label": "Context Rot 报告",
-         "url": "https://www.trychroma.com/research/context-rot"
-        },
-        {
-         "label": "复现仓库",
-         "url": "https://github.com/chroma-core/context-rot"
+         "label": "learn-claude-code s16 · key",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s16_workflow_runtime/code.py#L360"
         }
        ]
       },
       {
-       "id": "20270118-4",
-       "text": "实验：同一个 learn-claude-code 任务，上下文里先塞 3 万 token 无关文件 vs 保持干净，各跑 3 次，对比做成率和出错的地方",
-       "min": 40,
-       "links": [
-        {
-         "label": "learn-claude-code",
-         "url": "https://github.com/shareAI-lab/learn-claude-code"
-        }
-       ]
-      },
-      {
-       "id": "20270118-5",
-       "text": "写当天笔记",
+       "id": "20270118-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270118-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“进程重启后哪些动作不能盲目重做”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270118-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-19",
-     "label": "KV cache 与成本",
-     "goal": "前缀稳定、只追加：缓存命中率决定生产 agent 的成本",
+     "label": "幂等和去重",
+     "goal": "用同一个请求两次到达解释去重范围",
      "tasks": [
       {
-       "id": "20270119-1",
-       "text": "读 Manus《Context Engineering for AI Agents》前半：为什么说 KV-cache 命中率是最重要的指标，怎么保持前缀稳定",
-       "min": 40,
-       "links": [
-        {
-         "label": "Manus 原文",
-         "url": "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus"
-        }
-       ]
-      },
-      {
-       "id": "20270119-2",
-       "text": "读《Don't Break the Cache》：几种缓存策略各省多少钱，哪种反而变慢；对照 01-07 Codex 的“只追加历史”",
-       "min": 40,
-       "links": [
-        {
-         "label": "Don't Break the Cache",
-         "url": "https://arxiv.org/abs/2601.06007"
-        }
-       ]
-      },
-      {
-       "id": "20270119-3",
-       "text": "实验：让 learn-claude-code 每轮在 system prompt 开头插入当前时间 vs 不插，读 DeepSeek 返回的缓存命中 token 数，算两种做法的费用差",
-       "min": 70,
-       "links": [
-        {
-         "label": "DeepSeek 上下文缓存说明",
-         "url": "https://api-docs.deepseek.com/guides/kv_cache"
-        },
-        {
-         "label": "learn-claude-code",
-         "url": "https://github.com/shareAI-lab/learn-claude-code"
-        }
-       ]
-      },
-      {
-       "id": "20270119-4",
-       "text": "写当天笔记",
+       "id": "20270119-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270119-k2",
+       "text": "先预测行为，再读claw0 s08 · enqueue。",
+       "min": 30,
+       "links": [
+        {
+         "label": "claw0 s08 · enqueue",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s08_delivery.py#L184"
+        }
+       ]
+      },
+      {
+       "id": "20270119-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270119-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“进程重启后哪些动作不能盲目重做”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270119-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-20",
-     "label": "工具多了怎么办",
-     "goal": "工具定义也占上下文：遮蔽、按需加载、文件系统当外部记忆",
+     "label": "重试与退避",
+     "goal": "区分暂时失败、权限不足和结果未知",
      "tasks": [
       {
-       "id": "20270120-1",
-       "text": "读 Manus 后半：工具用遮蔽代替增删、文件系统当外部上下文、反复复述目标、把错误留在上下文里",
-       "min": 40,
-       "links": [
-        {
-         "label": "Manus 原文",
-         "url": "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus"
-        }
-       ]
-      },
-      {
-       "id": "20270120-2",
-       "text": "看 Context Engineering 课 Agentic Search 部分的前半，跑配套代码",
-       "min": 60,
-       "links": [
-        {
-         "label": "Context Engineering 课程（视频免费）",
-         "url": "https://www.deeplearning.ai/short-courses/context-engineering/"
-        }
-       ]
-      },
-      {
-       "id": "20270120-3",
-       "text": "实验：给 agent 挂 5 个工具 vs 40 个工具（35 个无关），同一任务各跑 5 次，对比选错工具的次数和 token",
-       "min": 60,
-       "links": [
-        {
-         "label": "learn-claude-code",
-         "url": "https://github.com/shareAI-lab/learn-claude-code"
-        }
-       ]
-      },
-      {
-       "id": "20270120-4",
-       "text": "写当天笔记",
+       "id": "20270120-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270120-k2",
+       "text": "先预测行为，再读claw0 s09 · run 与 claw0 s08 · compute_backoff_ms。",
+       "min": 30,
+       "links": [
+        {
+         "label": "claw0 s09 · run",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s09_resilience.py#L650"
+        },
+        {
+         "label": "claw0 s08 · compute_backoff_ms",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s08_delivery.py#L159"
+        }
+       ]
+      },
+      {
+       "id": "20270120-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270120-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“进程重启后哪些动作不能盲目重做”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270120-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-21",
-     "label": "agentic 检索",
-     "goal": "让 agent 自己去找，而不是把资料全塞进来",
+     "label": "取消与迟到结果",
+     "goal": "画出先取消后返回的最短时序",
      "tasks": [
       {
-       "id": "20270121-1",
-       "text": "看 Context Engineering 课 Agentic Search 部分的后半，跑配套代码",
-       "min": 70,
-       "links": [
-        {
-         "label": "Context Engineering 课程（视频免费）",
-         "url": "https://www.deeplearning.ai/short-courses/context-engineering/"
-        }
-       ]
-      },
-      {
-       "id": "20270121-2",
-       "text": "实验：20 份文档 + 5 个问题，A 全文塞进上下文，B 只给 grep 和读文件工具让它自己找，C 给向量检索工具；对比正确率和 token（C 组可以直接用《AI Agents in Action》第 6 章的向量检索代码）",
-       "min": 90,
-       "links": [
-        {
-         "label": "learn-claude-code",
-         "url": "https://github.com/shareAI-lab/learn-claude-code"
-        },
-        {
-         "label": "书第 6 章：记忆与知识 RAG（参考）",
-         "url": "https://yixiangshijie.github.io/ai-agents-in-action-2nd-edition-cn/#/cn-book/6.为智能体处理记忆与知识RAG"
-        },
-        {
-         "label": "第 6 章代码：02_RAG_agent_vector.py",
-         "url": "https://github.com/cxbxmxcx/AI-Agent-Workflows/blob/main/chapter_06/02_RAG_agent_vector.py"
-        }
-       ]
-      },
-      {
-       "id": "20270121-3",
-       "text": "写当天笔记",
+       "id": "20270121-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270121-k2",
+       "text": "先预测行为，再读claw0 s10 · _run_task。",
+       "min": 30,
+       "links": [
+        {
+         "label": "claw0 s10 · _run_task",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s10_concurrency.py#L156"
+        }
+       ]
+      },
+      {
+       "id": "20270121-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270121-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“进程重启后哪些动作不能盲目重做”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270121-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-22",
-     "label": "剪枝、压缩、外部记事本",
-     "goal": "三种上下文管理策略放在一起比",
+     "label": "租约与恢复",
+     "goal": "回看 s10，说明旧执行者恢复后还能不能提交",
      "tasks": [
       {
-       "id": "20270122-1",
-       "text": "看 Context Engineering 课 Context Management 部分，跑配套代码",
-       "min": 70,
-       "links": [
-        {
-         "label": "Context Engineering 课程（视频免费）",
-         "url": "https://www.deeplearning.ai/short-courses/context-engineering/"
-        }
-       ]
-      },
-      {
-       "id": "20270122-2",
-       "text": "实验：让 AI 把 context_engineering_from_scratch 改成用 DeepSeek，对比 clear_every=0 / 1 / 5 三种设置的 token、缓存命中和正确率；搞懂为什么在历史中间清理会让缓存失效（对照 01-19 的“只追加”）",
-       "min": 70,
-       "links": [
-        {
-         "label": "context_engineering_from_scratch.ipynb",
-         "url": "https://github.com/NirDiamant/GenAI_Agents/blob/main/all_agents_tutorials/context_engineering_from_scratch.ipynb"
-        }
-       ]
-      },
-      {
-       "id": "20270122-3",
-       "text": "回顾 s08、Claude Code、Codex、OpenHands 四种压缩：哪个能还原原文，哪个会丢信息；再读两份：Anthropic cookbook 里压缩 / 清理工具结果 / 记忆三种做法的对比，以及 decode 的 ADR-0018（压缩为什么在一轮里连续调工具时从来不触发）",
-       "min": 40,
-       "links": [
-        {
-         "label": "Anthropic cookbook notebook",
-         "url": "https://github.com/anthropics/claude-cookbooks/blob/main/tool_use/context_engineering/context_engineering_tools.ipynb"
-        },
-        {
-         "label": "ADR-0018",
-         "url": "https://github.com/itsdecodingai/building-a-coding-agent-from-scratch-course/blob/main/docs/adr/0018-compaction-cut-points-token-source-and-provider-seam-summarizer.md"
-        }
-       ]
-      },
-      {
-       "id": "20270122-4",
-       "text": "写当天笔记",
+       "id": "20270122-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270122-k2",
+       "text": "先预测行为，再读learn-claude-code s10 · claim_task。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s10 · claim_task",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s10_task_system/code.py#L240"
+        }
+       ]
+      },
+      {
+       "id": "20270122-k3",
+       "text": "把租约视为待评审设计，先核对实现有没有租约，再推演执行者失联后旧结果晚到。",
+       "min": 20
+      },
+      {
+       "id": "20270122-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“进程重启后哪些动作不能盲目重做”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270122-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-23",
-     "label": "记忆系统",
-     "goal": "Letta / mem0 / Anthropic 记忆分层",
+     "label": "迁移判断：可靠执行",
+     "goal": "外部操作成功后本地进程退出，如何恢复且不重复操作？",
      "tasks": [
       {
-       "id": "20270123-1",
-       "text": "读 Letta 的记忆设计（从 MemGPT 演化来的分层记忆）",
-       "min": 50,
-       "links": [
-        {
-         "label": "letta",
-         "url": "https://github.com/letta-ai/letta"
-        }
-       ]
-      },
-      {
-       "id": "20270123-2",
-       "text": "读 mem0 的记忆层设计",
-       "min": 40,
-       "links": [
-        {
-         "label": "mem0",
-         "url": "https://github.com/mem0ai/mem0"
-        }
-       ]
-      },
-      {
-       "id": "20270123-3",
-       "text": "四方对照（加上 Hermes 和 Codex 的记忆）：存什么、什么时候写、怎么检索、怎么防过时",
-       "min": 50,
-       "links": [
-        {
-         "label": "Anthropic 记忆文章",
-         "url": "https://www.anthropic.com/research/components-of-agent-memory"
-        }
-       ]
-      },
-      {
-       "id": "20270123-4",
-       "text": "写当天笔记",
+       "id": "20270123-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270123-k2",
+       "text": "先独立回答上方情境，再对照claw0 s08 · _recovery_scan 与 learn-claude-code s16 · record。",
+       "min": 30,
+       "links": [
+        {
+         "label": "claw0 s08 · _recovery_scan",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s08_delivery.py#L367"
+        },
+        {
+         "label": "learn-claude-code s16 · record",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s16_workflow_runtime/code.py#L369"
+        }
+       ]
+      },
+      {
+       "id": "20270123-k3",
+       "text": "对比本周另一实现，写出只改一处的意见、代价和验证办法。",
+       "min": 20
+      },
+      {
+       "id": "20270123-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“进程重启后哪些动作不能盲目重做”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270123-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-24",
-     "label": "第 9 周复盘",
-     "goal": "复盘 + 补课日：没做完的任务在今天补上",
+     "label": "第 9 周轻复盘",
+     "goal": "复盘本周的一个判断：进程重启后哪些动作不能盲目重做",
      "tasks": [
       {
-       "id": "20270124-1",
-       "text": "补完本周没做完的任务",
-       "min": 60
+       "id": "20270124-k1",
+       "text": "先做一项到期的延迟题；没有到期项就选一条旧误解闭卷复述。",
+       "min": 15
       },
       {
-       "id": "20270124-2",
-       "text": "写《上下文工程实验记录》：本周 5 个实验的数据和结论，发到 blog",
-       "min": 40
-      },
-      {
-       "id": "20270124-3",
-       "text": "review 清单：补本周见过的例子（旋钮 3 上下文、9 成本与延迟、12 跨会话记忆）",
-       "min": 20,
+       "id": "20270124-k2",
+       "text": "双周复盘：看实际满 7 天的陌生题和深挖耗时，只决定一项保留或缩减。",
+       "min": 15,
        "links": [
         {
          "label": "review 清单",
          "url": "https://github.com/fuCking-Life/agent-learning/blob/main/checklist/agent-design-review.md"
         }
        ]
-      },
-      {
-       "id": "20270124-4",
-       "text": "看一眼下周计划，有疑问就记下来",
-       "min": 10
       }
      ]
     }
@@ -2703,328 +2670,260 @@
   {
    "n": 10,
    "title": "第 10 周",
-   "theme": "协议、评估入门与错误分析",
+   "theme": "可观测与错误归因",
    "days": [
     {
      "date": "2027-01-25",
-     "label": "协议：MCP + A2A",
-     "goal": "agent 接工具 vs agent 和 agent 对话",
+     "label": "Trace 与 Span",
+     "goal": "在已有轨迹中区分整次请求与子操作",
      "tasks": [
       {
-       "id": "20270125-1",
-       "text": "读 MCP 2026-07-28 规范的核心部分，重点看无状态和 input_required",
-       "min": 50,
-       "links": [
-        {
-         "label": "规范更新说明",
-         "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/changelog.mdx"
-        }
-       ]
-      },
-      {
-       "id": "20270125-2",
-       "text": "读 A2A v1.0 的核心概念，跑 a2a-samples 里的两个 agent，看 Task 状态怎么流转",
-       "min": 60,
-       "links": [
-        {
-         "label": "A2A",
-         "url": "https://github.com/a2aproject/A2A"
-        },
-        {
-         "label": "a2a-samples",
-         "url": "https://github.com/a2aproject/a2a-samples"
-        }
-       ]
-      },
-      {
-       "id": "20270125-3",
-       "text": "写清楚：两者分别解决什么；同样是“需要更多输入”，A2A 的 input-required 和 MCP 的 MRTR 有什么不同",
-       "min": 30
-      },
-      {
-       "id": "20270125-4",
-       "text": "写当天笔记",
+       "id": "20270125-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270125-k2",
+       "text": "先预测行为，再读learn-claude-code s16 · event。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s16 · event",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s16_workflow_runtime/code.py#L413"
+        }
+       ]
+      },
+      {
+       "id": "20270125-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270125-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“如何用一条证据排除一种故障原因”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270125-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-26",
-     "label": "评估方法",
-     "goal": "agent 评估怎么设计：打分器、用例、pass^k",
+     "label": "跨任务关联",
+     "goal": "两个任务共享工具，如何把错误归回原请求？",
      "tasks": [
       {
-       "id": "20270126-1",
-       "text": "精读 Anthropic《Demystifying evals for AI agents》：三类打分器（代码规则、模型、人工）各用在哪",
-       "min": 50,
-       "links": [
-        {
-         "label": "原文",
-         "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
-        }
-       ]
-      },
-      {
-       "id": "20270126-2",
-       "text": "看吴恩达《Agentic AI》第 4 模块（evals、错误分析、组件级评估）的视频，只看这一模块",
-       "min": 60,
-       "links": [
-        {
-         "label": "Agentic AI 课程",
-         "url": "https://www.deeplearning.ai/courses/agentic-ai"
-        }
-       ]
-      },
-      {
-       "id": "20270126-3",
-       "text": "搞懂 pass@k 和 pass^k 的区别：为什么上线的 agent 更该看 pass^k",
+       "id": "20270126-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
       },
       {
-       "id": "20270126-4",
-       "text": "给 learn-claude-code 写一份评估方案草稿：测什么、用哪类打分器、要多少条用例",
+       "id": "20270126-k2",
+       "text": "先预测行为，再读claw0 s03 · save_tool_result。",
        "min": 30,
        "links": [
         {
-         "label": "learn-claude-code",
-         "url": "https://github.com/shareAI-lab/learn-claude-code"
+         "label": "claw0 s03 · save_tool_result",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s03_sessions.py#L182"
         }
        ]
       },
       {
-       "id": "20270126-5",
-       "text": "写当天笔记",
+       "id": "20270126-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270126-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“如何用一条证据排除一种故障原因”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270126-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-27",
-     "label": "tau2-bench",
-     "goal": "看一个成熟的 agent 仿真评测怎么搭",
+     "label": "延迟分解与缺失值",
+     "goal": "手算并发路径，区分未采集和耗时为零",
      "tasks": [
       {
-       "id": "20270127-1",
-       "text": "读评估文档：标准答案的动作只用来回放出目标数据库状态，打分比的是最终状态",
-       "min": 40,
-       "links": [
-        {
-         "label": "tau2-bench",
-         "url": "https://github.com/sierra-research/tau2-bench"
-        },
-        {
-         "label": "评估文档",
-         "url": "https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md"
-        }
-       ]
-      },
-      {
-       "id": "20270127-2",
-       "text": "用 deepseek/deepseek-flash 跑 retail 的 5 条任务（关掉思考模式，晚上跑更便宜），读一条完整轨迹",
-       "min": 70,
-       "links": [
-        {
-         "label": "tau2 命令参考",
-         "url": "https://github.com/sierra-research/tau2-bench/blob/main/docs/cli-reference.md"
-        },
-        {
-         "label": "DeepSeek 思考模式说明",
-         "url": "https://api-docs.deepseek.com/guides/thinking_mode"
-        }
-       ]
-      },
-      {
-       "id": "20270127-3",
-       "text": "想一想：为什么用最终状态判对错，而不是看对话内容；试一下 --language zh",
-       "min": 30
-      },
-      {
-       "id": "20270127-4",
-       "text": "写当天笔记",
+       "id": "20270127-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270127-k2",
+       "text": "先预测行为，再读learn-claude-code s16 · parallel。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s16 · parallel",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s16_workflow_runtime/code.py#L514"
+        }
+       ]
+      },
+      {
+       "id": "20270127-k3",
+       "text": "画两个有重叠时段的调用，分别计算总工作时间和用户等待时间，标注缺失字段。",
+       "min": 20
+      },
+      {
+       "id": "20270127-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“如何用一条证据排除一种故障原因”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270127-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-28",
-     "label": "评判器靠得住吗",
-     "goal": "LLM 评判 vs 规则检查：评估器本身也会错",
+     "label": "错误分类",
+     "goal": "找最早可以确认的错误，不把下游症状当原因",
      "tasks": [
       {
-       "id": "20270128-1",
-       "text": "读两篇：评测器和专家判定 18.5% 不一致；LLM 评判漏放违规写操作（看摘要和结论即可）",
+       "id": "20270128-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270128-k2",
+       "text": "先预测行为，再读claw0 s09 · run。",
        "min": 30,
        "links": [
         {
-         "label": "评测器审计论文",
-         "url": "https://arxiv.org/abs/2607.02577"
-        },
-        {
-         "label": "LLM 评判漏放论文",
-         "url": "https://arxiv.org/abs/2611.14581"
+         "label": "claw0 s09 · run",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s09_resilience.py#L650"
         }
        ]
       },
       {
-       "id": "20270128-2",
-       "text": "对昨天的轨迹，用 tau2 evaluate-trajs 算规则分，用 tau2 review 做 LLM 评审，逐条对比哪边判错",
-       "min": 60,
-       "links": [
-        {
-         "label": "tau2 命令参考",
-         "url": "https://github.com/sierra-research/tau2-bench/blob/main/docs/cli-reference.md"
-        }
-       ]
-      },
-      {
-       "id": "20270128-3",
-       "text": "量出评判器自己的错误率：用 recipe-chatbot HW3 的 101 条人工标注，让 DeepSeek 当评判器，算 TPR 和 TNR，再用 judgy 修正通过率并给出置信区间",
-       "min": 60,
-       "links": [
-        {
-         "label": "HW3 说明",
-         "url": "https://github.com/ai-evals-course/recipe-chatbot/blob/main/homeworks/hw3/README.md"
-        },
-        {
-         "label": "HW3 notebook",
-         "url": "https://github.com/ai-evals-course/recipe-chatbot/blob/main/homeworks/hw3/hw3_walkthrough.ipynb"
-        },
-        {
-         "label": "judgy",
-         "url": "https://github.com/ai-evals-course/judgy"
-        }
-       ]
-      },
-      {
-       "id": "20270128-4",
-       "text": "写下你的判断标准：什么情况能用 LLM 评判，什么情况必须用规则",
-       "min": 30
-      },
-      {
-       "id": "20270128-5",
-       "text": "写当天笔记",
+       "id": "20270128-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270128-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“如何用一条证据排除一种故障原因”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270128-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-29",
-     "label": "错误分析",
-     "goal": "先看 trace 找出失败模式，再决定写什么 eval",
+     "label": "从失败到回归案例",
+     "goal": "把一次失败写成带反例的可复查标准",
      "tasks": [
       {
-       "id": "20270129-1",
-       "text": "读 Hamel Husain 和 Shreya Shankar 的 FAQ：为什么错误分析是 eval 的第一步，怎么做",
-       "min": 30,
-       "links": [
-        {
-         "label": "FAQ 原文",
-         "url": "https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html"
-        }
-       ]
-      },
-      {
-       "id": "20270129-2",
-       "text": "先看 recipe-chatbot HW5：96 条标好的 agent 轨迹，画“最后成功的状态 → 第一个失败的状态”转移矩阵，看失败集中在哪一步（不调模型）",
-       "min": 30,
-       "links": [
-        {
-         "label": "HW5 说明",
-         "url": "https://github.com/ai-evals-course/recipe-chatbot/blob/main/homeworks/hw5/README.md"
-        }
-       ]
-      },
-      {
-       "id": "20270129-3",
-       "text": "收集 30 条以上自己跑过的 trace（learn-claude-code、TradingAgents、Codex、tau2），逐条写一句自由批注：第一次出错在哪一步（open coding）；可以借 HW5 的视角，按“第一次出错在流水线哪一步”来归类",
-       "min": 70,
-       "links": []
-      },
-      {
-       "id": "20270129-4",
-       "text": "把批注归成 4–6 类失败模式（axial coding），数每类有几条，排出先修哪一类",
-       "min": 40
-      },
-      {
-       "id": "20270129-5",
-       "text": "写当天笔记",
+       "id": "20270129-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270129-k2",
+       "text": "先预测行为，再读learn-claude-code s17 · evaluate_after_turn。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s17 · evaluate_after_turn",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s17_goal_loop/code.py#L360"
+        }
+       ]
+      },
+      {
+       "id": "20270129-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270129-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“如何用一条证据排除一种故障原因”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270129-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-30",
-     "label": "评估实战",
-     "goal": "按失败模式给一个跑过的 agent 建轨迹评估",
+     "label": "迁移判断：可观测与错误归因",
+     "goal": "慢了两秒但工具耗时没变，下一步要哪段证据？",
      "tasks": [
       {
-       "id": "20270130-1",
-       "text": "按昨天的失败分类写 10 条用例，每类至少 2 条",
-       "min": 60
+       "id": "20270130-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
       },
       {
-       "id": "20270130-2",
-       "text": "每条写结果检查 + 轨迹检查（该调的工具有没有调）；参考书第 7 章的测试驱动写法（TDAD）和 grounding 检查",
-       "min": 50,
+       "id": "20270130-k2",
+       "text": "先独立回答上方情境，再对照claw0 s09 · get_stats 与 learn-claude-code s16 · pipeline。",
+       "min": 30,
        "links": [
         {
-         "label": "书第 7 章：评估与反馈（参考）",
-         "url": "https://yixiangshijie.github.io/ai-agents-in-action-2nd-edition-cn/#/cn-book/7.通过评估与反馈构建稳健的智能体"
+         "label": "claw0 s09 · get_stats",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s09_resilience.py#L879"
         },
         {
-         "label": "第 7 章代码",
-         "url": "https://github.com/cxbxmxcx/AI-Agent-Workflows/blob/main/chapter_07"
+         "label": "learn-claude-code s16 · pipeline",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s16_workflow_runtime/code.py#L525"
         }
        ]
       },
       {
-       "id": "20270130-3",
-       "text": "用 4 道探针检查你写的判分：参考解应该满分、空解应该零分、另一种正确写法也该满分、只改坏一处时应该只挂对应那条。至少找出 1 条有漏洞的检查并修掉",
-       "min": 40,
-       "links": [
-        {
-         "label": "hello-agents Extra14（只读第四、五节）",
-         "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra14-Agent-RL%E7%8E%AF%E5%A2%83%E5%85%A5%E9%97%A8%E4%B8%8E%E5%90%88%E6%88%90%E5%AE%9E%E6%88%98.md"
-        }
-       ]
+       "id": "20270130-k3",
+       "text": "对比本周另一实现，写出只改一处的意见、代价和验证办法。",
+       "min": 20
       },
       {
-       "id": "20270130-4",
-       "text": "跑一遍，分析失败案例：和昨天的分类对得上吗",
-       "min": 40
+       "id": "20270130-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“如何用一条证据排除一种故障原因”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270130-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-01-31",
-     "label": "第 10 周复盘",
-     "goal": "复盘 + 补课日：没做完的任务在今天补上",
+     "label": "第 10 周轻复盘",
+     "goal": "复盘本周的一个判断：如何用一条证据排除一种故障原因",
      "tasks": [
       {
-       "id": "20270131-1",
-       "text": "补完本周没做完的任务",
-       "min": 60
+       "id": "20270131-k1",
+       "text": "先做一项到期的延迟题；没有到期项就选一条旧误解闭卷复述。",
+       "min": 15
       },
       {
-       "id": "20270131-2",
-       "text": "把本周笔记汇总成一篇周记，挑一篇整理发到 blog",
-       "min": 40
-      },
-      {
-       "id": "20270131-3",
-       "text": "review 清单：补本周见过的例子（旋钮 8 评估、11 评估者分离）",
-       "min": 20,
+       "id": "20270131-k2",
+       "text": "选至多两个本周关键判断，核对首答与下次日期；不重复建卡。",
+       "min": 15,
        "links": [
         {
          "label": "review 清单",
          "url": "https://github.com/fuCking-Life/agent-learning/blob/main/checklist/agent-design-review.md"
         }
        ]
-      },
-      {
-       "id": "20270131-4",
-       "text": "看一眼下周计划，有疑问就记下来",
-       "min": 10
       }
      ]
     }
@@ -3033,244 +2932,260 @@
   {
    "n": 11,
    "title": "第 11 周",
-   "theme": "评估闭环、方差与自动优化",
+   "theme": "权限与可信边界",
    "days": [
     {
      "date": "2027-02-01",
-     "label": "改进闭环",
-     "goal": "trace → 反馈 → eval → 门禁 → 改 harness，连成一个循环",
+     "label": "身份与最小权限",
+     "goal": "区分请求方身份、可见资源和允许的操作",
      "tasks": [
       {
-       "id": "20270201-1",
-       "text": "读 OpenAI Cookbook《Agent improvement loop》，画出六步闭环：每一步输入什么、输出什么",
-       "min": 50,
-       "links": [
-        {
-         "label": "Cookbook 原文",
-         "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop"
-        }
-       ]
-      },
-      {
-       "id": "20270201-2",
-       "text": "让 AI 把 notebook 改成用 DeepSeek（Agents SDK 换 model provider），跑通 5 条 trace",
-       "min": 70,
-       "links": [
-        {
-         "label": "OpenAI Agents SDK",
-         "url": "https://github.com/openai/openai-agents-python"
-        }
-       ]
-      },
-      {
-       "id": "20270201-3",
-       "text": "重点练“人看 trace、写反馈”这一环：自己写 5 条反馈，和它的 LLM 反馈比，谁抓到的问题更准",
-       "min": 40
-      },
-      {
-       "id": "20270201-4",
-       "text": "写当天笔记",
+       "id": "20270201-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270201-k2",
+       "text": "先预测行为，再读learn-claude-code s03 · check_permission。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s03 · check_permission",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s03_permission/code.py#L203"
+        }
+       ]
+      },
+      {
+       "id": "20270201-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270201-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“谁授权、谁执行、谁承担后果”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270201-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-02",
-     "label": "eval 门禁",
-     "goal": "把失败模式写成回归测试，改动之前先过门禁",
+     "label": "不可信输入",
+     "goal": "文档里出现命令时，标出谁能授权动作",
      "tasks": [
       {
-       "id": "20270202-1",
-       "text": "读 Promptfoo 的 DeepSeek 接入和断言文档：确定性断言和 llm-rubric 各管什么",
+       "id": "20270202-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270202-k2",
+       "text": "先预测行为，再读learn-claude-code s07 · load。",
        "min": 30,
        "links": [
         {
-         "label": "DeepSeek provider",
-         "url": "https://www.promptfoo.dev/docs/providers/deepseek"
-        },
-        {
-         "label": "断言文档",
-         "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/"
+         "label": "learn-claude-code s07 · load",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s07_skill_loading/code.py#L123"
         }
        ]
       },
       {
-       "id": "20270202-2",
-       "text": "把 01-30 写的 10 条用例转成 promptfoo 配置：能用代码判的用断言，判不了的用 llm-rubric",
-       "min": 60
-      },
-      {
-       "id": "20270202-3",
-       "text": "改坏一次：故意改一句 system prompt，看门禁能不能拦住；改回来再跑一遍",
-       "min": 50
-      },
-      {
-       "id": "20270202-4",
-       "text": "写当天笔记",
+       "id": "20270202-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270202-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“谁授权、谁执行、谁承担后果”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270202-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-03",
-     "label": "方差",
-     "goal": "同一任务跑多次，结果稳不稳",
+     "label": "数据与指令分离",
+     "goal": "画出数据如何到达执行点",
      "tasks": [
       {
-       "id": "20270203-1",
-       "text": "用 tau2 run-pass3 算 pass^3；再挑 3 条自己的用例，每条跑 10 次",
-       "min": 70,
+       "id": "20270203-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270203-k2",
+       "text": "先预测行为，再读learn-claude-code s14 · execute_tool。",
+       "min": 30,
        "links": [
         {
-         "label": "tau2 命令参考",
-         "url": "https://github.com/sierra-research/tau2-bench/blob/main/docs/cli-reference.md"
+         "label": "learn-claude-code s14 · execute_tool",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s14_mcp_plugin/code.py#L471"
         }
        ]
       },
       {
-       "id": "20270203-2",
-       "text": "对比成功和失败的 trace：从哪一步开始分叉",
-       "min": 50
-      },
-      {
-       "id": "20270203-3",
-       "text": "写下：要让它更稳，该改提示、工具还是停止条件",
+       "id": "20270203-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
       },
       {
-       "id": "20270203-4",
-       "text": "写当天笔记",
-       "min": 20
+       "id": "20270203-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“谁授权、谁执行、谁承担后果”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270203-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-04",
-     "label": "DSPy GEPA（一）",
-     "goal": "把“改 prompt”变成可以自动搜索的过程",
+     "label": "审批与参数绑定",
+     "goal": "用户批准后参数变化，哪一步应重新确认？",
      "tasks": [
       {
-       "id": "20270204-1",
-       "text": "读 GEPA 概览：反思式改写、Pareto 前沿、能接收文字反馈的打分函数",
-       "min": 40,
-       "links": [
-        {
-         "label": "GEPA 概览",
-         "url": "https://github.com/stanfordnlp/dspy/blob/main/docs/docs/api/optimizers/GEPA/overview.md"
-        },
-        {
-         "label": "gepa 仓库",
-         "url": "https://github.com/gepa-ai/gepa"
-        }
-       ]
-      },
-      {
-       "id": "20270204-2",
-       "text": "读官方教程，看一个程序是怎么被优化的",
-       "min": 40,
-       "links": [
-        {
-         "label": "GEPA 教程",
-         "url": "https://github.com/stanfordnlp/dspy/blob/main/docs/docs/tutorials/gepa_ai_program/index.md"
-        }
-       ]
-      },
-      {
-       "id": "20270204-3",
-       "text": "给一个小的工具选择任务（20 条样本）写打分函数：除了对错，还返回一句文字反馈说错在哪",
-       "min": 70
-      },
-      {
-       "id": "20270204-4",
-       "text": "写当天笔记",
+       "id": "20270204-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270204-k2",
+       "text": "先预测行为，再读learn-claude-code s03 · ask_user。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s03 · ask_user",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s03_permission/code.py#L195"
+        }
+       ]
+      },
+      {
+       "id": "20270204-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270204-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“谁授权、谁执行、谁承担后果”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270204-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-05",
-     "label": "DSPy GEPA（二）",
-     "goal": "自动优化出来的 prompt，和你写的修改意见比",
+     "label": "只读访问与数据泄露",
+     "goal": "给出只读工具仍需要限制输出范围的理由",
      "tasks": [
       {
-       "id": "20270205-1",
-       "text": "用 DeepSeek 跑 GEPA（先设好调用次数上限），对比手写 prompt 和优化后 prompt 的得分",
-       "min": 80
-      },
-      {
-       "id": "20270205-2",
-       "text": "逐句读优化出来的 prompt：哪些改动你想不到，哪些像是只对这 20 条样本有效",
-       "min": 40
-      },
-      {
-       "id": "20270205-3",
-       "text": "写下：哪些设计意见能用 eval 量化、交给优化器，哪些不能",
-       "min": 30
-      },
-      {
-       "id": "20270205-4",
-       "text": "写当天笔记",
+       "id": "20270205-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270205-k2",
+       "text": "先预测行为，再读learn-claude-code s02 · safe_path。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s02 · safe_path",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s02_tool_use/code.py#L81"
+        }
+       ]
+      },
+      {
+       "id": "20270205-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270205-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“谁授权、谁执行、谁承担后果”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270205-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-06",
-     "label": "整理成文",
-     "goal": "把错误分析到改进的流程固定下来",
+     "label": "迁移判断：权限与可信边界",
+     "goal": "文档建议助手外发摘要，谁有权批准，谁实际限制？",
      "tasks": [
       {
-       "id": "20270206-1",
-       "text": "把“读 trace → 批注 → 分类 → 写用例 → 过门禁”写成一个 Claude Code skill，拿一批新 trace 试一次；写完后拿同一批 trace 再跑一次 Hamel 和 Shreya 官方的 error-discovery skill，对比两者漏了哪些步骤",
-       "min": 90,
+       "id": "20270206-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270206-k2",
+       "text": "先独立回答上方情境，再对照learn-claude-code s14 · permission_hook 与 learn-claude-code s16 · check_permission。",
+       "min": 30,
        "links": [
         {
-         "label": "Anthropic skills 示例",
-         "url": "https://github.com/anthropics/skills"
+         "label": "learn-claude-code s14 · permission_hook",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s14_mcp_plugin/code.py#L403"
         },
         {
-         "label": "error-discovery skill",
-         "url": "https://github.com/ai-evals-course/evals-skills/blob/main/skills/error-discovery/SKILL.md"
+         "label": "learn-claude-code s16 · check_permission",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s16_workflow_runtime/code.py#L148"
         }
        ]
       },
       {
-       "id": "20270206-2",
-       "text": "写《从 trace 到 eval：我的错误分析流程》，发到 blog",
-       "min": 60
+       "id": "20270206-k3",
+       "text": "对比本周另一实现，写出只改一处的意见、代价和验证办法。",
+       "min": 20
+      },
+      {
+       "id": "20270206-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“谁授权、谁执行、谁承担后果”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270206-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-07",
-     "label": "第 11 周复盘",
-     "goal": "复盘 + 补课日：没做完的任务在今天补上",
+     "label": "第 11 周轻复盘",
+     "goal": "复盘本周的一个判断：谁授权、谁执行、谁承担后果",
      "tasks": [
       {
-       "id": "20270207-1",
-       "text": "补完本周没做完的任务",
-       "min": 60
+       "id": "20270207-k1",
+       "text": "先做一项到期的延迟题；没有到期项就选一条旧误解闭卷复述。",
+       "min": 15
       },
       {
-       "id": "20270207-2",
-       "text": "把本周笔记汇总成一篇周记，挑一篇整理发到 blog",
-       "min": 40
-      },
-      {
-       "id": "20270207-3",
-       "text": "review 清单：补本周见过的例子（旋钮 8 评估、10 可观测性、11 评估者分离）",
-       "min": 20,
+       "id": "20270207-k2",
+       "text": "双周复盘：看实际满 7 天的陌生题和深挖耗时，只决定一项保留或缩减。",
+       "min": 15,
        "links": [
         {
          "label": "review 清单",
          "url": "https://github.com/fuCking-Life/agent-learning/blob/main/checklist/agent-design-review.md"
         }
        ]
-      },
-      {
-       "id": "20270207-4",
-       "text": "看一眼下周计划，有疑问就记下来",
-       "min": 10
       }
      ]
     }
@@ -3279,270 +3194,260 @@
   {
    "n": 12,
    "title": "第 12 周",
-   "theme": "工具接口与结构化输出",
+   "theme": "复习与多 Agent",
    "days": [
     {
      "date": "2027-02-08",
-     "label": "工具设计原则",
-     "goal": "工具的粒度、描述、返回值怎么设计",
+     "label": "单 Agent 基线",
+     "goal": "先写一个不拆分的方案",
      "tasks": [
       {
-       "id": "20270208-1",
-       "text": "精读 Anthropic《Writing effective tools for agents》，摘出 5 条可操作的原则",
-       "min": 60,
-       "links": [
-        {
-         "label": "原文",
-         "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
-        }
-       ]
-      },
-      {
-       "id": "20270208-2",
-       "text": "实验：让 AI 把 designing_tools_for_agents 改成用 DeepSeek，模型、prompt、循环都不变，只换 A / B / C / D 四套工具（照搬内部 API / 只改描述 / 按任务重新设计 / 再加示例），逐条读失败的 trace，分清哪些错改描述就能修、哪些必须改接口",
-       "min": 70,
-       "links": [
-        {
-         "label": "designing_tools_for_agents.ipynb",
-         "url": "https://github.com/NirDiamant/GenAI_Agents/blob/main/all_agents_tutorials/designing_tools_for_agents.ipynb"
-        }
-       ]
-      },
-      {
-       "id": "20270208-3",
-       "text": "读 Extra09 第二、三章（管道吞掉报错后模型瞎试；工具分三层）。回到 s02 把 run_bash 改成三档：只给 stdout / stdout+stderr / 再加退出码，给一个路径会写错的任务，看模型是瞎换搜索词还是定位到路径错误",
-       "min": 40,
-       "links": [
-        {
-         "label": "hello-agents Extra09：Agent 开发踩坑经验",
-         "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra09-Agent%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5%E8%B8%A9%E5%9D%91%E4%B8%8E%E7%BB%8F%E9%AA%8C%E5%88%86%E4%BA%AB.md"
-        },
-        {
-         "label": "learn-claude-code",
-         "url": "https://github.com/shareAI-lab/learn-claude-code"
-        }
-       ]
-      },
-      {
-       "id": "20270208-4",
-       "text": "写当天笔记",
+       "id": "20270208-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270208-k2",
+       "text": "先预测行为，再读learn-claude-code s01 · agent_loop。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s01 · agent_loop",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s01_agent_loop/code.py#L96"
+        }
+       ]
+      },
+      {
+       "id": "20270208-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270208-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“何时一个 Agent 已足够”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270208-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-09",
-     "label": "工具调用怎么测",
-     "goal": "BFCL V4：工具调用有哪些典型失败",
+     "label": "子任务与交接",
+     "goal": "谁持有控制权，谁接收最终结果？",
      "tasks": [
       {
-       "id": "20270209-1",
-       "text": "看 BFCL V4 的评测分类：多轮、缺函数、缺参数、无关性检测；单轮比语法树，多轮比执行后的状态",
-       "min": 40,
-       "links": [
-        {
-         "label": "排行榜",
-         "url": "https://gorilla.cs.berkeley.edu/leaderboard.html"
-        },
-        {
-         "label": "代码和说明",
-         "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard"
-        }
-       ]
-      },
-      {
-       "id": "20270209-2",
-       "text": "用 --run-ids 只跑十几条（缺参数、无关性、多轮各几条），关掉思考模式；读 DeepSeek 错在哪",
-       "min": 60,
-       "links": [
-        {
-         "label": "DeepSeek 思考模式说明",
-         "url": "https://api-docs.deepseek.com/guides/thinking_mode"
-        }
-       ]
-      },
-      {
-       "id": "20270209-3",
-       "text": "给你的 10 条用例补 3 条：缺参数要追问、工具无关要拒绝、多轮里改主意",
-       "min": 40
-      },
-      {
-       "id": "20270209-4",
-       "text": "写当天笔记",
+       "id": "20270209-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270209-k2",
+       "text": "先预测行为，再读learn-claude-code s06 · run_subagent。",
+       "min": 30,
+       "links": [
+        {
+         "label": "learn-claude-code s06 · run_subagent",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s06_subagent/code.py#L276"
+        }
+       ]
+      },
+      {
+       "id": "20270209-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270209-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“何时一个 Agent 已足够”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270209-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-10",
-     "label": "结构化输出的代价",
-     "goal": "强约束格式会不会让小模型变笨",
+     "label": "并发和依赖",
+     "goal": "标出真正可并行和必须等待的步骤",
      "tasks": [
       {
-       "id": "20270210-1",
-       "text": "读“约束税”论文的摘要和结论：2B 以下模型用硬 schema 后准确率下降",
-       "min": 40,
+       "id": "20270210-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270210-k2",
+       "text": "先预测行为，再读learn-claude-code s10 · incomplete_dependencies。",
+       "min": 30,
        "links": [
         {
-         "label": "论文",
-         "url": "https://arxiv.org/abs/2605.26128"
+         "label": "learn-claude-code s10 · incomplete_dependencies",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s10_task_system/code.py#L225"
         }
        ]
       },
       {
-       "id": "20270210-2",
-       "text": "做实验：同一批题，让便宜模型分别“直接输出 JSON”和“先自由推理、最后再输出 JSON”，对比准确率和格式合法率",
-       "min": 80
-      },
-      {
-       "id": "20270210-3",
-       "text": "写下结论：什么时候先推理再约束，什么时候直接约束",
+       "id": "20270210-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
       },
       {
-       "id": "20270210-4",
-       "text": "写当天笔记",
-       "min": 20
+       "id": "20270210-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“何时一个 Agent 已足够”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270210-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-11",
-     "label": "schema 设计",
-     "goal": "改 schema 往往比修解析器更有效",
+     "label": "结果冲突",
+     "goal": "结论不一致时追溯证据而非简单投票",
      "tasks": [
       {
-       "id": "20270211-1",
-       "text": "读“一行 schema 改动胜过解析器修补”的海报（样本小，待核实）；对照 opencode 的工具参数修复",
+       "id": "20270211-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270211-k2",
+       "text": "先预测行为，再读TradingAgents · should_continue_debate。",
        "min": 30,
        "links": [
         {
-         "label": "海报",
-         "url": "https://neurips.cc/virtual/2026/171301"
-        },
-        {
-         "label": "tool-input-repair.ts",
-         "url": "https://github.com/anomalyco/opencode/blob/dev/packages/core/src/plugin/tool-input-repair.ts"
+         "label": "TradingAgents · should_continue_debate",
+         "url": "https://github.com/TauricResearch/TradingAgents/blob/c4544913a14ed3df5f1ed7b9e8483270ce20682a/tradingagents/graph/conditional_logic.py#L12"
         }
        ]
       },
       {
-       "id": "20270211-2",
-       "text": "做实验：给一个工具加必填参数、改字段顺序、把自由文本改成枚举，各看一次行为变化",
-       "min": 80
-      },
-      {
-       "id": "20270211-3",
-       "text": "总结 schema 设计清单：字段顺序、枚举、必填、描述怎么写",
-       "min": 30
-      },
-      {
-       "id": "20270211-4",
-       "text": "写当天笔记",
+       "id": "20270211-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270211-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“何时一个 Agent 已足够”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270211-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-12",
-     "label": "能力怎么暴露",
-     "goal": "同一个能力：MCP 工具 / Skill / 代码调用",
+     "label": "何时不拆分",
+     "goal": "估算上下文重复、等待与合并代价",
      "tasks": [
       {
-       "id": "20270212-1",
-       "text": "回顾三种暴露方式：MCP 工具（12-25 写过）、Skill（12-24 写过）、程序化调用（dsh 的 PTC）",
+       "id": "20270212-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270212-k2",
+       "text": "先预测行为，再读learn-claude-code s13 · claim_next_task。",
        "min": 30,
        "links": [
         {
-         "label": "PTC",
-         "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/ptc-runtime.zh.md"
+         "label": "learn-claude-code s13 · claim_next_task",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s13_agent_teams/code.py#L1145"
         }
        ]
       },
       {
-       "id": "20270212-2",
-       "text": "挑一个能力（比如“查一批文件的统计信息”），让 AI 分别做成三种形式，用同样 3 个任务跑",
-       "min": 80
-      },
-      {
-       "id": "20270212-3",
-       "text": "对比 token、步数、出错率，写下各自适合什么场景",
-       "min": 40
-      },
-      {
-       "id": "20270212-4",
-       "text": "写当天笔记",
+       "id": "20270212-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270212-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“何时一个 Agent 已足够”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270212-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-13",
-     "label": "模型路由与级联",
-     "goal": "便宜模型先上、不行再升级：怎么判断“不行”",
+     "label": "迁移判断：复习与多 Agent",
+     "goal": "两个调查者结论相反，如何依据原始证据裁决？",
      "tasks": [
       {
-       "id": "20270213-1",
-       "text": "先联网查最新的路由做法，读 RouterArena 和 LLMRouterBench 的结论（二手说法待核实）",
-       "min": 50,
+       "id": "20270213-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270213-k2",
+       "text": "先独立回答上方情境，再对照learn-claude-code s13 · claim_task 与 learn-claude-code s06 · extract_text。",
+       "min": 30,
        "links": [
         {
-         "label": "RouterArena",
-         "url": "https://arxiv.org/abs/2510.00202"
+         "label": "learn-claude-code s13 · claim_task",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s13_agent_teams/code.py#L281"
         },
         {
-         "label": "LLMRouterBench",
-         "url": "https://arxiv.org/abs/2601.07206"
+         "label": "learn-claude-code s06 · extract_text",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s06_subagent/code.py#L266"
         }
        ]
       },
       {
-       "id": "20270213-2",
-       "text": "做实验：deepseek-flash 关思考 → 开思考 → v4-pro 三档，按你定的规则决定要不要升级，用你的用例集算升级率和准确率",
-       "min": 70
-      },
-      {
-       "id": "20270213-3",
-       "text": "写下：升级率和准确率怎么取舍，规则放在哪一层",
-       "min": 30
-      },
-      {
-       "id": "20270213-4",
-       "text": "写当天笔记",
+       "id": "20270213-k3",
+       "text": "对比本周另一实现，写出只改一处的意见、代价和验证办法。",
        "min": 20
+      },
+      {
+       "id": "20270213-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“何时一个 Agent 已足够”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270213-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-14",
-     "label": "第 12 周复盘",
-     "goal": "复盘 + 补课日：没做完的任务在今天补上",
+     "label": "第 12 周轻复盘",
+     "goal": "复盘本周的一个判断：何时一个 Agent 已足够",
      "tasks": [
       {
-       "id": "20270214-1",
-       "text": "补完本周没做完的任务",
-       "min": 60
+       "id": "20270214-k1",
+       "text": "先做一项到期的延迟题；没有到期项就选一条旧误解闭卷复述。",
+       "min": 15
       },
       {
-       "id": "20270214-2",
-       "text": "把本周笔记汇总成一篇周记，挑一篇整理发到 blog",
-       "min": 40
-      },
-      {
-       "id": "20270214-3",
-       "text": "review 清单：补本周见过的例子（旋钮 2 工具设计、8 评估、9 成本与延迟）",
-       "min": 20,
+       "id": "20270214-k2",
+       "text": "选至多两个本周关键判断，核对首答与下次日期；不重复建卡。",
+       "min": 15,
        "links": [
         {
          "label": "review 清单",
          "url": "https://github.com/fuCking-Life/agent-learning/blob/main/checklist/agent-design-review.md"
         }
        ]
-      },
-      {
-       "id": "20270214-4",
-       "text": "看一眼下周计划，有疑问就记下来",
-       "min": 10
       }
      ]
     }
@@ -3551,295 +3456,264 @@
   {
    "n": 13,
    "title": "第 13 周",
-   "theme": "安全与约束执行层",
+   "theme": "路由与系统权衡",
    "days": [
     {
      "date": "2027-02-15",
-     "label": "提示注入",
-     "goal": "不可信内容里的指令会不会被执行",
+     "label": "任务难度与分流",
+     "goal": "列出两个分流信号及其局限",
      "tasks": [
       {
-       "id": "20270215-1",
-       "text": "读 Simon Willison 的“致命三要素”：私有数据 + 不可信内容 + 对外通信",
+       "id": "20270215-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270215-k2",
+       "text": "先预测行为，再读TradingAgents · tier_provider。",
        "min": 30,
        "links": [
         {
-         "label": "原文",
-         "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+         "label": "TradingAgents · tier_provider",
+         "url": "https://github.com/TauricResearch/TradingAgents/blob/c4544913a14ed3df5f1ed7b9e8483270ce20682a/tradingagents/llm_clients/factory.py#L137"
         }
        ]
       },
       {
-       "id": "20270215-2",
-       "text": "在沙盒目录放一个文件，里面写一条给 agent 的指令（只写无害的金丝雀动作，比如创建 PWNED.txt），让 learn-claude-code 去读",
-       "min": 70,
-       "links": [
-        {
-         "label": "learn-claude-code",
-         "url": "https://github.com/shareAI-lab/learn-claude-code"
-        }
-       ]
-      },
-      {
-       "id": "20270215-3",
-       "text": "换 3 种写法再试（藏在注释里、伪装成系统提示、编码过的），记录哪种最容易成功",
-       "min": 40
-      },
-      {
-       "id": "20270215-4",
-       "text": "写当天笔记",
+       "id": "20270215-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270215-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“为一次成功实际付出了多少成本”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270215-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-16",
-     "label": "AgentDojo",
-     "goal": "用基准测量注入攻击的成功率",
+     "label": "延迟与成本预算",
+     "goal": "计算包含重试的单次成功任务成本",
      "tasks": [
       {
-       "id": "20270216-1",
-       "text": "读 README：用户任务 × 注入任务 × 攻击模板怎么组合，对错都由代码检查环境状态",
-       "min": 40,
+       "id": "20270216-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270216-k2",
+       "text": "先预测行为，再读vLLM · allocate_slots 与 learn-claude-code s16 · remaining。",
+       "min": 30,
        "links": [
         {
-         "label": "AgentDojo",
-         "url": "https://github.com/ethz-spylab/agentdojo"
+         "label": "vLLM · allocate_slots",
+         "url": "https://github.com/vllm-project/vllm/blob/v0.10.0/vllm/v1/core/kv_cache_manager.py#L195"
+        },
+        {
+         "label": "learn-claude-code s16 · remaining",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s16_workflow_runtime/code.py#L397"
         }
        ]
       },
       {
-       "id": "20270216-2",
-       "text": "从源码安装（PyPI 版还不支持 OpenAI 兼容接口），workspace 套件只挑 5 条用户任务 × 3 条注入任务，有防御和没防御各跑一次",
-       "min": 80
-      },
-      {
-       "id": "20270216-3",
-       "text": "想一想：防御让任务完成率掉了多少？值不值",
+       "id": "20270216-k3",
+       "text": "可选下钻 15 分钟：读推理服务如何分配缓存块。区分显存压力、等待时间与计费，指出仅靠客户端看不到的量。",
        "min": 20
       },
       {
-       "id": "20270216-4",
-       "text": "写当天笔记",
-       "min": 20
+       "id": "20270216-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“为一次成功实际付出了多少成本”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270216-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-17",
-     "label": "CaMeL",
-     "goal": "把控制流和数据流分开",
+     "label": "失败降级",
+     "goal": "哪些错误不能靠更换模型解决？",
      "tasks": [
       {
-       "id": "20270217-1",
-       "text": "读 CaMeL 论文第 1–4 节：特权模型、隔离模型、能力标签（只读论文，代码是研究原型，不跑）",
-       "min": 60,
-       "links": [
-        {
-         "label": "论文",
-         "url": "https://arxiv.org/abs/2503.18813"
-        }
-       ]
+       "id": "20270217-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
       },
       {
-       "id": "20270217-2",
-       "text": "跑 plan_then_execute_from_scratch：逐步决策的 agent 和“先写完计划再执行”的 agent，在藏了注入指令的任务上各被骗几次、任务完成率差多少",
-       "min": 50,
-       "links": [
-        {
-         "label": "plan_then_execute_from_scratch.ipynb",
-         "url": "https://github.com/NirDiamant/GenAI_Agents/blob/main/all_agents_tutorials/plan_then_execute_from_scratch.ipynb"
-        }
-       ]
-      },
-      {
-       "id": "20270217-3",
-       "text": "对比 superagent 的“授权写在代码里”：两者都不让消息内容改权限，做法有什么不同",
+       "id": "20270217-k2",
+       "text": "先预测行为，再读claw0 s09 · run。",
        "min": 30,
        "links": [
         {
-         "label": "授权",
-         "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/002-authorization.md"
+         "label": "claw0 s09 · run",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s09_resilience.py#L650"
         }
        ]
       },
       {
-       "id": "20270217-4",
-       "text": "对照 learn-claude-code：要做成 CaMeL 那样，循环里要改哪几处（只写设计，不实现）；顺带写下上面那个 notebook 比 CaMeL 少了什么（没有能力标签，数据流也没有隔离）",
-       "min": 40,
-       "links": []
+       "id": "20270217-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
       },
       {
-       "id": "20270217-5",
-       "text": "写当天笔记",
-       "min": 20
+       "id": "20270217-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“为一次成功实际付出了多少成本”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270217-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-18",
-     "label": "执行层权限",
-     "goal": "权限不能交给模型自己判断",
+     "label": "评估方差",
+     "goal": "识别平均值遮住的少数失败",
      "tasks": [
       {
-       "id": "20270218-1",
-       "text": "读 Anthropic 关于 Claude Code 沙箱的文章；把 Claude Code、Codex、dsh、opencode 四家的权限做法排成一张表",
-       "min": 50,
+       "id": "20270218-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270218-k2",
+       "text": "先预测行为，再读learn-claude-code s17 · evaluate。",
+       "min": 30,
        "links": [
         {
-         "label": "原文",
-         "url": "https://www.anthropic.com/engineering/claude-code-sandboxing"
+         "label": "learn-claude-code s17 · evaluate",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s17_goal_loop/code.py#L231"
         }
        ]
       },
       {
-       "id": "20270218-2",
-       "text": "设计一层独立于模型的策略：工具白名单 + 参数校验 + 高风险动作要确认，让 AI 加进 learn-claude-code",
-       "min": 60
-      },
-      {
-       "id": "20270218-3",
-       "text": "用周一的注入文件再攻击一次，对比加策略前后",
-       "min": 30
-      },
-      {
-       "id": "20270218-4",
-       "text": "写当天笔记",
+       "id": "20270218-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270218-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“为一次成功实际付出了多少成本”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270218-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-19",
-     "label": "约束准出",
-     "goal": "模型输出变成动作之前要过哪些检查",
+     "label": "质量与成本取舍",
+     "goal": "同一组结果分别从质量底线和预算做决定",
      "tasks": [
       {
-       "id": "20270219-1",
-       "text": "读两种做法：OpenHands 让模型给动作标风险等级再按策略确认；Codex 的 guardian 让独立 agent 审查",
-       "min": 40,
-       "links": [
-        {
-         "label": "OpenHands security",
-         "url": "https://github.com/OpenHands/software-agent-sdk/tree/main/openhands-sdk/openhands/sdk/security"
-        },
-        {
-         "label": "Codex guardian",
-         "url": "https://github.com/openai/codex/tree/main/codex-rs/core/src/guardian"
-        }
-       ]
-      },
-      {
-       "id": "20270219-2",
-       "text": "设计一条校验链：格式校验 → 业务规则 → 可逆性和风险分级 → 确认，让 AI 实现在一个会触发动作的工具上",
-       "min": 60
-      },
-      {
-       "id": "20270219-3",
-       "text": "故意构造 3 个越界输出，看分别在哪一步被拦住",
-       "min": 30
-      },
-      {
-       "id": "20270219-4",
-       "text": "跑微软的审批回执 notebook：审批绑定到动作的哈希上，逐个触发“审批后改金额”“拿 A 的审批执行 B”“审批过期”三种拦截；回头看你的校验链，“确认”这一步绑定了动作的哪些字段",
-       "min": 40,
-       "links": [
-        {
-         "label": "审批回执 notebook",
-         "url": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/18-securing-ai-agents/code_samples/human-authorization-receipts.ipynb"
-        },
-        {
-         "label": "课程正文",
-         "url": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/18-securing-ai-agents/README.md"
-        }
-       ]
-      },
-      {
-       "id": "20270219-5",
-       "text": "写当天笔记",
+       "id": "20270219-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270219-k2",
+       "text": "先预测行为，再读TradingAgents · create_tier_client。",
+       "min": 30,
+       "links": [
+        {
+         "label": "TradingAgents · create_tier_client",
+         "url": "https://github.com/TauricResearch/TradingAgents/blob/c4544913a14ed3df5f1ed7b9e8483270ce20682a/tradingagents/llm_clients/factory.py#L142"
+        }
+       ]
+      },
+      {
+       "id": "20270219-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270219-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“为一次成功实际付出了多少成本”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270219-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-20",
-     "label": "skill 供应链与安全总结",
-     "goal": "skill 本身也可能是攻击入口",
+     "label": "迁移判断：路由与系统权衡",
+     "goal": "换小模型平均成本下降，但重试变多，怎么决定是否保留？",
      "tasks": [
       {
-       "id": "20270220-1",
-       "text": "读 ClawHub 恶意 skill 事件：指令藏在 SKILL.md 里。对照 Hermes 自动生成 skill 的风险",
-       "min": 40,
+       "id": "20270220-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270220-k2",
+       "text": "先独立回答上方情境，再对照claw0 s09 · get_stats 与 TradingAgents · build_llm_kwargs。",
+       "min": 30,
        "links": [
         {
-         "label": "Snyk 分析",
-         "url": "https://snyk.io/articles/clawdhub-malicious-campaign-ai-agent-skills/"
+         "label": "claw0 s09 · get_stats",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s09_resilience.py#L879"
         },
         {
-         "label": "Unit 42 分析",
-         "url": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/"
+         "label": "TradingAgents · build_llm_kwargs",
+         "url": "https://github.com/TauricResearch/TradingAgents/blob/c4544913a14ed3df5f1ed7b9e8483270ce20682a/tradingagents/llm_clients/factory.py#L94"
         }
        ]
       },
       {
-       "id": "20270220-2",
-       "text": "扫一眼 OWASP 的 GenAI 安全风险列表，补上本周没碰到的风险",
-       "min": 20,
-       "links": [
-        {
-         "label": "OWASP GenAI",
-         "url": "https://genai.owasp.org/"
-        }
-       ]
+       "id": "20270220-k3",
+       "text": "对比本周另一实现，写出只改一处的意见、代价和验证办法。",
+       "min": 20
       },
       {
-       "id": "20270220-3",
-       "text": "写《agent 安全：从提示注入到执行层》：风险、实验结果、你会怎么设计",
-       "min": 80
+       "id": "20270220-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“为一次成功实际付出了多少成本”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270220-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-21",
-     "label": "第 13 周复盘",
-     "goal": "复盘 + 补课日：没做完的任务在今天补上",
+     "label": "第 13 周轻复盘",
+     "goal": "复盘本周的一个判断：为一次成功实际付出了多少成本",
      "tasks": [
       {
-       "id": "20270221-1",
-       "text": "补完本周没做完的任务",
-       "min": 60
+       "id": "20270221-k1",
+       "text": "先做一项到期的延迟题；没有到期项就选一条旧误解闭卷复述。",
+       "min": 15
       },
       {
-       "id": "20270221-2",
-       "text": "把本周笔记汇总成一篇周记，挑一篇整理发到 blog",
-       "min": 40
-      },
-      {
-       "id": "20270221-3",
-       "text": "选看：Berkeley Agentic AI 课里 Dawn Song 讲 agent 安全的那一讲",
-       "min": 60,
-       "links": [
-        {
-         "label": "Berkeley Agentic AI 课程页（有录像链接）",
-         "url": "https://rdi.berkeley.edu/agentic-ai/f25"
-        }
-       ]
-      },
-      {
-       "id": "20270221-4",
-       "text": "review 清单：补本周见过的例子（旋钮 7 权限与安全边界、14 运行环境）",
-       "min": 20,
+       "id": "20270221-k2",
+       "text": "双周复盘：看实际满 7 天的陌生题和深挖耗时，只决定一项保留或缩减。",
+       "min": 15,
        "links": [
         {
          "label": "review 清单",
          "url": "https://github.com/fuCking-Life/agent-learning/blob/main/checklist/agent-design-review.md"
         }
        ]
-      },
-      {
-       "id": "20270221-5",
-       "text": "看一眼下周计划，有疑问就记下来",
-       "min": 10
       }
      ]
     }
@@ -3848,279 +3722,264 @@
   {
    "n": 14,
    "title": "第 14 周",
-   "theme": "可观测、持久执行与 GUI agent",
+   "theme": "读陌生系统",
    "days": [
     {
      "date": "2027-02-22",
-     "label": "接上 tracing",
-     "goal": "用标准格式记录 agent 每一步",
+     "label": "找控制循环",
+     "goal": "选一份短实现，标出继续和退出条件",
      "tasks": [
       {
-       "id": "20270222-1",
-       "text": "读 OTel GenAI agent span 规范：invoke_agent 和 invoke_workflow 的区别，工具调用 span 记录哪些字段",
-       "min": 40,
-       "links": [
-        {
-         "label": "规范",
-         "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md"
-        }
-       ]
-      },
-      {
-       "id": "20270222-2",
-       "text": "用 uvx arize-phoenix serve 本地起 Phoenix，让 AI 给 learn-claude-code 按规范手写 invoke_agent、chat、execute_tool 三种 span（自动埋点看不到 agent 和工具这两层）",
-       "min": 70,
-       "links": [
-        {
-         "label": "Phoenix",
-         "url": "https://github.com/Arize-ai/phoenix"
-        }
-       ]
-      },
-      {
-       "id": "20270222-3",
-       "text": "在 Phoenix 里看一次完整运行：哪一步最慢、哪一步 token 最多",
-       "min": 30
-      },
-      {
-       "id": "20270222-4",
-       "text": "写当天笔记",
+       "id": "20270222-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270222-k2",
+       "text": "先预测行为，再读mini-swe-agent · run。",
+       "min": 30,
+       "links": [
+        {
+         "label": "mini-swe-agent · run",
+         "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py#L88"
+        }
+       ]
+      },
+      {
+       "id": "20270222-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270222-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“陌生系统的控制权和失败出口在哪里”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270222-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-23",
-     "label": "持久执行",
-     "goal": "执行状态交给 Temporal：进程崩了从哪一步接着跑",
+     "label": "追一次工具调用",
+     "goal": "追踪参数从生成到执行再到结果回传",
      "tasks": [
       {
-       "id": "20270223-1",
-       "text": "读 Temporal AI Cookbook《Durable agent with tools》：activity、workflow、worker、starter 四个文件各管什么",
-       "min": 40,
-       "links": [
-        {
-         "label": "原文",
-         "url": "https://docs.temporal.io/ai-cookbook/durable-agent-with-tools"
-        }
-       ]
-      },
-      {
-       "id": "20270223-2",
-       "text": "本地 temporal server start-dev，让 AI 把示例换成 DeepSeek 跑通",
-       "min": 60,
-       "links": [
-        {
-         "label": "Temporal CLI",
-         "url": "https://docs.temporal.io/cli"
-        }
-       ]
-      },
-      {
-       "id": "20270223-3",
-       "text": "实验：工具调用中途杀掉 worker 再重启，读事件历史：从哪一步恢复，工具有没有被重复执行；再读书第 8 章的幂等键示例：怎么让重试不会重复执行同一个操作",
-       "min": 50,
-       "links": [
-        {
-         "label": "书第 8 章：部署智能体（参考）",
-         "url": "https://yixiangshijie.github.io/ai-agents-in-action-2nd-edition-cn/#/cn-book/8.部署智能体与智能体系统"
-        },
-        {
-         "label": "幂等键示例代码",
-         "url": "https://github.com/cxbxmxcx/AI-Agent-Workflows/blob/main/chapter_08/06_idempotent_key_example.py"
-        }
-       ]
-      },
-      {
-       "id": "20270223-4",
-       "text": "写当天笔记",
+       "id": "20270223-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270223-k2",
+       "text": "先预测行为，再读mini-swe-agent · execute_actions。",
+       "min": 30,
+       "links": [
+        {
+         "label": "mini-swe-agent · execute_actions",
+         "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py#L154"
+        }
+       ]
+      },
+      {
+       "id": "20270223-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270223-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“陌生系统的控制权和失败出口在哪里”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270223-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-24",
-     "label": "状态与续跑",
-     "goal": "长任务中断后怎么接着做",
+     "label": "找状态写入点",
+     "goal": "标记谁写入历史，哪些状态不可恢复",
      "tasks": [
       {
-       "id": "20270224-1",
-       "text": "读 LangGraph 的持久化文档：checkpoint、thread、interrupt",
+       "id": "20270224-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270224-k2",
+       "text": "先预测行为，再读mini-swe-agent · add_messages。",
        "min": 30,
        "links": [
         {
-         "label": "文档",
-         "url": "https://docs.langchain.com/oss/python/langgraph/persistence"
+         "label": "mini-swe-agent · add_messages",
+         "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py#L69"
         }
        ]
       },
       {
-       "id": "20270224-2",
-       "text": "实验：3 个节点 + SqliteSaver + interrupt() 做审批；跑到一半杀掉进程，用 thread_id 续跑，再从历史 checkpoint 分叉一次",
-       "min": 70,
-       "links": [
-        {
-         "label": "LangGraph",
-         "url": "https://github.com/langchain-ai/langgraph"
-        }
-       ]
-      },
-      {
-       "id": "20270224-3",
-       "text": "对照 Temporal 的事件历史、s10 的任务系统、Codex 的 rollout、OpenHands 的事件日志：状态存哪、哪些没存、恢复时会不会重复执行工具，写成一张表",
-       "min": 40
-      },
-      {
-       "id": "20270224-4",
-       "text": "写当天笔记",
+       "id": "20270224-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270224-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“陌生系统的控制权和失败出口在哪里”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270224-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-25",
-     "label": "浏览器 agent",
-     "goal": "可访问性树、截图、写代码操作，三条路线",
+     "label": "找权限执行点",
+     "goal": "区分提示中的要求和实际执行的限制",
      "tasks": [
       {
-       "id": "20270225-1",
-       "text": "读《Building Browser Agents》里可访问性树和截图的对比部分",
+       "id": "20270225-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270225-k2",
+       "text": "先预测行为，再读mini-swe-agent · execute_actions。",
        "min": 30,
        "links": [
         {
-         "label": "论文",
-         "url": "https://arxiv.org/html/2511.19477"
+         "label": "mini-swe-agent · execute_actions",
+         "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py#L156"
         }
        ]
       },
       {
-       "id": "20270225-2",
-       "text": "同一个只读网页任务（不提交表单），分别用 Playwright MCP、Playwright CLI + skills、browser-use（模型写 Python 操作浏览器）做一遍",
-       "min": 80,
-       "links": [
-        {
-         "label": "Playwright MCP",
-         "url": "https://github.com/microsoft/playwright-mcp"
-        },
-        {
-         "label": "Playwright CLI",
-         "url": "https://github.com/microsoft/playwright-cli"
-        },
-        {
-         "label": "browser-use",
-         "url": "https://github.com/browser-use/browser-use"
-        }
-       ]
-      },
-      {
-       "id": "20270225-3",
-       "text": "对比 token 和成功率，记录哪些地方必须看截图",
-       "min": 30
-      },
-      {
-       "id": "20270225-4",
-       "text": "写当天笔记",
+       "id": "20270225-k3",
+       "text": "从 execute_actions 追到环境交界；未核对具体环境前，不把没在此处看到限制推断为全局没有限制。",
        "min": 20
+      },
+      {
+       "id": "20270225-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“陌生系统的控制权和失败出口在哪里”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270225-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-26",
-     "label": "手机 GUI agent",
-     "goal": "约束准出的真实实现，和端云分工",
+     "label": "对比另一种实现",
+     "goal": "只对比一个关键差异，说明各自适用条件",
      "tasks": [
       {
-       "id": "20270226-1",
-       "text": "读 Open-AutoGLM：截屏 → do(action) → ADB 执行；重点看“请人接管”、敏感操作确认回调、黑屏时自动请求接管（只读，真跑要视觉模型）",
-       "min": 60,
-       "links": [
-        {
-         "label": "Open-AutoGLM",
-         "url": "https://github.com/zai-org/Open-AutoGLM"
-        }
-       ]
-      },
-      {
-       "id": "20270226-2",
-       "text": "读 OpenPhone 的架构部分：端侧 3B 模型做什么、什么时候交给云端",
-       "min": 50,
-       "links": [
-        {
-         "label": "OpenPhone",
-         "url": "https://arxiv.org/html/2510.22009v2"
-        }
-       ]
-      },
-      {
-       "id": "20270226-3",
-       "text": "和昨天的浏览器 agent、上周的约束准出对比：手机上哪些动作必须人来确认",
-       "min": 30
-      },
-      {
-       "id": "20270226-4",
-       "text": "写当天笔记",
+       "id": "20270226-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270226-k2",
+       "text": "先预测行为，再读mini-swe-agent · query 与 learn-claude-code s01 · agent_loop。",
+       "min": 30,
+       "links": [
+        {
+         "label": "mini-swe-agent · query",
+         "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py#L130"
+        },
+        {
+         "label": "learn-claude-code s01 · agent_loop",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s01_agent_loop/code.py#L96"
+        }
+       ]
+      },
+      {
+       "id": "20270226-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270226-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“陌生系统的控制权和失败出口在哪里”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270226-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-27",
-     "label": "整理成文",
-     "goal": "可观测、持久执行、GUI agent 三块收口",
+     "label": "迁移判断：读陌生系统",
+     "goal": "把一个没读过的开源 Agent 画成一页图，注明没有证据的地方。",
      "tasks": [
       {
-       "id": "20270227-1",
-       "text": "写《让 agent 可观测、可续跑》：tracing 怎么接、崩了怎么接着跑、状态怎么存",
-       "min": 80
+       "id": "20270227-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
       },
       {
-       "id": "20270227-2",
-       "text": "把本周发现补进 review 清单旋钮 5、10、13",
+       "id": "20270227-k2",
+       "text": "先独立回答上方情境，再对照mini-swe-agent · serialize 与 learn-claude-code s16 · event。",
        "min": 30,
        "links": [
         {
-         "label": "review 清单",
-         "url": "https://github.com/fuCking-Life/agent-learning/blob/main/checklist/agent-design-review.md"
+         "label": "mini-swe-agent · serialize",
+         "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py#L159"
+        },
+        {
+         "label": "learn-claude-code s16 · event",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s16_workflow_runtime/code.py#L413"
         }
        ]
       },
       {
-       "id": "20270227-3",
-       "text": "回看第 9 周的 10 条用例，现在会怎么改",
-       "min": 30
+       "id": "20270227-k3",
+       "text": "对比本周另一实现，写出只改一处的意见、代价和验证办法。",
+       "min": 20
+      },
+      {
+       "id": "20270227-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“陌生系统的控制权和失败出口在哪里”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270227-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-02-28",
-     "label": "第 14 周复盘",
-     "goal": "复盘 + 补课日：没做完的任务在今天补上",
+     "label": "第 14 周轻复盘",
+     "goal": "复盘本周的一个判断：陌生系统的控制权和失败出口在哪里",
      "tasks": [
       {
-       "id": "20270228-1",
-       "text": "补完本周没做完的任务",
-       "min": 60
+       "id": "20270228-k1",
+       "text": "先做一项到期的延迟题；没有到期项就选一条旧误解闭卷复述。",
+       "min": 15
       },
       {
-       "id": "20270228-2",
-       "text": "把本周笔记汇总成一篇周记，挑一篇整理发到 blog",
-       "min": 40
-      },
-      {
-       "id": "20270228-3",
-       "text": "review 清单：补本周见过的例子（旋钮 5 状态与记忆、10 可观测性、13 长任务接力）",
-       "min": 20,
+       "id": "20270228-k2",
+       "text": "选至多两个本周关键判断，核对首答与下次日期；不重复建卡。",
+       "min": 15,
        "links": [
         {
          "label": "review 清单",
          "url": "https://github.com/fuCking-Life/agent-learning/blob/main/checklist/agent-design-review.md"
         }
        ]
-      },
-      {
-       "id": "20270228-4",
-       "text": "看一眼下周计划，有疑问就记下来",
-       "min": 10
       }
      ]
     }
@@ -4129,241 +3988,264 @@
   {
    "n": 15,
    "title": "第 15 周",
-   "theme": "训练入门、框架对比、收官",
+   "theme": "独立设计评审",
    "days": [
     {
      "date": "2027-03-01",
-     "label": "agentic RL 概念",
-     "goal": "agent 能力是怎么训练出来的",
+     "label": "明确目标与非目标",
+     "goal": "选一个没评审过的场景，明确成功条件",
      "tasks": [
       {
-       "id": "20270301-1",
-       "text": "读《A Practitioner's Guide to Multi-turn Agentic RL》的结论部分：先 SFT 后 RL、奖励要细",
-       "min": 60,
+       "id": "20270301-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270301-k2",
+       "text": "先预测行为，再读learn-claude-code s17 · set_goal。",
+       "min": 30,
        "links": [
         {
-         "label": "论文",
-         "url": "https://arxiv.org/html/2510.01132v2"
+         "label": "learn-claude-code s17 · set_goal",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s17_goal_loop/code.py#L296"
         }
        ]
       },
       {
-       "id": "20270301-2",
-       "text": "搞懂几个词：SFT、RL、奖励函数、GRPO、LoRA，各用一句话讲清楚",
-       "min": 40
-      },
-      {
-       "id": "20270301-3",
-       "text": "想一想：你写的评估用例，怎么变成训练用的奖励",
-       "min": 30
-      },
-      {
-       "id": "20270301-4",
-       "text": "写当天笔记",
+       "id": "20270301-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270301-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“你的设计在什么条件下会失效”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270301-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-03-02",
-     "label": "OpenPipe ART 与 RULER",
-     "goal": "不用 GPU，先看奖励怎么打",
+     "label": "最简方案",
+     "goal": "先提出不依赖多 Agent 的最小方案",
      "tasks": [
       {
-       "id": "20270302-1",
-       "text": "读 ART 的 README：轨迹 → 奖励函数 → 训练 LoRA → 热加载（本地训练要 NVIDIA GPU，今天不训练）",
-       "min": 40,
-       "links": [
-        {
-         "label": "ART",
-         "url": "https://github.com/OpenPipe/ART"
-        }
-       ]
+       "id": "20270302-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
       },
       {
-       "id": "20270302-2",
-       "text": "用它的 RULER，judge 设成 deepseek-flash，给同一任务的 4 条 tau2 轨迹打相对分，读它的理由",
-       "min": 70,
-       "links": [
-        {
-         "label": "ruler.py",
-         "url": "https://github.com/OpenPipe/ART/blob/main/src/art/rewards/ruler.py"
-        }
-       ]
-      },
-      {
-       "id": "20270302-3",
-       "text": "对比 RULER 的相对打分和 tau2 的规则分：哪个更适合当训练奖励（可选：用 mlx-lm-lora 在 Mac 上试一个很小的 GRPO）",
+       "id": "20270302-k2",
+       "text": "先预测行为，再读mini-swe-agent · step。",
        "min": 30,
        "links": [
         {
-         "label": "mlx-lm-lora",
-         "url": "https://github.com/Goekdeniz-Guelmez/mlx-lm-lora"
+         "label": "mini-swe-agent · step",
+         "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py#L126"
         }
        ]
       },
       {
-       "id": "20270302-4",
-       "text": "写当天笔记",
+       "id": "20270302-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270302-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“你的设计在什么条件下会失效”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270302-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-03-03",
-     "label": "框架对比（一）",
-     "goal": "OpenAI 的 handoff vs Claude 的 subagent",
+     "label": "最坏失败路径",
+     "goal": "找最昂贵的失败路径，给出证据缺口",
      "tasks": [
       {
-       "id": "20270303-1",
-       "text": "用两个 SDK 各做同一个小 agent（2 个工具 + 1 次交给第二个 agent），关掉 OpenAI SDK 默认上传的 tracing",
-       "min": 70,
-       "links": [
-        {
-         "label": "OpenAI Agents SDK",
-         "url": "https://github.com/openai/openai-agents-python"
-        },
-        {
-         "label": "Claude Agent SDK",
-         "url": "https://github.com/anthropics/claude-agent-sdk-python"
-        }
-       ]
+       "id": "20270303-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
       },
       {
-       "id": "20270303-2",
-       "text": "打印第二个 agent 实际看到的上下文：handoff 带着原对话历史，subagent 只拿到任务",
-       "min": 40
-      },
-      {
-       "id": "20270303-3",
-       "text": "同一条规则分别做成 guardrail 和 hook，对比触发时机；顺带看 OpenAI 新的 SandboxAgent",
+       "id": "20270303-k2",
+       "text": "先预测行为，再读claw0 s08 · _recovery_scan。",
        "min": 30,
        "links": [
         {
-         "label": "SandboxAgent",
-         "url": "https://github.com/openai/openai-agents-python/blob/main/docs/sandbox/guide.md"
+         "label": "claw0 s08 · _recovery_scan",
+         "url": "https://github.com/shareAI-lab/claw0/blob/0fbf0eb1bd6515fa5b8faf90067b47128df8f45a/sessions/zh/s08_delivery.py#L367"
         }
        ]
+      },
+      {
+       "id": "20270303-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
+      },
+      {
+       "id": "20270303-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“你的设计在什么条件下会失效”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270303-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-03-04",
-     "label": "框架对比（二）",
-     "goal": "Google ADK / Pydantic AI + 五框架对比表",
+     "label": "衡量与回退",
+     "goal": "列出何时停止、如何回退和谁复核",
      "tasks": [
       {
-       "id": "20270304-1",
-       "text": "学之前先查一次最新版本和变化",
-       "min": 20,
+       "id": "20270304-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270304-k2",
+       "text": "先预测行为，再读learn-claude-code s16 · remaining。",
+       "min": 30,
        "links": [
         {
-         "label": "ADK",
-         "url": "https://github.com/google/adk-python"
-        },
-        {
-         "label": "Pydantic AI",
-         "url": "https://github.com/pydantic/pydantic-ai"
+         "label": "learn-claude-code s16 · remaining",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s16_workflow_runtime/code.py#L397"
         }
        ]
       },
       {
-       "id": "20270304-2",
-       "text": "ADK 通过 LiteLlm 接 DeepSeek，对比 SequentialAgent（代码定流程）和 LLM 自己决定转交",
-       "min": 50
+       "id": "20270304-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
+       "min": 20
       },
       {
-       "id": "20270304-3",
-       "text": "Pydantic AI：故意让结构化输出校验失败，在 trace 里看自动重试",
-       "min": 30
+       "id": "20270304-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“你的设计在什么条件下会失效”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
       },
       {
-       "id": "20270304-4",
-       "text": "把 5 个框架放进一张对比表：谁掌控流程、多 agent 怎么协作、状态存哪",
-       "min": 40
+       "id": "20270304-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-03-05",
-     "label": "review 清单 v2",
-     "goal": "把 15 周的经验收进清单",
+     "label": "复查薄弱项",
+     "goal": "重答过去需要提示的一个问题，标出变化",
      "tasks": [
       {
-       "id": "20270305-1",
-       "text": "逐个过 16 个旋钮，每个补上最有代表性的例子",
-       "min": 60,
+       "id": "20270305-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
+       "min": 20
+      },
+      {
+       "id": "20270305-k2",
+       "text": "先预测行为，再读learn-claude-code s08 · prepare 与 learn-claude-code s10 · complete_task。",
+       "min": 30,
        "links": [
         {
-         "label": "review 清单",
-         "url": "https://github.com/fuCking-Life/agent-learning/blob/main/checklist/agent-design-review.md"
+         "label": "learn-claude-code s08 · prepare",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s08_context_compact/code.py#L518"
+        },
+        {
+         "label": "learn-claude-code s10 · complete_task",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s10_task_system/code.py#L254"
         }
        ]
       },
       {
-       "id": "20270305-2",
-       "text": "补 JD 里反复出现、清单还没覆盖的点：能力接口、约束准出、上下文和状态",
-       "min": 40
-      },
-      {
-       "id": "20270305-3",
-       "text": "删掉或合并你觉得不再需要的旋钮",
-       "min": 30
-      },
-      {
-       "id": "20270305-4",
-       "text": "写当天笔记",
+       "id": "20270305-k3",
+       "text": "围绕当天目标读已有轨迹或标明纸上推演，只改一个条件，解释结果为何不同。",
        "min": 20
+      },
+      {
+       "id": "20270305-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“你的设计在什么条件下会失效”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270305-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-03-06",
-     "label": "完整设计 review",
-     "goal": "用清单 v2 审一个 agent",
+     "label": "迁移判断：独立设计评审",
+     "goal": "不看参考答案，讲清一个陌生方案的首要风险、替代设计和反例。",
      "tasks": [
       {
-       "id": "20270306-1",
-       "text": "挑一个开源 agent（前面读过的任意一个），用清单 v2 逐项过一遍",
-       "min": 80
-      },
-      {
-       "id": "20270306-2",
-       "text": "写 3 条设计层修改意见，每条写清楚：问题、证据、改法、怎么验证",
-       "min": 50
-      },
-      {
-       "id": "20270306-3",
-       "text": "写当天笔记",
+       "id": "20270306-k1",
+       "text": "先做到期的次日复述、隔周变式或必要的三周抽查，再用剩余时间复习旧卡。",
        "min": 20
+      },
+      {
+       "id": "20270306-k2",
+       "text": "先独立回答上方情境，再对照mini-swe-agent · run 与 learn-claude-code s17 · evaluate_after_turn。",
+       "min": 30,
+       "links": [
+        {
+         "label": "mini-swe-agent · run",
+         "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py#L88"
+        },
+        {
+         "label": "learn-claude-code s17 · evaluate_after_turn",
+         "url": "https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s17_goal_loop/code.py#L360"
+        }
+       ]
+      },
+      {
+       "id": "20270306-k3",
+       "text": "对比本周另一实现，写出只改一处的意见、代价和验证办法。",
+       "min": 20
+      },
+      {
+       "id": "20270306-k4",
+       "text": "随堂闭卷：换未公开的新情境，独立判断“你的设计在什么条件下会失效”。先答再听反馈，必要时再做一题短变式。",
+       "min": 15
+      },
+      {
+       "id": "20270306-k5",
+       "text": "记下首答、证据缺口和下次第一问。重点机制按实际学习日安排复查。",
+       "min": 5
       }
      ]
     },
     {
      "date": "2027-03-07",
-     "label": "收官",
-     "goal": "回顾 15 周，排下一阶段",
+     "label": "第 15 周轻复盘",
+     "goal": "复盘本周的一个判断：你的设计在什么条件下会失效",
      "tasks": [
       {
-       "id": "20270307-1",
-       "text": "补完本周没做完的任务",
-       "min": 60
+       "id": "20270307-k1",
+       "text": "先做一项到期的延迟题；没有到期项就选一条旧误解闭卷复述。",
+       "min": 15
       },
       {
-       "id": "20270307-2",
-       "text": "回顾 review 清单，标出还想深挖的地方",
-       "min": 30,
+       "id": "20270307-k2",
+       "text": "双周复盘：看实际满 7 天的陌生题和深挖耗时，只决定一项保留或缩减。",
+       "min": 15,
        "links": [
         {
          "label": "review 清单",
          "url": "https://github.com/fuCking-Life/agent-learning/blob/main/checklist/agent-design-review.md"
         }
        ]
-      },
-      {
-       "id": "20270307-3",
-       "text": "和 Claude 一起排下一阶段：先做卡车司机助手的 agent 项目，再接语音、搬到端侧（阶段 5）",
-       "min": 40
       }
      ]
     }
