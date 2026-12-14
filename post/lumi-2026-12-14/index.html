@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luna 全双工语音日报（2026-12-14） · Fucking Life</title>
+<meta name="description" content="社区把 AmphionLive-1.0 1.7B 全双工模型移植到 iPhone：在 iPhone Air（12 GB）上飞行模式下完整运行，占用 5.0–5.3 GB 内存，但被打断后要 1.5–2.4 秒才停下，连续说话约 40 秒后会因发热降频">
+<link rel="canonical" href="https://fuCking-Life.github.io/post/lumi-2026-12-14/">
+<meta property="og:title" content="Luna 全双工语音日报（2026-12-14）">
+<meta property="og:description" content="社区把 AmphionLive-1.0 1.7B 全双工模型移植到 iPhone：在 iPhone Air（12 GB）上飞行模式下完整运行，占用 5.0–5.3 GB 内存，但被打断后要 1.5–2.4 秒才停下，连续说话约 40 秒后会因发热降频">
+<meta property="og:url" content="https://fuCking-Life.github.io/post/lumi-2026-12-14/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fucking Life">
+<link rel="alternate" type="application/rss+xml" href="/index.xml" title="Fucking Life">
+<link rel="icon" href="/favicons/favicon.ico">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a956bdad14">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Fucking<span>·</span>Life</a><nav class="nav" aria-label="栏目"><a href="/">首页</a><a class="on" aria-current="page" href="/daily/">日报</a><a href="/categories/每日交易资讯/">交易资讯</a><a href="/categories/agent-学习笔记/">学习笔记</a><a href="/gjd/">追踪国家队</a><a href="/hyd/">行业 ETF</a><a href="/nasdaq/">纳指100</a><a href="/learn/">学习进度</a><a href="/post/">归档</a></nav><button type="button" class="theme-btn" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></div></header>
+<main class="wrap">
+<header class="post-head"><div class="crumb"><a href="/categories/日报/" style="color:var(--c-daily)">日报</a> · <time datetime="2026-12-14T08:00:00+08:00">2026-12-14</time></div><h1>Luna 全双工语音日报（2026-12-14）</h1><div class="post-meta"><span>约 7 分钟</span><a class="tag" href="/tags/lumi/">#lumi</a></div></header>
+<article class="prose" style="--col:var(--c-daily)">
+<p class="digest-meta">时间窗口：12-13 08:48 – 12-14 08:46（新加坡时间）</p>
+<p>本期 3 条：社区把 AmphionLive-1.0 1.7B 全双工模型移植到 iPhone：在 iPhone Air（12 GB）上飞行模式下完整运行，占用 5.0–5.3 GB 内存，但被打断后要 1.5–2.4 秒才停下，连续说话约 40 秒后会因发热降频；Voxt 的 iOS 听写改为边说边流式识别，并在录音时预热 LLM 连接：用 Apple 端上 SFSpeechRecognizer 测试，停止录音到出最终文本的中位时间，短句从 102 ms 降到 54 ms，长段从约 612 ms 降到约 64 ms；“别把整段念给我听，告诉我重点”：在 agent 输出和语音之间加一层 condenser，先用规则判断是否需要压缩，再由关闭推理的 4B 小模型只写出口播版本；屏幕保留完整内容</p>
+<nav class="toc" aria-label="本期目录"><div class="toc-head">本期 3 条</div><ol><li><a href="#社区把-amphionlive-10-17b-全双工模型移植到-iphone在-iphone-air12-gb上飞行模式下完整运行占用-5053-gb-内存但被打断后要-1524-秒才停下连续说话约-40-秒后会因发热降频">社区把 AmphionLive-1.0 1.7B 全双工模型移植到 iPhone：在 iPhone Air（12 GB）上飞行模式下完整运行，占用 5.0–5.3 GB 内存，但被打断后要 1.5–2.4 秒才停下，连续说话约 40 秒后会因发热降频</a><span class="toc-rel" title="相关度 4/5">4</span></li><li><a href="#voxt-的-ios-听写改为边说边流式识别并在录音时预热-llm-连接用-apple-端上-sfspeechrecognizer-测试停止录音到出最终文本的中位时间短句从-102-ms-降到-54-ms长段从约-612-ms-降到约-64-ms">Voxt 的 iOS 听写改为边说边流式识别，并在录音时预热 LLM 连接：用 Apple 端上 SFSpeechRecognizer 测试，停止录音到出最终文本的中位时间，短句从 102 ms 降到 54 ms，长段从约 612 ms 降到约 64 ms</a><span class="toc-rel" title="相关度 3/5">3</span></li><li><a href="#别把整段念给我听告诉我重点在-agent-输出和语音之间加一层-condenser先用规则判断是否需要压缩再由关闭推理的-4b-小模型只写出口播版本屏幕保留完整内容">“别把整段念给我听，告诉我重点”：在 agent 输出和语音之间加一层 condenser，先用规则判断是否需要压缩，再由关闭推理的 4B 小模型只写出口播版本；屏幕保留完整内容</a><span class="toc-rel" title="相关度 3/5">3</span></li></ol></nav>
+<section class="item" id="社区把-amphionlive-10-17b-全双工模型移植到-iphone在-iphone-air12-gb上飞行模式下完整运行占用-5053-gb-内存但被打断后要-1524-秒才停下连续说话约-40-秒后会因发热降频">
+<h3 class="it-title"><span class="it-no">1</span><span>社区把 AmphionLive-1.0 1.7B 全双工模型移植到 iPhone：在 iPhone Air（12 GB）上飞行模式下完整运行，占用 5.0–5.3 GB 内存，但被打断后要 1.5–2.4 秒才停下，连续说话约 40 秒后会因发热降频</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 4/5" aria-label="相关度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="it-chip">前沿语音模型</span><span class="it-chip">端上语音</span><span class="it-chip">话轮控制</span></div>
+<p class="it-src">来源：@RahulGopathi  Rahul Gopathi，个人开发者，不是关注名单里的账号，由全网关键词检索发现。他发布了 Swift / MLX 移植仓库 RahulGopathi/on-device-voice 和 8-bit 权重。我阅读了原帖及其两条自回复、GitHub 仓库 README 和 setups/amphionlive 的说明、Hugging Face 模型卡。没有看演示视频，也没有在手机上复跑；数字都是作者自述。 发帖日期：2026-12-13（原帖新加坡时间 23:00；仓库首次提交 22:05，权重 22:09 上传）。</p>
+<p>作者把 Amphion 团队开源的全双工模型 AmphionLive-1.0 1.7B 移植到 Swift / MLX，在 iPhone Air 上离线运行。手机上跑三个模型：听觉端是 Nemotron-3.5-ASR-Streaming 0.6B（8-bit），大脑是 AmphionLive 微调的 Qwen3-1.7B 加全双工判断头（8-bit），发声端是 Qwen3-TTS 0.6B（4-bit）。作者写三个模型的输出与 Amphion 团队的 Python 参考实现一致。Thinker 用 8-bit 而不是官方的 4-bit，原因是作者发现 4-bit 在相同输入上输出有偏移。说明写这个移植在凉爽的手机上可以完成短对话，能边听边说，遇到 “mm-hmm” 会继续说，用户插话时会停下。局限也写得很直接：需要 12 GB 内存的 iPhone，首次运行要下载 4.5 GB，内存占用 5.0–5.3 GB；连续说话约 40 秒后手机降频，声音会卡顿；用户插话后要 1.5–2.4 秒才停止播报；需要戴耳机避免回声。许可方面，移植本身是 Apache 2.0，但听觉端的 NVIDIA 编码器沿用 OpenMDW-1.1。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+这是目前看到的、能在 iPhone 上完整跑起来的开源全双工模型之一，适合当作 Luna 级联方案的端上对照组，但还不能直接用于产品：5 GB 内存、12 GB 内存门槛、约 40 秒后发热降频，都和长时间导航冲突。最值得对照的是打断延迟：1.5–2.4 秒明显偏慢，可以用同一套车内插话录音，比较它和 Luna 现有 VAD 加流式 ASR 的停播时间。它需要耳机才能避免回声，也说明端上全双工模型同样绕不开回声消除；另外要先确认 NVIDIA 编码器的 OpenMDW-1.1 许可是否允许商用。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/RahulGopathi/status/2132128431357714833">原帖</a> · <a href="https://github.com/RahulGopathi/on-device-voice">代码</a> · <a href="https://huggingface.co/RahulGopathi09/AmphionLive-1.0-1.7B-MLX-8bit">权重</a> · <a href="https://arxiv.org/abs/2612.13684">论文</a></p>
+</section>
+<section class="item" id="voxt-的-ios-听写改为边说边流式识别并在录音时预热-llm-连接用-apple-端上-sfspeechrecognizer-测试停止录音到出最终文本的中位时间短句从-102-ms-降到-54-ms长段从约-612-ms-降到约-64-ms">
+<h3 class="it-title"><span class="it-no">2</span><span>Voxt 的 iOS 听写改为边说边流式识别，并在录音时预热 LLM 连接：用 Apple 端上 SFSpeechRecognizer 测试，停止录音到出最终文本的中位时间，短句从 102 ms 降到 54 ms，长段从约 612 ms 降到约 64 ms</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 3/5" aria-label="相关度 3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="it-chip">端上语音</span><span class="it-chip">语音 agent 工程</span></div>
+<p class="it-src">来源：GitHub sgl-project/sglang-omni  PR #5204《[Voxt] Add live streaming ASR with batch fallback, LLM warmup, and live partials on iOS》，作者 jt-wang，已合入。我阅读了 PR 说明和其中的延迟表。Voxt 是这个仓库里的听写应用，不是对话助手。测试在 Apple M4 上完成，因为 iOS 模拟器没有端上语音服务，没有 iPhone 实测。 发帖日期：2026-12-14（合入时间新加坡时间 06:10）。</p>
+<p>原来的做法是用户点停止后才建立网络连接、上传音频并开始识别。新做法在录音期间按 200 ms 一块把音频流式送去识别，同时预热到 LLM 的 TCP/TLS 连接，并在键盘上显示实时的部分转写。流式识别失败、超时或没有最终结果时，会退回到对完整录音做整段识别；只有整段识别也失败时，才使用最后一次部分转写，而且部分转写不会被当成成功结果返回。测试使用 Apple SFSpeechRecognizer，en-US，开启 requiresOnDeviceRecognition。3.86 秒的短句，停止到最终结果的中位时间从 102 ms 降到 54 ms；36.02 秒的长段，从平均 612 ms 降到约 64 ms。PR 还说明，临时的部分转写只在录音阶段写入 App Group 的共享文件，停止、取消或会话结束时会清除。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+Luna 的端上流式 ASR 本来就是边说边出结果，这个 PR 的价值在于回退设计：流式链路出错时不要把残缺的部分结果当成最终结果，而是用完整录音重跑一次，只有都失败才降级使用部分结果。如果 Luna 在弱网时会把部分请求交给云端，也可以借鉴“说话期间就预热连接”的做法，减少说完之后的等待。表里的数字来自 M4 和英文听写，不能直接当作 iPhone 上中文导航指令的延迟。</p></blockquote>
+<p class="it-links">原帖：<a href="https://github.com/sgl-project/sglang-omni/pull/5204">PR #5204</a> · <a href="https://github.com/sgl-project/sglang-omni/commit/2fcc90876403dc35c801c28983109fe604983c69">提交</a></p>
+</section>
+<section class="item" id="别把整段念给我听告诉我重点在-agent-输出和语音之间加一层-condenser先用规则判断是否需要压缩再由关闭推理的-4b-小模型只写出口播版本屏幕保留完整内容">
+<h3 class="it-title"><span class="it-no">3</span><span>“别把整段念给我听，告诉我重点”：在 agent 输出和语音之间加一层 condenser，先用规则判断是否需要压缩，再由关闭推理的 4B 小模型只写出口播版本；屏幕保留完整内容</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 3/5" aria-label="相关度 3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="it-chip">语音 agent 工程</span><span class="it-chip">agent 与界面</span></div>
+<p class="it-src">来源：@rikkarth  个人开发者，不在关注名单中，由全网关键词检索发现。我阅读了原帖全文，没有看附带的两段视频，也没有找到代码链接。延迟是作者自述，运行环境是 hermes。 发帖日期：2026-12-14（新加坡时间 05:10）。</p>
+<p>作者认为，带 TTS 或全双工的 agent 常常先在屏幕上给出完整回答，再让语音模型把整段念出来，听二十秒左右就会觉得内容拥挤、单调；全双工也没有解决这个问题，因为它通常只是复述后台模型已经给出的内容。他的做法是不再把模型输出直接交给语音模型，而是先经过一层 condenser：先用便宜的确定性规则判断这段回答是否需要压缩，需要时再由关闭推理的 4B 小模型只生成口播版本，屏幕仍显示全部内容。作者给出的延迟是压缩 0.89 秒、开口 0.45 秒，TTS 用 CPU 上的 Piper，没有用 GPU，并说还没有做性能优化。他认为全双工模型应当负责时机，而不是决定说什么内容。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+导航场景里屏幕和语音本来就该分工：路线详情、多个候选地点可以留在屏幕上，语音只说结论和下一步动作。可以在 TTS 前加一层口播改写，短回答直接播报，只有长结果才交给端上小模型压缩，避免每轮都多花接近 1 秒。司机看不到屏幕，压缩时必须保留转向、距离、出口这类关键信息，并用车内场景单独评估是否漏掉了关键信息。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/rikkarth/status/2132221591308083599">原帖</a></p>
+<p>窗口为 12-13 08:48 至 12-14 08:46（新加坡时间）。49 个关注账号中，7 个发了原创或引用帖（不含纯转发和回复）：@ArifiLabs、@ozgul_oncel、@BKJinAI、@andimarafioti、@osanseviero、@ataiiam、@CopilotKit，内容分别是 ArifiLabs 自己的 llama.cpp v1.2.6 本地大模型测速、Sophon-Realtime v2 登上 Hugging Face 趋势榜（v2 已在 12-12 日报收录）、OpenBot 手机 App 上线，以及闲聊，没有与 Luna 直接相关的新内容，均未单列；本期两张来自 X 的卡片都来自全网关键词检索。arXiv 五个查询最新提交仍是 12-10，周末不发布，本窗口没有新论文。关注仓库在窗口内没有与 Luna 相关的正式新版；sherpa-onnx 的 fa-models 和 js-vad 已在上一份日报说明，audio.cpp 的 acemusic 版本和 last-docker-build、llama.cpp 构建、Voxt 每日 beta 未计入。窗口内另有几项提交未单列：llama.cpp 合入 Gradium Phonon TTS 支持（文档写明文本不做数字、日期规范化，且示例为英文模型）；SGLang Omni 为 MiniCPM-o 4.5 全双工加入“静音假设”预起草，在一张 H20-3e 上首个音频 p50 平均提前约 30 ms，属于服务端优化；argmax-oss-swift 修复 WhisperKit 的 noSpeechProb 未计算、导致 noSpeechThreshold 不生效的问题。唤醒与声纹、端上小模型做意图与工具调用在本窗口没有可单列的新内容。</p>
+</section>
+</article>
+<nav class="post-nav" aria-label="同栏目文章"><a class="prev" href="/post/lumi-2026-12-13/"><small>← 上一篇</small>Luna 全双工语音日报（2026-12-13）</a><span class="next none"><small>下一篇 →</small>没有了</span></nav>
+<section class="comments" id="comments" data-repo="fuCking-Life/fuCking-Life.github.io" data-issue-term="pathname"><h2>评论</h2></section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Ermao · <a href="/index.xml">RSS</a></span><span>交易资讯仅为信息整理，不构成投资建议</span></div></footer>
+<script src="/js/site.js?v=a956bdad14" defer></script>
+</body>
+</html>
