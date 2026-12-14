@@ -795,6 +795,8 @@
     function renderChart() {
         var host = document.getElementById("chart");
         var card = document.getElementById("chart-card");
+        var previousLeft = host.scrollLeft;
+        var atEnd = previousLeft + host.clientWidth >= host.scrollWidth - 1;
         host.textContent = "";
         var rows = ITEMS.filter(function (item) { return visible(item, true); });
         var dates = [];
@@ -820,10 +822,17 @@
             var bar = el("b");
             bar.style.height = Math.max(8, Math.round((counts[index] / max) * 72)) + "px";
             button.appendChild(bar);
-            button.appendChild(el("span", null, date.slice(5)));
+            button.appendChild(el("span", "date", date.slice(5)));
             wrap.appendChild(button);
         });
         host.appendChild(wrap);
+        // Start at recent dates, but keep the user's place when filtering by day.
+        host.scrollLeft = atEnd ? host.scrollWidth : previousLeft;
+        var selected = wrap.querySelector(".is-on");
+        if (selected && (selected.offsetLeft < host.scrollLeft ||
+                selected.offsetLeft + selected.offsetWidth > host.scrollLeft + host.clientWidth)) {
+            host.scrollLeft = selected.offsetLeft - (host.clientWidth - selected.offsetWidth) / 2;
+        }
     }
 
     function chip(label, set, clear, value) {
