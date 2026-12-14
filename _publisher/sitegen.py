@@ -617,11 +617,13 @@ GJD_NAV_KEY = "gjd"
 HYD_NAV_KEY = "hyd"
 
 
-def build_nav() -> list[tuple[str, str, str]]:
+def build_nav(*, include_stock: bool = False) -> list[tuple[str, str, str]]:
     nav = [("home", "首页", "/")]
     nav.extend((column.name, column.nav_label, column.nav_target) for column in COLUMNS)
     nav.append((GJD_NAV_KEY, "追踪国家队", "/gjd/"))
     nav.append((HYD_NAV_KEY, "行业 ETF", "/hyd/"))
+    if include_stock:
+        nav.append(("stock-review", "个股复盘", "/stock-review/"))
     nav.append(("nasdaq", "纳指100", "/nasdaq/"))
     nav.append((LEARN_NAV_KEY, "学习进度", "/learn/"))
     nav.append(("archive", "归档", "/post/"))
@@ -1107,7 +1109,6 @@ def render_home(
     hyd_css: str = "",
     stock: dict | None = None,
 ) -> str:
-    review_link = '<a href="/stock-review/">个股复盘</a>' if stock else ''
     intro = (
         '<section class="intro">'
         f'<img src="{PROFILE_IMAGE}" alt="{AUTHOR} 的头像" width="72" height="72">'
@@ -1119,7 +1120,6 @@ def render_home(
         f'<a href="mailto:{EMAIL}">邮箱</a>'
         '<a href="/index.xml">RSS</a>'
         '<a href="/status/">数据状态</a>'
-        f'{review_link}'
         "</div></div></section>"
     )
     # Wide screens: the daily briefs fill the main column; the other columns
@@ -1157,6 +1157,8 @@ def render_home(
         + "</div>"
     )
     extra_head = f'<link rel="stylesheet" href="{esc(hyd_css)}">\n' if hyd_html and hyd_css else ""
+    if stock:
+        extra_head += '<style>@media (min-width:901px) and (max-width:990px){.site-header .nav{gap:12px}}</style>\n'
     return shell.page(
         title=SITE_TITLE,
         description=BIO,
@@ -1449,7 +1451,8 @@ def build_site(root: Path, records: list[PostRecord], daily_dates: list[str] | N
     hyd = load_hyd_home(root)
     stock_path = root / STOCK_HOME_REL
     stock = json.loads(stock_path.read_text(encoding='utf-8')) if stock_path.exists() else None
-    files["index.html"] = render_home(shell, posts, load_gjd_home(root), hyd, hyd_stylesheet(root), stock)
+    home_shell = Shell(shell.asset_version, year, build_nav(include_stock=bool(stock)))
+    files["index.html"] = render_home(home_shell, posts, load_gjd_home(root), hyd, hyd_stylesheet(root), stock)
     files["404.html"] = render_404(shell)
     files["post/index.html"] = render_archive(shell, posts)
 

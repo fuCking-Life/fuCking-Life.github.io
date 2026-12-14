@@ -175,6 +175,16 @@ class PublisherTests(unittest.TestCase):
         removable, kept = sitegen.stale_dirs(SITE, files)
         self.assertEqual((removable, kept), ([], []))
 
+    def test_home_stock_review_navigation(self):
+        summary = self.tmp / sitegen.STOCK_HOME_REL
+        summary.parent.mkdir(exist_ok=True)
+        summary.write_text(json.dumps(dict(day='2026-12-11', up=57, consecutive=15, high=5,
+                                           broken=15, yesterday=1.94, sample=59, org=29)), encoding='utf-8')
+        publish.rebuild_only(self.tmp)
+        nav = self.read('index.html').split('<nav ', 1)[1].split('</nav>', 1)[0]
+        self.assertIn('<a href="/hyd/">行业 ETF</a><a href="/stock-review/">个股复盘</a>', nav)
+        self.assertEqual(nav.count('href="/stock-review/"'), 1)
+
     def test_rebuild_is_stable(self):
         first = publish.rebuild_only(self.tmp)
         self.assertIn("index.html", first)
