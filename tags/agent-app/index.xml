@@ -5,8 +5,15 @@
     <link>https://fuCking-Life.github.io/tags/agent-app/</link>
     <description>带 #agent-app 标签的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 08 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/tags/agent-app/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>每日 AI 与移动端智能体简报（2026-12-14）</title>
+      <link>https://fuCking-Life.github.io/post/agent-app-2026-12-14/</link>
+      <pubDate>Mon, 14 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/agent-app-2026-12-14/</guid>
+      <description>&lt;p&gt;Anemll Forge v0.1.3 让 iPhone 在本机运行 Qwen4-35B-A3B，并加入完全在本机执行的 Local Agent Mode&lt;/p&gt;</description>
+    </item>
     <item>
       <title>每日 AI 与移动端智能体简报（2026-12-08）</title>
       <link>https://fuCking-Life.github.io/post/agent-app-2026-12-08/</link>
