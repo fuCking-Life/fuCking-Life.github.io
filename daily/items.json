@@ -1,5 +1,139 @@
 [
   {
+    "id": "lumi-2026-12-14-amphionlive-iphone",
+    "date": "2026-12-14",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "社区把 AmphionLive-1.0 1.7B 全双工模型移植到 iPhone：在 iPhone Air（12 GB）上飞行模式下完整运行，占用 5.0–5.3 GB 内存，但被打断后要 1.5–2.4 秒才停下，连续说话约 40 秒后会因发热降频",
+    "summary": "社区把 AmphionLive-1.0 1.7B 全双工模型移植到 iPhone：在 iPhone Air（12 GB）上飞行模式下完整运行，占用 5.0–5.3 GB 内存，但被打断后要 1.5–2.4 秒才停下，连续说话约 40 秒后会因发热降频",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "这是目前看到的、能在 iPhone 上完整跑起来的开源全双工模型之一，适合当作 Luna 级联方案的端上对照组，但还不能直接用于产品：5 GB 内存、12 GB 内存门槛、约 40 秒后发热降频，都和长时间导航冲突。最值得对照的是打断延迟：1.5–2.4 秒明显偏慢，可以用同一套车内插话录音，比较它和 Luna 现有 VAD 加流式 ASR 的停播时间。它需要耳机才能避免回声，也说明端上全双工模型同样绕不开回声消除；另外要先确认 NVIDIA 编码器的 OpenMDW-1.1 许可是否允许商用。"
+    },
+    "relevance": 4,
+    "domains": [
+      "全双工",
+      "端侧",
+      "打断与轮次",
+      "iOS"
+    ],
+    "types": [
+      "开源",
+      "模型发布"
+    ],
+    "tags": [
+      "前沿语音模型",
+      "端上语音",
+      "话轮控制"
+    ],
+    "source": {
+      "name": "Rahul Gopathi",
+      "handle": "@RahulGopathi",
+      "identity": "@RahulGopathi  Rahul Gopathi，个人开发者，不是关注名单里的账号，由全网关键词检索发现。他发布了 Swift / MLX 移植仓库 RahulGopathi/on-device-voice 和 8-bit 权重。我阅读了原帖及其两条自回复、GitHub 仓库 README 和 setups/amphionlive 的说明、Hugging Face 模型卡。没有看演示视频，也没有在手机上复跑；数字都是作者自述。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/RahulGopathi/status/2132128431357714833"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/RahulGopathi/on-device-voice"
+      },
+      {
+        "label": "权重",
+        "url": "https://huggingface.co/RahulGopathi09/AmphionLive-1.0-1.7B-MLX-8bit"
+      },
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.13684"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-14/",
+    "posted_at": "2026-12-13"
+  },
+  {
+    "id": "lumi-2026-12-14-voxt-streaming-asr",
+    "date": "2026-12-14",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "Voxt 的 iOS 听写改为边说边流式识别，并在录音时预热 LLM 连接：用 Apple 端上 SFSpeechRecognizer 测试，停止录音到出最终文本的中位时间，短句从 102 ms 降到 54 ms，长段从约 612 ms 降到约 64 ms",
+    "summary": "Voxt 的 iOS 听写改为边说边流式识别，并在录音时预热 LLM 连接：用 Apple 端上 SFSpeechRecognizer 测试，停止录音到出最终文本的中位时间，短句从 102 ms 降到 54 ms，长段从约 612 ms 降到约 64 ms",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "Luna 的端上流式 ASR 本来就是边说边出结果，这个 PR 的价值在于回退设计：流式链路出错时不要把残缺的部分结果当成最终结果，而是用完整录音重跑一次，只有都失败才降级使用部分结果。如果 Luna 在弱网时会把部分请求交给云端，也可以借鉴“说话期间就预热连接”的做法，减少说完之后的等待。表里的数字来自 M4 和英文听写，不能直接当作 iPhone 上中文导航指令的延迟。"
+    },
+    "relevance": 3,
+    "domains": [
+      "语音识别 ASR",
+      "端侧",
+      "语音 Agent"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "端上语音",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "sgl-project/sglang-omni",
+      "handle": "",
+      "identity": "GitHub sgl-project/sglang-omni  PR #5204《[Voxt] Add live streaming ASR with batch fallback, LLM warmup, and live partials on iOS》，作者 jt-wang，已合入。我阅读了 PR 说明和其中的延迟表。Voxt 是这个仓库里的听写应用，不是对话助手。测试在 Apple M4 上完成，因为 iOS 模拟器没有端上语音服务，没有 iPhone 实测。"
+    },
+    "links": [
+      {
+        "label": "PR #5204",
+        "url": "https://github.com/sgl-project/sglang-omni/pull/5204"
+      },
+      {
+        "label": "提交",
+        "url": "https://github.com/sgl-project/sglang-omni/commit/2fcc90876403dc35c801c28983109fe604983c69"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-14/",
+    "posted_at": "2026-12-14"
+  },
+  {
+    "id": "lumi-2026-12-14-speech-condenser",
+    "date": "2026-12-14",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "“别把整段念给我听，告诉我重点”：在 agent 输出和语音之间加一层 condenser，先用规则判断是否需要压缩，再由关闭推理的 4B 小模型只写出口播版本；屏幕保留完整内容",
+    "summary": "“别把整段念给我听，告诉我重点”：在 agent 输出和语音之间加一层 condenser，先用规则判断是否需要压缩，再由关闭推理的 4B 小模型只写出口播版本；屏幕保留完整内容",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "导航场景里屏幕和语音本来就该分工：路线详情、多个候选地点可以留在屏幕上，语音只说结论和下一步动作。可以在 TTS 前加一层口播改写，短回答直接播报，只有长结果才交给端上小模型压缩，避免每轮都多花接近 1 秒。司机看不到屏幕，压缩时必须保留转向、距离、出口这类关键信息，并用车内场景单独评估是否漏掉了关键信息。"
+    },
+    "relevance": 3,
+    "domains": [
+      "语音 Agent",
+      "语音合成 TTS"
+    ],
+    "types": [
+      "技术解读",
+      "观点讨论"
+    ],
+    "tags": [
+      "语音 agent 工程",
+      "agent 与界面"
+    ],
+    "source": {
+      "name": "rikkarth",
+      "handle": "@rikkarth",
+      "identity": "@rikkarth  个人开发者，不在关注名单中，由全网关键词检索发现。我阅读了原帖全文，没有看附带的两段视频，也没有找到代码链接。延迟是作者自述，运行环境是 hermes。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/rikkarth/status/2132221591308083599"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-14/",
+    "posted_at": "2026-12-14"
+  },
+  {
     "id": "lumi-2026-12-13-sglang-omni-false-barge-in",
     "date": "2026-12-13",
     "seq": 1,
