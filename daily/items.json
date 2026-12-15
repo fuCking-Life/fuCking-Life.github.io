@@ -1,5 +1,626 @@
 [
   {
+    "id": "agent-app-2026-12-15-ios-27-3-siri-ai",
+    "date": "2026-12-15",
+    "seq": 1,
+    "source_brief": "agent-app",
+    "title": "Apple 发布 iOS 27.3 正式版：Siri AI 可在多个 Apple App 中执行批量操作，依赖服务器模型的 Siri AI 与 Apple Intelligence 功能开始有每日用量上限",
+    "summary": "Apple 发布 iOS 27.3 正式版：Siri AI 可在多个 Apple App 中执行批量操作，依赖服务器模型的 Siri AI 与 Apple Intelligence 功能开始有每日用量上限",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "Siri AI 能批量处理邮件、照片和文件，也能读取屏幕外的网页内容，说明系统级语音助手正在从回答问题转向直接操作 App 内容。第三方 iOS 语音助手如果通过 Siri 或 Private Cloud Compute 调用 Apple 的模型，就要考虑用户的每日额度：额度用完后功能可能不可用，App 需要给出清楚的提示和降级方案。把能在端侧完成的理解、检索和简单操作留在本机，可以减少对这部分服务器额度的依赖。"
+    },
+    "relevance": 5,
+    "domains": [
+      "苹果生态",
+      "iOS",
+      "语音 Agent"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "iOS 27.3",
+      "Siri AI",
+      "Apple Intelligence",
+      "用量限制"
+    ],
+    "source": {
+      "name": "Apple",
+      "handle": "",
+      "identity": "Apple Newsroom 官方新闻稿；MacRumors（Joe Rossignol 撰文，转录官方发布说明）；Apple 支持文档"
+    },
+    "links": [
+      {
+        "label": "Apple Newsroom：27.3 软件更新",
+        "url": "https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/"
+      },
+      {
+        "label": "MacRumors：iOS 27.3 发布说明",
+        "url": "https://www.macrumors.com/2026/12/14/ios-27-3-release-notes/"
+      },
+      {
+        "label": "Apple 支持：iCloud+ 与 Apple Intelligence、Siri AI",
+        "url": "https://support.apple.com/en-us/127901"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-15/",
+    "posted_at": "2026-12-15"
+  },
+  {
+    "id": "lumi-2026-12-15-fish-audio-realtime1-mini",
+    "date": "2026-12-15",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "Fish Audio 开源 Realtime1-Mini 全双工语音 agent：4.86B 的 ATD 话轮检测器每 320 ms 输出一次判断，区分“可能说完”“又接着说”“附和”和“旁人声音”，在可能说完时先起草回复，用户接着说就丢弃草稿",
+    "summary": "Fish Audio 开源 Realtime1-Mini 全双工语音 agent：4.86B 的 ATD 话轮检测器每 320 ms 输出一次判断，区分“可能说完”“又接着说”“附和”和“旁人声音”，在可能说完时先起草回复，用户接着说就丢弃草稿",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "这套模型太大，不能放进 iPhone，但对 Luna 最有参考价值的是 ATD 的标签设计和状态机：把“可能说完”和“确认说完”分开，在“可能说完”时提前起草回复，用户又开口就丢弃；把附和、旁人说话单独列出来，不当成打断。Luna 的端上 VAD 加流式 ASR 可以沿用这个流程：在短暂停顿时让端上意图模型预先计算，确认结束后直接执行，用户继续说就作废。可以拿 ATD 在服务器上跑车内录音，作为 Luna 端点判断和打断判断的对照，尤其看中文附和和乘客说话两类；如果以后想借鉴或蒸馏它，要先确认许可条款。"
+    },
+    "relevance": 4,
+    "domains": [
+      "全双工",
+      "打断与轮次",
+      "语音 Agent"
+    ],
+    "types": [
+      "开源",
+      "模型发布"
+    ],
+    "tags": [
+      "话轮控制",
+      "前沿语音模型",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Fish Audio",
+      "handle": "@FishAudio",
+      "identity": "@FishAudio  Fish Audio 官方账号，开源 Fish Speech 的团队。我阅读了原帖、Fish Audio 12-14 的博文、Hugging Face 上 realtime1-mini-thinker 和 realtime1-mini-atd 两张模型卡、GitHub 仓库 fishaudio/fish-realtime 的 README 和其中的全双工交互结果表，以及 ATD 技术报告的摘要、架构和评测部分。另外阅读了关注账号 @eustachelb、@sgl_project、@livekit、@0xShug0 的转述。没有试听演示，也没有运行模型；所有数字都是 Fish 自报或引用其报告。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/FishAudio/status/2132520998893129946"
+      },
+      {
+        "label": "博文",
+        "url": "https://fish.audio/blog/fish-audio-realtime1-mini/"
+      },
+      {
+        "label": "ATD 模型卡",
+        "url": "https://huggingface.co/fishaudio/realtime1-mini-atd"
+      },
+      {
+        "label": "Thinker 模型卡",
+        "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/fishaudio/fish-realtime"
+      },
+      {
+        "label": "ATD 技术报告",
+        "url": "https://github.com/fishaudio/fish-realtime/blob/main/docs/Fish_Audio_ATD_Technical_Report.pdf"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-15/",
+    "posted_at": "2026-12-15"
+  },
+  {
+    "id": "agent-app-2026-12-15-gemini-agent-live",
+    "date": "2026-12-15",
+    "seq": 2,
+    "source_brief": "agent-app",
+    "title": "Google 推出新的 Gemini agent：在一个持续的对话里主动提醒并在后台办事；Gemini Live 在 Android 和 iOS 上新增智能体能力，挂断后任务继续执行",
+    "summary": "Google 推出新的 Gemini agent：在一个持续的对话里主动提醒并在后台办事；Gemini Live 在 Android 和 iOS 上新增智能体能力，挂断后任务继续执行",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "主流手机语音助手的方向是：用户说完就可以离开，任务在后台继续，完成后再通知；同时在执行发送、付款等关键动作前要求确认。做端侧语音助手时，可以把「语音交代任务 → 后台执行 → 完成后通知」作为基本流程，并为对外动作设置确认步骤。Google 的后台执行依赖云端虚拟机，端侧方案则要考虑 App 进入后台后系统对运行时间的限制，长任务需要拆分或交给系统允许的后台机制。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音 Agent",
+      "个人 Agent"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "Gemini",
+      "语音助手",
+      "主动式 Agent",
+      "移动端"
+    ],
+    "source": {
+      "name": "Google",
+      "handle": "@GeminiApp",
+      "identity": "Google，The Keyword 官方博客（Josh Woodward 撰文）与 Gemini Apps 发布说明；@GeminiApp（Gemini App 官方账号）"
+    },
+    "links": [
+      {
+        "label": "Google 博客：Meet the new Gemini agent",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+      },
+      {
+        "label": "Gemini Apps 发布说明",
+        "url": "https://gemini.google/release-notes/"
+      },
+      {
+        "label": "X：@GeminiApp 发布帖",
+        "url": "https://x.com/GeminiApp/status/2132521556450701476"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-15/",
+    "posted_at": "2026-12-15"
+  },
+  {
+    "id": "lumi-2026-12-15-sglang-omni-pause-prefetch",
+    "date": "2026-12-15",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "SGLang Omni 级联合入两步提速：停顿 300 ms 就先转写并开始生成回复，说话结束后才播放；再用对话模型判断停顿处的话是否已经说完，判断说完的话轮在静音 600 ms 时就结束，不必等满 800 ms",
+    "summary": "SGLang Omni 级联合入两步提速：停顿 300 ms 就先转写并开始生成回复，说话结束后才播放；再用对话模型判断停顿处的话是否已经说完，判断说完的话轮在静音 600 ms 时就结束，不必等满 800 ms",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "Luna 可以在端上做同样的“停顿时预计算”：静音约 300 ms 时，把流式 ASR 的当前结果交给端上意图模型先跑，确认话轮结束后直接执行；用户接着说就丢弃。这样能把端上模型和工具调用的耗时藏进原本的静音等待里，而且预计算结果不会提前播报。缩短等待要和误切一起评估：#5044 在带停顿的问题上提前回复明显增多，司机报地址、想词时常有长停顿，所以“判断说完就提前结束”应先在中文导航指令和改口录音上测误切率，再决定是否开启。"
+    },
+    "relevance": 4,
+    "domains": [
+      "打断与轮次",
+      "语音 Agent"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "话轮控制",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "sgl-project/sglang-omni",
+      "handle": "",
+      "identity": "GitHub sgl-project/sglang-omni  PR #5001《[2/3][Streaming Cascade] prefetch the reply at a 300 ms speech pause》和 PR #5044《[3/3][Streaming Cascade] end a judged-finished turn at 600 ms of silence》，作者均为 edwingao28，已合入。我阅读了两个 PR 的说明和其中的延迟表。测试在 2×H100 上用 Inkling-2-Mini 级联完成，是服务端数字。"
+    },
+    "links": [
+      {
+        "label": "PR #5001",
+        "url": "https://github.com/sgl-project/sglang-omni/pull/5001"
+      },
+      {
+        "label": "PR #5044",
+        "url": "https://github.com/sgl-project/sglang-omni/pull/5044"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-15/",
+    "posted_at": "2026-12-14"
+  },
+  {
+    "id": "agent-app-2026-12-15-doubao-system-agent-offline",
+    "date": "2026-12-15",
+    "seq": 3,
+    "source_brief": "agent-app",
+    "title": "豆包手机助手于 12 月 14 日 22 时下线系统级智能体服务，包括通过识别屏幕替用户点击、滑动的图形界面智能体",
+    "summary": "豆包手机助手于 12 月 14 日 22 时下线系统级智能体服务，包括通过识别屏幕替用户点击、滑动的图形界面智能体",
+    "insight": {
+      "heading": "对手机 Agent / App 的启发",
+      "body": "通过读屏和模拟操作来跨 App 执行任务，难点不只在模型能力，还在于被操作的 App 是否允许这种自动化。豆包此前已有大量应用声明拒绝屏幕自动化。做手机语音助手时，优先通过 App Intents、快捷指令或应用公开的接口完成操作，比依赖读屏模拟点击更稳定，也更容易得到应用方接受。同时要为某项自动化能力被关闭的情况准备替代路径，不要让核心体验依赖单一的系统级权限。"
+    },
+    "relevance": 4,
+    "domains": [
+      "个人 Agent",
+      "Agent 架构"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "手机 Agent",
+      "GUI 智能体",
+      "豆包",
+      "应用生态"
+    ],
+    "source": {
+      "name": "澎湃新闻",
+      "handle": "",
+      "identity": "澎湃新闻（记者范佳来）；豆包手机助手团队公告"
+    },
+    "links": [
+      {
+        "label": "澎湃新闻：豆包手机今日 22 时下线系统级智能体服务",
+        "url": "https://www.thepaper.cn/newsDetail_forward_34694303"
+      },
+      {
+        "label": "第一财经：豆包手机助手宣布下线系统级智能体服务",
+        "url": "https://www.yicai.com/news/103480857.html"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-15/",
+    "posted_at": "2026-12-14"
+  },
+  {
+    "id": "lumi-2026-12-15-sglang-omni-min-speech-duration",
+    "date": "2026-12-15",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "SGLang Omni 给 VAD 增加“最短语音时长”：要求连续说话达到设定时长才算开口；设为 96 ms 时，背景声触发开口从 7/100 降到 2/100，但打断触发的中位时间晚了约 79 ms",
+    "summary": "SGLang Omni 给 VAD 增加“最短语音时长”：要求连续说话达到设定时长才算开口；设为 96 ms 时，背景声触发开口从 7/100 降到 2/100，但打断触发的中位时间晚了约 79 ms",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "车里的转向灯、颠簸和短促噪声可能让 VAD 误报开口。可以给 Luna 的打断判定加一个最短语音时长，在车内录音上扫描不同取值，画出“背景声误触发率”和“打断延迟”的曲线，再选一个折中值。它只能过滤短声音，分不清乘客说话和司机说话，仍需要和 12-13 日报介绍的误打断恢复，以及声纹或目标说话人判断配合使用。"
+    },
+    "relevance": 4,
+    "domains": [
+      "打断与轮次",
+      "语音 Agent"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "话轮控制",
+      "唤醒与声纹"
+    ],
+    "source": {
+      "name": "sgl-project/sglang-omni",
+      "handle": "",
+      "identity": "GitHub sgl-project/sglang-omni  PR #5043《[VAD] add a minimum speech duration session setting and page field》，作者 edwingao28，已合入。我阅读了 PR 说明、其中的 Full-Duplex-Bench v1.5 对照表，以及同一提交对全双工指南文档的修改。测试在 2×H100 上完成。"
+    },
+    "links": [
+      {
+        "label": "PR #5043",
+        "url": "https://github.com/sgl-project/sglang-omni/pull/5043"
+      },
+      {
+        "label": "提交",
+        "url": "https://github.com/sgl-project/sglang-omni/commit/fc3f5bf5ecaade247f19af9c95f055590f1292bc"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-15/",
+    "posted_at": "2026-12-15"
+  },
+  {
+    "id": "agent-app-2026-12-15-fish-audio-realtime1-mini",
+    "date": "2026-12-15",
+    "seq": 4,
+    "source_brief": "agent-app",
+    "title": "Fish Audio 开放全双工语音智能体核心模型 Realtime1-Mini 的权重：35B 总参数、每 token 激活 3B，直接听原始音频并决定何时说话、等待或调用工具",
+    "summary": "Fish Audio 开放全双工语音智能体核心模型 Realtime1-Mini 的权重：35B 总参数、每 token 激活 3B，直接听原始音频并决定何时说话、等待或调用工具",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "这套方案运行在服务器 GPU 上，不能直接放到手机里，但它把「听懂内容」和「判断轮次」拆成两个模型的做法值得借鉴：一个独立的轻量轮次检测器持续判断用户是说完了、在附和，还是想打断，语音助手就不必只靠静音时长来判断。直接基于原始音频推理，也能保留语气、犹豫等转写会丢掉的信息。评估类似方案时，要把许可条款和端侧算力一起考虑。"
+    },
+    "relevance": 4,
+    "domains": [
+      "语音 Agent",
+      "全双工",
+      "打断与轮次"
+    ],
+    "types": [
+      "模型发布"
+    ],
+    "tags": [
+      "语音智能体",
+      "全双工",
+      "开放权重",
+      "轮次检测"
+    ],
+    "source": {
+      "name": "Fish Audio",
+      "handle": "",
+      "identity": "Fish Audio 官方博客（Jiahua Liu、Shijia Liao、Rissa Cao 署名）"
+    },
+    "links": [
+      {
+        "label": "Fish Audio 博客：Realtime1-Mini",
+        "url": "https://fish.audio/blog/fish-audio-realtime1-mini/"
+      },
+      {
+        "label": "Hugging Face：realtime1-mini-thinker",
+        "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker"
+      },
+      {
+        "label": "GitHub：fishaudio/fish-realtime",
+        "url": "https://github.com/fishaudio/fish-realtime"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-15/",
+    "posted_at": "2026-12-14"
+  },
+  {
+    "id": "lumi-2026-12-15-voxt-ios-audio-frontend",
+    "date": "2026-12-15",
+    "seq": 4,
+    "source_brief": "lumi",
+    "title": "Voxt 的 iOS 录音接入共享的音频前端：95 Hz 高通滤波加按噪声底控制的软增益，并在 iOS 26 上启用蓝牙高音质录音；作者测得耳语提升 13.4 dB，0 dB 信噪比的机舱噪声下 SI-SNR 从 −8.51 dB 升到 +3.67 dB",
+    "summary": "Voxt 的 iOS 录音接入共享的音频前端：95 Hz 高通滤波加按噪声底控制的软增益，并在 iOS 26 上启用蓝牙高音质录音；作者测得耳语提升 13.4 dB，0 dB 信噪比的机舱噪声下 SI-SNR 从 −8.51 dB 升到 +3.67 dB",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "如果 Luna 的 VAD 直接吃原始麦克风音频，可以先确认低频路噪是否会让 VAD 误报，再考虑在 VAD 和流式 ASR 之前加同样的高通滤波和受限增益，并保留一份原始音频用于回声消除和声纹。按噪声底控制增益的思路适合车内：高速行驶时不要把路噪放大。司机常用蓝牙耳机或车载蓝牙，iOS 26 的蓝牙高音质录音值得在 Luna 支持的系统版本上单独测一次识别率；这些数字来自听写片段，不是车内实测。"
+    },
+    "relevance": 3,
+    "domains": [
+      "端侧",
+      "语音识别 ASR",
+      "iOS"
+    ],
+    "types": [
+      "开源",
+      "技术解读"
+    ],
+    "tags": [
+      "端上语音"
+    ],
+    "source": {
+      "name": "sgl-project/sglang-omni",
+      "handle": "",
+      "identity": "GitHub sgl-project/sglang-omni  PR #5235《[Voxt] Wire iOS audio.clean to shared dsp.ProcessFile and enable Bluetooth HQ capture fallback》，作者 jt-wang，已合入。我阅读了 PR 说明和提交内容。Voxt 是这个仓库里的听写应用；测试用的是仓库自带的评测片段，PR 没有说明是在真机还是模拟器上测的。"
+    },
+    "links": [
+      {
+        "label": "PR #5235",
+        "url": "https://github.com/sgl-project/sglang-omni/pull/5235"
+      },
+      {
+        "label": "提交",
+        "url": "https://github.com/sgl-project/sglang-omni/commit/8a28c8c1bb9078f5ae5a0763b4b6510d3cf603bd"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-15/",
+    "posted_at": "2026-12-14"
+  },
+  {
+    "id": "agent-app-2026-12-15-claude-home-screen-widgets",
+    "date": "2026-12-15",
+    "seq": 5,
+    "source_brief": "agent-app",
+    "title": "Anthropic 在 Claude 的 iPhone、iPad 和 Android App 中推出主屏小组件测试版：用户用对话描述想看的内容，Claude 生成小组件",
+    "summary": "Anthropic 在 Claude 的 iPhone、iPad 和 Android App 中推出主屏小组件测试版：用户用对话描述想看的内容，Claude 生成小组件",
+    "insight": {
+      "heading": "对移动端 AI App 的启发",
+      "body": "主屏小组件是用户不打开 App 也能看到 AI 结果的入口。AI 助手可以把常用信息，例如下一次会议、待办或每日简报，放到主屏上定时更新，减少用户主动打开 App 的次数。需要注意后台刷新频率和用量消耗：如果每次刷新都调用云端模型，成本和额度都会累积，适合把变化不频繁的内容缓存起来。"
+    },
+    "relevance": 3,
+    "domains": [
+      "iOS",
+      "个人 Agent"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "Claude",
+      "主屏小组件",
+      "iOS",
+      "移动端"
+    ],
+    "source": {
+      "name": "Anthropic",
+      "handle": "",
+      "identity": "Anthropic，Claude 更新日志"
+    },
+    "links": [
+      {
+        "label": "Claude 更新日志：Ask Claude for a Home Screen widget",
+        "url": "https://claude.com/changelog/home-screen-widgets-from-claude"
+      },
+      {
+        "label": "Claude 帮助：iOS 主屏小组件",
+        "url": "https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-15/",
+    "posted_at": "2026-12-14"
+  },
+  {
+    "id": "lumi-2026-12-15-mcu-kws-barge-in",
+    "date": "2026-12-15",
+    "seq": 5,
+    "source_brief": "lumi",
+    "title": "微控制器上的流式关键词唤醒与打断：待机唤醒直接用原始麦克风音频，播报时才走回声消除；每一轮结束时同时重置回声消除和自动增益的状态，避免上一轮的增益带到下一轮",
+    "summary": "微控制器上的流式关键词唤醒与打断：待机唤醒直接用原始麦克风音频，播报时才走回声消除；每一轮结束时同时重置回声消除和自动增益的状态，避免上一轮的增益带到下一轮",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "Luna 在 iPhone 上不需要微控制器的内存技巧，但前端分工值得借鉴：唤醒检测尽量用未经处理的原始音频，回声消除主要服务播报期间的打断和识别；并且每轮对话结束时检查回声消除和自动增益状态是否被正确重置，避免长导航会话里残留状态影响下一轮。可以在车内播报导航语音时录一组打断样本，比较“每轮重置”和“连续运行”两种设置下的打断检出率。论文的打断部分只有模拟结果，不能当作实测性能。"
+    },
+    "relevance": 3,
+    "domains": [
+      "打断与轮次",
+      "语音 Agent",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "唤醒与声纹",
+      "话轮控制",
+      "论文"
+    ],
+    "source": {
+      "name": "arXiv",
+      "handle": "",
+      "identity": "arXiv:2612.18764  论文《Algorithm-Architecture-Front-End Co-Design for Streaming Keyword Spotting and Barge-In on Non-Cacheable-Memory IoT Microcontrollers》，作者 Yanbo Li（独立研究者），投稿 IEEE/ACM TASLP。周一（12-14）的 arXiv 公布中首次出现，此前日报未收录。我阅读了摘要、HTML 正文中的前端路由与重置部分、局限一节和结论。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.18764"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-15/",
+    "posted_at": "2026-12-12"
+  },
+  {
+    "id": "agent-app-2026-12-15-openai-skydive",
+    "date": "2026-12-15",
+    "seq": 6,
+    "source_brief": "agent-app",
+    "title": "OpenAI 在 ChatGPT macOS 桌面 App 中推出 Skydive：用户用语音或文字下指令，它查看屏幕并点击、输入，官方称整体任务速度比原有 computer use 快 10 倍以上",
+    "summary": "OpenAI 在 ChatGPT macOS 桌面 App 中推出 Skydive：用户用语音或文字下指令，它查看屏幕并点击、输入，官方称整体任务速度比原有 computer use 快 10 倍以上",
+    "insight": {
+      "heading": "对语音 Agent 的启发",
+      "body": "Skydive 是 Mac 上的云端功能，但它展示了语音操作界面的几个交互点：用户说话过程中就开始执行，语音和文字可以随时切换，并用屏幕标注代替部分语音回复，让反馈更快。手机语音助手也可以借鉴这种「边听边开始」和「用界面反馈代替长段朗读」的设计，同时保留随时停止的明确入口。"
+    },
+    "relevance": 3,
+    "domains": [
+      "语音 Agent",
+      "Agent 架构"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "语音控制",
+      "Computer Use",
+      "Agent",
+      "macOS"
+    ],
+    "source": {
+      "name": "OpenAI",
+      "handle": "@OpenAI",
+      "identity": "OpenAI 官方发布页；@OpenAI"
+    },
+    "links": [
+      {
+        "label": "OpenAI：Meet Skydive",
+        "url": "https://openai.com/index/meet-skydive/"
+      },
+      {
+        "label": "X：@OpenAI 发布帖",
+        "url": "https://x.com/OpenAI/status/2132557293476823050"
+      },
+      {
+        "label": "9to5Mac 报道",
+        "url": "https://9to5mac.com/2026/12/14/openai-launches-skydive-a-new-way-to-control-your-mac-by-voice-with-chatgpt/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-15/",
+    "posted_at": "2026-12-15"
+  },
+  {
+    "id": "lumi-2026-12-15-hearables-target-speaker-extraction",
+    "date": "2026-12-15",
+    "seq": 6,
+    "source_brief": "lumi",
+    "title": "Hearables 上的低复杂度多通道目标说话人提取：不需要预先录一段目标说话人的声音，而是利用空间线索增强正前方 ±30° 内的说话人，边听边更新说话人特征；注册网络 0.12M 参数，提取网络 0.11M 参数",
+    "summary": "Hearables 上的低复杂度多通道目标说话人提取：不需要预先录一段目标说话人的声音，而是利用空间线索增强正前方 ±30° 内的说话人，边听边更新说话人特征；注册网络 0.12M 参数，提取网络 0.11M 参数",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "车里乘客说话是误触发和误打断的重要来源。这篇论文的思路是用多麦克风的方向信息确定目标说话人，不需要事先注册声纹；如果 Luna 将来能拿到多路麦克风音频，可以考虑用“靠近驾驶员方向”的空间线索辅助判断是谁在说话。iPhone 单机通常只能拿到经过系统处理的音频，能否获得多通道输入需要先确认；另外这是耳机场景，±30° 的设定不能直接套到车内座位布局。"
+    },
+    "relevance": 3,
+    "domains": [
+      "端侧",
+      "语音识别 ASR",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "唤醒与声纹",
+      "端上语音",
+      "论文"
+    ],
+    "source": {
+      "name": "arXiv",
+      "handle": "",
+      "identity": "arXiv:2612.18019  论文《Low-Complexity Multi-Channel Target Speaker Extraction on Hearables with Seamless Speaker Enrollment》，作者 Tongtao Ling、Pengjie Shen、Shulin He 等。周一（12-14）的 arXiv 公布中首次出现，此前日报未收录。我阅读了摘要和 HTML 正文中关于方法、原型设备和结论的部分，没有核对结果表格。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.18019"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-15/",
+    "posted_at": "2026-12-11"
+  },
+  {
+    "id": "agent-app-2026-12-15-deepseek-v4-1-flash-1214",
+    "date": "2026-12-15",
+    "seq": 7,
+    "source_brief": "agent-app",
+    "title": "DeepSeek 更新 DeepSeek-V4.1-Flash-1214：加强智能体能力和电脑操作，并用并行工具调用缩短任务耗时",
+    "summary": "DeepSeek 更新 DeepSeek-V4.1-Flash-1214：加强智能体能力和电脑操作，并用并行工具调用缩短任务耗时",
+    "insight": {
+      "heading": "对 Agent 开发的启发",
+      "body": "并行工具调用是缩短多步任务时间的直接手段：互不依赖的查询可以同时发出，而不是逐个等待。手机语音助手在需要查多个信息源时，也可以把相互独立的工具调用并行执行，以降低用户等待时间；但要注意并行结果的合并顺序和失败处理。"
+    },
+    "relevance": 3,
+    "domains": [
+      "大模型",
+      "Agent 架构"
+    ],
+    "types": [
+      "模型发布"
+    ],
+    "tags": [
+      "DeepSeek",
+      "Agent",
+      "Computer Use",
+      "模型更新"
+    ],
+    "source": {
+      "name": "DeepSeek",
+      "handle": "@deepseek_ai",
+      "identity": "DeepSeek API 文档更新日志；@deepseek_ai（DeepSeek 官方账号）"
+    },
+    "links": [
+      {
+        "label": "DeepSeek API 更新日志",
+        "url": "https://api-docs.deepseek.com/updates"
+      },
+      {
+        "label": "X：@deepseek_ai 发布帖",
+        "url": "https://x.com/deepseek_ai/status/2132452693746864478"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-15/",
+    "posted_at": "2026-12-14"
+  },
+  {
+    "id": "agent-app-2026-12-15-whatsapp-third-party-agents",
+    "date": "2026-12-15",
+    "seq": 8,
+    "source_brief": "agent-app",
+    "title": "Meta 从 12 月 14 日起在多数国家限制 WhatsApp 上的第三方通用 AI 智能体；英国 CMA 发布临时措施，要求 Meta 在调查期间允许竞争方智能体继续使用 WhatsApp",
+    "summary": "Meta 从 12 月 14 日起在多数国家限制 WhatsApp 上的第三方通用 AI 智能体；英国 CMA 发布临时措施，要求 Meta 在调查期间允许竞争方智能体继续使用 WhatsApp",
+    "insight": {
+      "heading": "对移动端 Agent 的启发",
+      "body": "如果一个 AI 助手主要通过别人的聊天平台触达用户，平台规则变化就可能切断这条通道。做手机助手时，应保留自己的 App 或其他入口，并把用户的记忆和任务数据保存在平台之外，这样即使某个渠道关闭，用户也不至于失去助手和历史记录。"
+    },
+    "relevance": 3,
+    "domains": [
+      "个人 Agent"
+    ],
+    "types": [
+      "行业数据"
+    ],
+    "tags": [
+      "AI Agent",
+      "WhatsApp",
+      "平台政策",
+      "监管"
+    ],
+    "source": {
+      "name": "英国竞争与市场管理局",
+      "handle": "",
+      "identity": "英国竞争与市场管理局（CMA），GOV.UK 公告"
+    },
+    "links": [
+      {
+        "label": "GOV.UK：CMA orders Meta to allow rival AI agents access to WhatsApp",
+        "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-15/",
+    "posted_at": "2026-12-14"
+  },
+  {
     "id": "agent-app-2026-12-14-anemll-forge-local-agent",
     "date": "2026-12-14",
     "seq": 1,
