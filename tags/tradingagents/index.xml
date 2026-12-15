@@ -5,8 +5,15 @@
     <link>https://fuCking-Life.github.io/tags/tradingagents/</link>
     <description>带 #TradingAgents 标签的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 22 Nov 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/tags/tradingagents/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>TradingAgents：什么时候能把结果写成经验？（2026-12-16）</title>
+      <link>https://fuCking-Life.github.io/post/learn-agent-2026-12-16/</link>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/learn-agent-2026-12-16/</guid>
+      <description>&lt;p&gt;五个交易日的判断，第二天跌了 8%，现在就该总结失败教训吗？读 TradingAgents v0.7.1 时，我发现记录决策、算出结果、解释原因是三个不同的步骤。以下数字是纸上推演，不是回测成绩。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Agent 学习笔记（2026-11-22）：TradingAgents 的分析师循环，就是 s01</title>
       <link>https://fuCking-Life.github.io/post/learn-agent-2026-11-22/</link>

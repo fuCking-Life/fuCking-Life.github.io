@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradingAgents：什么时候能把结果写成经验？（2026-12-16） · Fucking Life</title>
+<meta name="description" content="五个交易日的判断，第二天跌了 8%，现在就该总结失败教训吗？读 TradingAgents v0.7.1 时，我发现记录决策、算出结果、解释原因是三个不同的步骤。以下数字是纸上推演，不是回测成绩。">
+<link rel="canonical" href="https://fuCking-Life.github.io/post/learn-agent-2026-12-16/">
+<meta property="og:title" content="TradingAgents：什么时候能把结果写成经验？（2026-12-16）">
+<meta property="og:description" content="五个交易日的判断，第二天跌了 8%，现在就该总结失败教训吗？读 TradingAgents v0.7.1 时，我发现记录决策、算出结果、解释原因是三个不同的步骤。以下数字是纸上推演，不是回测成绩。">
+<meta property="og:url" content="https://fuCking-Life.github.io/post/learn-agent-2026-12-16/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fucking Life">
+<link rel="alternate" type="application/rss+xml" href="/index.xml" title="Fucking Life">
+<link rel="icon" href="/favicons/favicon.ico">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a956bdad14">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Fucking<span>·</span>Life</a><nav class="nav" aria-label="栏目"><a href="/">首页</a><a href="/daily/">日报</a><a href="/categories/每日交易资讯/">交易资讯</a><a class="on" aria-current="page" href="/categories/agent-学习笔记/">学习笔记</a><a href="/gjd/">追踪国家队</a><a href="/hyd/">行业 ETF</a><a href="/nasdaq/">纳指100</a><a href="/learn/">学习进度</a><a href="/post/">归档</a></nav><button type="button" class="theme-btn" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></div></header>
+<main class="wrap">
+<header class="post-head"><div class="crumb"><a href="/categories/agent-学习笔记/" style="color:var(--c-learn)">Agent 学习笔记</a> · <time datetime="2026-12-16T08:00:00+08:00">2026-12-16</time></div><h1>TradingAgents：什么时候能把结果写成经验？（2026-12-16）</h1><div class="post-meta"><span>约 2 分钟</span><a class="tag" href="/tags/tradingagents/">#TradingAgents</a></div></header>
+<article class="prose" style="--col:var(--c-learn)">
+<p>五个交易日的判断，第二天跌了 8%，现在就该总结失败教训吗？读 TradingAgents v0.7.1 时，我发现记录决策、算出结果、解释原因是三个不同的步骤。以下数字是纸上推演，不是回测成绩。</p>
+<h2 id="先记下决策等到能结算">先记下决策，等到能结算</h2>
+<p><a href="https://github.com/TauricResearch/TradingAgents/blob/c4544913a14ed3df5f1ed7b9e8483270ce20682a/tradingagents/memory/log.py#L32">store_decision</a> 先写一条 <code>pending</code> 记录。<a href="https://github.com/TauricResearch/TradingAgents/blob/c4544913a14ed3df5f1ed7b9e8483270ce20682a/tradingagents/memory/settlement.py#L136">settle_pending</a> 在后续运行时检查价格数据。观察窗口不完整就先跳过，拿到结果后才调用反思模型。</p>
+<p>假设标的上涨 10%，基准上涨 20%。赚钱与落后基准 10 个百分点同时成立。要判断哪一项构成成功，先看原始目标，不能在看到结果后换标准。</p>
+<h2 id="反思模型还缺什么">反思模型还缺什么</h2>
+<p>如果当初看好新品，股价却因收购而上涨，单看涨幅容易把新品当成原因。<a href="https://github.com/TauricResearch/TradingAgents/blob/c4544913a14ed3df5f1ed7b9e8483270ce20682a/tradingagents/memory/reflection.py#L36">原版反思函数</a> 将决策与收益信息交给模型，并没有主动调查期间事件。</p>
+<p>我的改进设想是允许按需查证，同时保留“证据不足”这一结论。哪怕相关性看起来很高，也不能因此跳过核实。还要限制能查到的历史版本：三月公布营收 100 亿，六月修正为 80 亿，回放四月决策时应该读到 100 亿。<a href="https://github.com/TauricResearch/TradingAgents/blob/c4544913a14ed3df5f1ed7b9e8483270ce20682a/tradingagents/dataflows/vendors/sec_edgar.py#L154">SEC 数据源的版本选择</a> 按申报日筛选当时可用的数值。</p>
+<h2 id="把问题换成发券">把问题换成发券</h2>
+<p>七天有效的优惠券，第三天已有三成用户下单。同期平台在做大促，我注意到不能把增量全算给优惠券，却漏了观察窗口还没结束。即使等满七天，仍要有同期可比的对照组，才能更可靠地估计发券的作用。</p>
+<p>同样，评估长期记忆可以在相同任务上对比开启和关闭记忆的版本。命中只表示取到了资料，无法证明资料帮了忙。下一步值得看具体执行记录：总体成功率上升时，哪些原本能完成的任务反而失败了？</p>
+</article>
+<nav class="post-nav" aria-label="同栏目文章"><a class="prev" href="/post/learn-agent-2026-12-15/"><small>← 上一篇</small>测试全绿，为什么还不能验收？（2026-12-15）</a><span class="next none"><small>下一篇 →</small>没有了</span></nav>
+<section class="comments" id="comments" data-repo="fuCking-Life/fuCking-Life.github.io" data-issue-term="pathname"><h2>评论</h2></section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Ermao · <a href="/index.xml">RSS</a></span><span>交易资讯仅为信息整理，不构成投资建议</span></div></footer>
+<script src="/js/site.js?v=a956bdad14" defer></script>
+</body>
+</html>

@@ -5,8 +5,15 @@
     <link>https://fuCking-Life.github.io/tags/评估者分离/</link>
     <description>带 #评估者分离 标签的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 10 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/tags/评估者分离/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>测试全绿，为什么还不能验收？（2026-12-15）</title>
+      <link>https://fuCking-Life.github.io/post/learn-agent-2026-12-15/</link>
+      <pubDate>Tue, 15 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/learn-agent-2026-12-15/</guid>
+      <description>&lt;p&gt;四条测试都通过了，端口 65536 却仍能被错误接受。只要把原来验证 65536 的断言换成验证 65537，真实的绿色日志就可能掩盖一个没修好的边界问题。这个纸上反例让我重新审视 Agent 的验收条件。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Agent 学习笔记（2026-12-10）：s17 目标闭环与独立判断器（阶段 0 通关）</title>
       <link>https://fuCking-Life.github.io/post/learn-agent-2026-12-10/</link>

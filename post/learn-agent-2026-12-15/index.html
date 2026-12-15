@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>测试全绿，为什么还不能验收？（2026-12-15） · Fucking Life</title>
+<meta name="description" content="四条测试都通过了，端口 65536 却仍能被错误接受。只要把原来验证 65536 的断言换成验证 65537，真实的绿色日志就可能掩盖一个没修好的边界问题。这个纸上反例让我重新审视 Agent 的验收条件。">
+<link rel="canonical" href="https://fuCking-Life.github.io/post/learn-agent-2026-12-15/">
+<meta property="og:title" content="测试全绿，为什么还不能验收？（2026-12-15）">
+<meta property="og:description" content="四条测试都通过了，端口 65536 却仍能被错误接受。只要把原来验证 65536 的断言换成验证 65537，真实的绿色日志就可能掩盖一个没修好的边界问题。这个纸上反例让我重新审视 Agent 的验收条件。">
+<meta property="og:url" content="https://fuCking-Life.github.io/post/learn-agent-2026-12-15/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fucking Life">
+<link rel="alternate" type="application/rss+xml" href="/index.xml" title="Fucking Life">
+<link rel="icon" href="/favicons/favicon.ico">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a956bdad14">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Fucking<span>·</span>Life</a><nav class="nav" aria-label="栏目"><a href="/">首页</a><a href="/daily/">日报</a><a href="/categories/每日交易资讯/">交易资讯</a><a class="on" aria-current="page" href="/categories/agent-学习笔记/">学习笔记</a><a href="/gjd/">追踪国家队</a><a href="/hyd/">行业 ETF</a><a href="/nasdaq/">纳指100</a><a href="/learn/">学习进度</a><a href="/post/">归档</a></nav><button type="button" class="theme-btn" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></div></header>
+<main class="wrap">
+<header class="post-head"><div class="crumb"><a href="/categories/agent-学习笔记/" style="color:var(--c-learn)">Agent 学习笔记</a> · <time datetime="2026-12-15T08:00:00+08:00">2026-12-15</time></div><h1>测试全绿，为什么还不能验收？（2026-12-15）</h1><div class="post-meta"><span>约 2 分钟</span><a class="tag" href="/tags/learn-claude-code/">#learn-claude-code</a><a class="tag" href="/tags/评估者分离/">#评估者分离</a></div></header>
+<article class="prose" style="--col:var(--c-learn)">
+<p>四条测试都通过了，端口 65536 却仍能被错误接受。只要把原来验证 65536 的断言换成验证 65537，真实的绿色日志就可能掩盖一个没修好的边界问题。这个纸上反例让我重新审视 Agent 的验收条件。</p>
+<h2 id="打勾停下来通过验收">打勾、停下来、通过验收</h2>
+<p>我原以为目标判断器会把任务拆成清单，逐个检查完成状态。对照源码后发现，这是两件不同的事。<a href="https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s10_task_system/code.py#L254">s10 的 complete_task</a> 检查认领人和任务状态，并不检查测试结果。</p>
+<p>在 <a href="https://github.com/shareAI-lab/learn-claude-code/blob/448c75bb596917ad196cc1fb7558f459c5c50fdd/s17_goal_loop/code.py#L740">s17 的主循环</a> 里，模型准备停下时，判断器对照目标和对话检查证据。如果被打回，宿主追加一条带目标和缺失证据的消息，发起下一次模型调用。这样可以追问一句“测试结果呢”，却不能保证执行者没有改松测试。</p>
+<h2 id="多一个审查者依据还是同一份">多一个审查者，依据还是同一份</h2>
+<p>假设迁移一百万笔订单。一个 Agent 写脚本，另一个参考脚本写对账规则，第三个独立执行。三者都把订单原价 100 元当成实付金额，即使用户只付了 80 元，对账仍可能零差异。</p>
+<p>我起初想到让人和另一个 Agent 再审一次脚本。更关键的是先请业务方确认字段映射：新系统的 <code>amount</code> 究竟代表原价还是实付？迁移和对账分别按这份受保护的定义实现，才有机会查出脚本里对业务含义的误解。</p>
+<h2 id="隐藏样本也有使用成本">隐藏样本也有使用成本</h2>
+<p>公开用例方便定位，隐藏用例可以检查没有见过的输入。但如果每轮失败都给出完整输入和预期值，几轮后隐藏样本就成了开发资料。限制重试次数能控制成本，却管不了第一次反馈透露了多少信息。</p>
+<p>我会保留已反馈的用例做回归，并把最终验收样本分开。还要追问：如果结果过几天才知道，系统今天应该记住什么？</p>
+</article>
+<nav class="post-nav" aria-label="同栏目文章"><a class="prev" href="/post/learn-agent-2026-12-10/"><small>← 上一篇</small>s17 目标闭环与独立判断器（阶段 0 通关）</a><a class="next" href="/post/learn-agent-2026-12-16/"><small>下一篇 →</small>TradingAgents：什么时候能把结果写成经验？（2026-12-16）</a></nav>
+<section class="comments" id="comments" data-repo="fuCking-Life/fuCking-Life.github.io" data-issue-term="pathname"><h2>评论</h2></section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Ermao · <a href="/index.xml">RSS</a></span><span>交易资讯仅为信息整理，不构成投资建议</span></div></footer>
+<script src="/js/site.js?v=a956bdad14" defer></script>
+</body>
+</html>
