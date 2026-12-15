@@ -5,8 +5,16 @@
     <link>https://fuCking-Life.github.io/tags/lumi/</link>
     <description>带 #lumi 标签的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 14 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/tags/lumi/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Luna 全双工语音日报（2026-12-15）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-12-15/</link>
+      <pubDate>Tue, 15 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-12-15/</guid>
+      <description>&lt;p&gt;时间窗口：12-14 08:46 – 12-15 08:51（新加坡时间）&lt;/p&gt;
+&lt;p&gt;本期 6 条：Fish Audio 开源 Realtime1-Mini 全双工语音 agent：4.86B 的 ATD 话轮检测器每 320 ms 输出一次判断，区分“可能说完”“又接着说”“附和”和“旁人声音”，在可能说完时先起草回复，用户接着说就丢弃草稿；SGLang Omni 级联合入两步提速：停顿 300 ms 就先转写并开始生成回复，说话结束后才播放；再用对话模型判断停顿处的话是否已经说完，判断说完的话轮在静音 600 ms 时就结束，不必等满 800 ms；SGLang Omni 给 VAD 增加“最短语音时长”：要求连续说话达到设定时长才算开口；设为 96 ms 时，背景声触发开口从 7/100 降到 2/100，但打断触发的中位时间晚了约 79 ms；Voxt 的 iOS 录音接入共享的音频前端：95 Hz 高通滤波加按噪声底控制的软增益，并在 iOS 26 上启用蓝牙高音质录音；作者测得耳语提升 13.4 dB，0 dB 信噪比的机舱噪声下 SI-SNR 从 −8.51 dB 升到 &amp;#43;3.67 dB；微控制器上的流式关键词唤醒与打断：待机唤醒直接用原始麦克风音频，播报时才走回声消除；每一轮结束时同时重置回声消除和自动增益的状态，避免上一轮的增益带到下一轮；Hearables 上的低复杂度多通道目标说话人提取：不需要预先录一段目标说话人的声音，而是利用空间线索增强正前方 ±30° 内的说话人，边听边更新说话人特征；注册网络 0.12M 参数，提取网络 0.11M 参数&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Luna 全双工语音日报（2026-12-14）</title>
       <link>https://fuCking-Life.github.io/post/lumi-2026-12-14/</link>
