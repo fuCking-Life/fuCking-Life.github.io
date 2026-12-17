@@ -5,8 +5,15 @@
     <link>https://fuCking-Life.github.io/</link>
     <description>做 Agent 和语音 AI，也研究 A 股短线。这里每天更新 AI 简报、交易资讯和学习笔记。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 16 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>同一组测试，为什么白天选 B、晚上选 A？（2026-12-17）</title>
+      <link>https://fuCking-Life.github.io/post/learn-agent-2026-12-17/</link>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/learn-agent-2026-12-17/</guid>
+      <description>&lt;p&gt;同样一组数据，给开发同事选日常助手时我选 B，给夜间批量修复任务选工具时我改选 A。改变决定的，是第二天早上要交付什么。下面的数字来自纸上推演，不是产品实测。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>TradingAgents：什么时候能把结果写成经验？（2026-12-16）</title>
       <link>https://fuCking-Life.github.io/post/learn-agent-2026-12-16/</link>
