@@ -5,8 +5,17 @@
     <link>https://fuCking-Life.github.io/</link>
     <description>做 Agent 和语音 AI，也研究 A 股短线。这里每天更新 AI 简报、交易资讯和学习笔记。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 17 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>每日交易资讯（2026-12-18）</title>
+      <link>https://fuCking-Life.github.io/post/trading-2026-12-18/</link>
+      <pubDate>Fri, 18 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/trading-2026-12-18/</guid>
+      <description>&lt;p&gt;时间窗口：2026-12-18（新加坡时间）&lt;/p&gt;
+&lt;p&gt;本期 7 条：羚羊山鸽：当天无更新，截至约 22:53 电脑版和手机版博客最新一篇仍是 12-17 复盘；雄市：不含ST口径涨停50家、封板率75%，海南自贸9只居首、芯片8只跟进，最高只有3板，午后北特科技跌停、低位补涨，尾盘权重托底沪指翻红；lichi：含ST口径涨停57只、炸板22只、封板率72.15%，连板天梯最高3板，2板里计入\*ST宝馨；题材分布算力/半导体12只、海南自贸区9只居前；醒世无仓：早盘关注外围大涨后指数能否放量选方向，午盘称市场没有持续性、风格是彩田路加量化主导的高频轮动；傍晚长文《12月的难度行情》把12月分为三轮退潮，认为盘面只有轮动修复、没有持续主线；顺隆zeng：当天发布《收盘复盘 · 2026-12-18（周五）》，主页摘要写高开冲顶后单边阴跌，创业板、深成收盘位置仅12%，海南自贸与水产饲料逆势，机器人、CPO硬件主线被砸；全文未读到；北美炒家：收盘复盘写三大指数高开低走、成交不足1.4万亿、下跌近4000家，海南相对强势，机器人走弱而消费和抱团走强；复利先森：午间连发三条，称成交严重地量、变盘在即，海南自贸区是消息刺激、要小心一日游，华为代表常山止跌，网络安全抱团仍强&lt;/p&gt;
+&lt;p&gt;本文只做信息整理，不构成投资建议。网上自称实盘通常无法独立核实。当天是周五交易日（2026-12-18），五个必原来源里，淘股吧「羚羊山鸽」当天无更新、以「当天无更新」卡列出；淘股吧「雄市」「lichi」和雪球「醒世无仓」「顺隆zeng」有当天公开更新。另有 X「北美炒家」「复利先森」的两张额外卡片，放在同一篇。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>同一组测试，为什么白天选 B、晚上选 A？（2026-12-17）</title>
       <link>https://fuCking-Life.github.io/post/learn-agent-2026-12-17/</link>
