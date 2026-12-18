@@ -1445,14 +1445,18 @@ def build_site(root: Path, records: list[PostRecord], daily_dates: list[str] | N
     """Return every generated file as {relative path: text}."""
     posts = sort_posts(records)
     year = max((post.when.astimezone(TZ).year for post in posts), default=datetime.now(TZ).year)
-    shell = Shell(asset_version=asset_version(root), year=year, nav=build_nav())
-    files: dict[str, str] = {}
-
     hyd = load_hyd_home(root)
     stock_path = root / STOCK_HOME_REL
     stock = json.loads(stock_path.read_text(encoding='utf-8')) if stock_path.exists() else None
-    home_shell = Shell(shell.asset_version, year, build_nav(include_stock=bool(stock)))
-    files["index.html"] = render_home(home_shell, posts, load_gjd_home(root), hyd, hyd_stylesheet(root), stock)
+    # Homepage and listing pages share one nav. 个股复盘 is included when the
+    # stock-review summary exists, in the same place as the homepage link.
+    shell = Shell(
+        asset_version=asset_version(root),
+        year=year,
+        nav=build_nav(include_stock=bool(stock)),
+    )
+    files: dict[str, str] = {}
+    files["index.html"] = render_home(shell, posts, load_gjd_home(root), hyd, hyd_stylesheet(root), stock)
     files["404.html"] = render_404(shell)
     files["post/index.html"] = render_archive(shell, posts)
 

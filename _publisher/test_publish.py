@@ -181,9 +181,13 @@ class PublisherTests(unittest.TestCase):
         summary.write_text(json.dumps(dict(day='2026-12-11', up=57, consecutive=15, high=5,
                                            broken=15, yesterday=1.94, sample=59, org=29)), encoding='utf-8')
         publish.rebuild_only(self.tmp)
+        expected = '<a href="/hyd/">行业 ETF</a><a href="/stock-review/">个股复盘</a><a href="/nasdaq/">纳指100</a>'
         nav = self.read('index.html').split('<nav ', 1)[1].split('</nav>', 1)[0]
-        self.assertIn('<a href="/hyd/">行业 ETF</a><a href="/stock-review/">个股复盘</a>', nav)
+        self.assertIn(expected, nav)
         self.assertEqual(nav.count('href="/stock-review/"'), 1)
+        listing = self.read('post/index.html').split('<nav ', 1)[1].split('</nav>', 1)[0]
+        self.assertIn(expected, listing)
+        self.assertEqual(listing.count('href="/stock-review/"'), 1)
 
     def test_rebuild_is_stable(self):
         first = publish.rebuild_only(self.tmp)
@@ -736,7 +740,12 @@ class DigestPublishTests(unittest.TestCase):
         self.assertIn("Qwen4-Max", " ".join(titles.values()))
 
     def test_template_matches_the_live_daily_page(self):
-        shell = sitegen.Shell(asset_version=sitegen.asset_version(SITE), year=2026, nav=sitegen.build_nav())
+        include_stock = (SITE / sitegen.STOCK_HOME_REL).is_file()
+        shell = sitegen.Shell(
+            asset_version=sitegen.asset_version(SITE),
+            year=2026,
+            nav=sitegen.build_nav(include_stock=include_stock),
+        )
         rendered = sitegen.render_daily_page(shell, SITE)
         live = (SITE / "daily" / "index.html").read_text(encoding="utf-8")
         self.assertEqual(rendered, live.replace("\r\n", "\n"))
