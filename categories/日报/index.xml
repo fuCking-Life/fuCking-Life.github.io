@@ -5,8 +5,15 @@
     <link>https://fuCking-Life.github.io/categories/日报/</link>
     <description>日报 栏目的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 15 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/categories/日报/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Luna 全双工语音日报（2026-12-19）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-12-19/</link>
+      <pubDate>Sat, 19 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-12-19/</guid>
+      <description>&lt;p&gt;llama-voice.cpp v0.7.1：接入 EdgeIn-Omni-2B 端侧全双工（1.63 GiB，首音频 71 ms），带“车主声纹校验的打断”和外放 DPDFNet 回声防护；另接入 Inworld SAVA 的 VAD 加 4 档端点判断，并加入主机回环回声消除和自定义唤醒词&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Luna 全双工语音日报（2026-12-15）</title>
       <link>https://fuCking-Life.github.io/post/lumi-2026-12-15/</link>
