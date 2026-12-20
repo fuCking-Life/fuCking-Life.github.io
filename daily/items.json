@@ -1,5 +1,53 @@
 [
   {
+    "id": "lumi-2026-12-20-cekura-gpt-live-1-2",
+    "date": "2026-12-20",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "Cekura 真人来电评测：GPT-Live 1.2 综合排 23 个模型第 1，任务完成率 90.5%，但话轮控制只有 72/100、排第 16；处理“停顿和等待”类通话的比例为 54%，低于中位数 67%",
+    "summary": "Cekura 真人来电评测：GPT-Live 1.2 综合排 23 个模型第 1，任务完成率 90.5%，但话轮控制只有 72/100、排第 16；处理“停顿和等待”类通话的比例为 54%，低于中位数 67%",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "任务完成率第一、话轮控制排第 16，说明这两件事要分开评估。Luna 的回归测试也应把“司机说到一半停下来想”“说等一下”这类场景单独统计，看助手有没有抢话或误判说完，而不只看指令有没有执行对。speech_eagerness 这种调节接话快慢的参数可以借鉴：司机报地址或车牌时放宽等待时间，简单确认时缩短等待时间。GPT-Live 1.2 是云端模型，1.88 秒的典型回复延迟也不适合作为 Luna 端上的目标。"
+    },
+    "relevance": 4,
+    "domains": [
+      "评测与榜单",
+      "打断与轮次",
+      "语音 Agent",
+      "大模型"
+    ],
+    "types": [
+      "评测结果"
+    ],
+    "tags": [
+      "话轮控制",
+      "前沿语音模型",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "Cekura",
+      "handle": "@tarush_agarwal_",
+      "identity": "@tarush_agarwal_  Tarush Agarwal，语音 agent 评测公司 Cekura 的 CEO。我读了原帖、帖下的线程回复和 Cekura 的评测页。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/tarush_agarwal_/status/2134327782117380099"
+      },
+      {
+        "label": "Cekura 评测页",
+        "url": "https://benchmarks.cekura.ai/speech-to-speech/real-calls/gpt-live-1-2"
+      },
+      {
+        "label": "OpenAI 介绍（较早发布）",
+        "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-20/",
+    "posted_at": "2026-12-20"
+  },
+  {
     "id": "lumi-2026-12-19-llama-voice-cpp-v071",
     "date": "2026-12-19",
     "seq": 1,

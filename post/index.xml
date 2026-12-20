@@ -5,8 +5,15 @@
     <link>https://fuCking-Life.github.io/post/</link>
     <description>全部文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 19 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/post/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Luna 全双工语音日报（2026-12-20）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-12-20/</link>
+      <pubDate>Sun, 20 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-12-20/</guid>
+      <description>&lt;p&gt;Cekura 真人来电评测：GPT-Live 1.2 综合排 23 个模型第 1，任务完成率 90.5%，但话轮控制只有 72/100、排第 16；处理“停顿和等待”类通话的比例为 54%，低于中位数 67%&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Luna 全双工语音日报（2026-12-19）</title>
       <link>https://fuCking-Life.github.io/post/lumi-2026-12-19/</link>
