@@ -5,8 +5,15 @@
     <link>https://fuCking-Life.github.io/tags/lumi/</link>
     <description>带 #lumi 标签的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 20 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/tags/lumi/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Luna 全双工语音日报（2026-12-21）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-12-21/</link>
+      <pubDate>Mon, 21 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-12-21/</guid>
+      <description>&lt;p&gt;MaAI-v3 large 在 TurnBench v2 的结束话轮和打断两项都排第一：结束话轮 AUC 0.917，打断 AUC 0.907；但它基于 4.4B 的 Voxtral Mini 4B Realtime，需要 GPU，微调权重也没有公开&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Luna 全双工语音日报（2026-12-20）</title>
       <link>https://fuCking-Life.github.io/post/lumi-2026-12-20/</link>

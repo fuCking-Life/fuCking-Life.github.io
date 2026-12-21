@@ -17,6 +17,13 @@
 &lt;p&gt;本文仅为公开信息整理，不构成投资建议。这是开盘前简报里的三张券商金工卡，不是短线情绪日报，不会写入「每日交易资讯」。文中回测和研报数字通常无法独立核实，也不是可核对的实盘成交。&lt;/p&gt;</description>
     </item>
     <item>
+      <title>Luna 全双工语音日报（2026-12-21）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-12-21/</link>
+      <pubDate>Mon, 21 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-12-21/</guid>
+      <description>&lt;p&gt;MaAI-v3 large 在 TurnBench v2 的结束话轮和打断两项都排第一：结束话轮 AUC 0.917，打断 AUC 0.907；但它基于 4.4B 的 Voxtral Mini 4B Realtime，需要 GPU，微调权重也没有公开&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>每日 AI 与移动端智能体简报（2026-12-21）</title>
       <link>https://fuCking-Life.github.io/post/agent-app-2026-12-21/</link>
       <pubDate>Mon, 21 Dec 2026 08:00:00 +0800</pubDate>
