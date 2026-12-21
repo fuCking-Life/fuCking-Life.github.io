@@ -5,8 +5,17 @@
     <link>https://fuCking-Life.github.io/categories/量化策略笔记/</link>
     <description>量化策略笔记 栏目的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 14 Dec 2026 19:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/categories/量化策略笔记/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>开盘前券商金工（2026-12-21）</title>
+      <link>https://fuCking-Life.github.io/post/quant-jingong-2026-12-21-premarket/</link>
+      <pubDate>Mon, 21 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/quant-jingong-2026-12-21-premarket/</guid>
+      <description>&lt;p&gt;时间窗口：2026-12-21（新加坡时间）&lt;/p&gt;
+&lt;p&gt;本期 3 条：华泰金工周报：AI行业轮动延续防御配置，本周持有酒类、银行、石油石化、交运和食品；广发金工AI识图：最新配置主题指向消费、食品饮料和银行；中金量化周报：左侧择时看多、QRS指标全部看空，短期风格偏向小盘成长&lt;/p&gt;
+&lt;p&gt;本文仅为公开信息整理，不构成投资建议。这是开盘前简报里的三张券商金工卡，不是短线情绪日报，不会写入「每日交易资讯」。文中回测和研报数字通常无法独立核实，也不是可核对的实盘成交。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>策略派量化｜连续两天窄幅震荡后的历史表现（2026-12-14）</title>
       <link>https://fuCking-Life.github.io/post/quant-celuepai-narrow-range-2026-12-14/</link>
