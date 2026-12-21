@@ -1,10 +1,10 @@
 {
-  "day": "2026-12-17",
-  "up": 48,
-  "consecutive": 8,
+  "day": "2026-12-21",
+  "up": 86,
+  "consecutive": 9,
   "high": 4,
-  "broken": 27,
-  "yesterday": 1.49,
-  "sample": 32,
-  "org": 27
+  "broken": 31,
+  "yesterday": 1.78,
+  "sample": 50,
+  "org": 34
 }
