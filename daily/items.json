@@ -41,6 +41,56 @@
     "posted_at": "2026-12-16"
   },
   {
+    "id": "lumi-2026-12-21-maai-v3-large-turnbench",
+    "date": "2026-12-21",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "MaAI-v3 large 在 TurnBench v2 的结束话轮和打断两项都排第一：结束话轮 AUC 0.917，打断 AUC 0.907；但它基于 4.4B 的 Voxtral Mini 4B Realtime，需要 GPU，微调权重也没有公开",
+    "summary": "MaAI-v3 large 在 TurnBench v2 的结束话轮和打断两项都排第一：结束话轮 AUC 0.917，打断 AUC 0.907；但它基于 4.4B 的 Voxtral Mini 4B Realtime，需要 GPU，微调权重也没有公开",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "这个结果说明，用流式语音 LLM 的中间层做 VAP，能比之前的话轮模型更好地区分“说完了”和“句中停顿”、区分“打断”和“附和”，但它的体积和 GPU 要求不适合直接放进 iPhone。可以借鉴的是方法：用流式语音模型的多层特征预测接下来两秒双方谁会说话，再把这个头蒸馏到端上小模型。另外要注意，它是双声道两人对话，车上通常是单路混合音频，而且只有英语数据，迁移到 Luna 前要用车内单声道中文录音重测。"
+    },
+    "relevance": 4,
+    "domains": [
+      "打断与轮次",
+      "评测与榜单",
+      "大模型"
+    ],
+    "types": [
+      "评测结果"
+    ],
+    "tags": [
+      "话轮控制",
+      "前沿语音模型"
+    ],
+    "source": {
+      "name": "Koji Inoue",
+      "handle": "@inokoj",
+      "identity": "@inokoj  Koji Inoue / 井上昂治，京都大学助理教授，MaAI 对话时序模型作者。我读了原帖、TurnBench 榜单页和 MaAI-v3 large 的说明页（作者为 Kazushi Kato 与 Koji Inoue，页面日期 12-18）。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/inokoj/status/2134612796969296319"
+      },
+      {
+        "label": "TurnBench 榜单",
+        "url": "https://turnbench.sesame.com/"
+      },
+      {
+        "label": "MaAI-v3 large 说明",
+        "url": "https://maai-kyoto.github.io/MaAI-v2-TurnBench/v3-large/"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/MaAI-Kyoto/MaAI"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-21/",
+    "posted_at": "2026-12-20"
+  },
+  {
     "id": "agent-app-2026-12-21-gpt-live-1-2",
     "date": "2026-12-21",
     "seq": 2,
@@ -81,6 +131,49 @@
     "posted_at": "2026-12-18"
   },
   {
+    "id": "lumi-2026-12-21-llama-voice-cpp-v072",
+    "date": "2026-12-21",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "llama-voice.cpp v0.7.2：新增按声源方向屏蔽电视、风扇误唤醒，支持 4–8 麦 360° 声源定位；修复流式 TTS 回复中途出现 0.8–3.2 秒静音的问题。发布平台是 Windows、Linux、macOS 和 Docker，没有 iOS",
+    "summary": "llama-voice.cpp v0.7.2：新增按声源方向屏蔽电视、风扇误唤醒，支持 4–8 麦 360° 声源定位；修复流式 TTS 回复中途出现 0.8–3.2 秒静音的问题。发布平台是 Windows、Linux、macOS 和 Docker，没有 iOS",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "车里导航播报、音乐和收音机都从固定的扬声器方向传来，可以参考“先按方向判断，再决定要不要当作唤醒或打断”的顺序，把它放在识别和声纹校验之前，减少误触发和算力消耗。不过手机通常只有少量麦克风，而且位置会随支架变化，360° 阵列的效果不能直接套用，需要先确认 iPhone 能拿到几路麦克风以及它们的位置。流式 TTS 中途静音的修复也值得对照：如果 Luna 的播报里夹带标记，分句逻辑应按实际朗读内容计算长度。"
+    },
+    "relevance": 4,
+    "domains": [
+      "端侧",
+      "开源",
+      "语音合成 TTS"
+    ],
+    "types": [
+      "开源"
+    ],
+    "tags": [
+      "唤醒与声纹",
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "ArifiLabs/llama-voice.cpp",
+      "handle": "",
+      "identity": "GitHub ArifiLabs/llama-voice.cpp，关注账号 @ArifiLabs 维护的本地语音引擎。我读了 @ArifiLabs 的发布帖和 v0.7.2 的发布说明。数字都是作者自述。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/ArifiLabs/status/2134569095135662098"
+      },
+      {
+        "label": "v0.7.2 发布",
+        "url": "https://github.com/ArifiLabs/llama-voice.cpp/releases/tag/v0.7.2"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-21/",
+    "posted_at": "2026-12-20"
+  },
+  {
     "id": "agent-app-2026-12-21-blinkagent",
     "date": "2026-12-21",
     "seq": 3,
@@ -119,6 +212,45 @@
     ],
     "archive_url": "/post/agent-app-2026-12-21/",
     "posted_at": "2026-12-16"
+  },
+  {
+    "id": "lumi-2026-12-21-fluidaudio-v0188",
+    "date": "2026-12-21",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "FluidAudio v0.18.8：Cohere Transcribe 2.0 的解码更快、Nano 的 INT8 解码器从 144 MB 降到 72 MB，LibriSpeech test-clean 词错率仍为 2.17%；对不断变长的录音可复用已解码的窗口",
+    "summary": "FluidAudio v0.18.8：Cohere Transcribe 2.0 的解码更快、Nano 的 INT8 解码器从 144 MB 降到 72 MB，LibriSpeech test-clean 词错率仍为 2.17%；对不断变长的录音可复用已解码的窗口",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "如果 Luna 在 Apple 平台上用 Cohere Transcribe 2.0 做识别，升级到 v0.18.8 可以减小 Nano 解码器的下载体积，并降低解码耗时，但这些速度是在 M5 Pro 上测的，要在目标 iPhone 上复测。对“录音还在继续、需要反复出中间结果”的场景，复用未变化窗口的思路可以减少重复计算；不过 Luna 的主路径是流式 ASR，要先确认这个接口是否适合边说边出字，以及 A14 等较老设备该用哪个解码器。"
+    },
+    "relevance": 3,
+    "domains": [
+      "端侧",
+      "语音识别 ASR",
+      "开源",
+      "苹果生态"
+    ],
+    "types": [
+      "开源"
+    ],
+    "tags": [
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "FluidInference/FluidAudio",
+      "handle": "",
+      "identity": "GitHub FluidInference/FluidAudio，面向 Apple 平台的端上音频库（Core ML）。我读了 v0.18.8 的发布说明。速度数字是作者在 M5 Pro 上测的。"
+    },
+    "links": [
+      {
+        "label": "v0.18.8 发布",
+        "url": "https://github.com/FluidInference/FluidAudio/releases/tag/v0.18.8"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-21/",
+    "posted_at": "2026-12-20"
   },
   {
     "id": "agent-app-2026-12-21-espa",
