@@ -1,5 +1,454 @@
 [
   {
+    "id": "agent-app-2026-12-21-gemini-live-duplex-1",
+    "date": "2026-12-21",
+    "seq": 1,
+    "source_brief": "agent-app",
+    "title": "Google DeepMind 发布 Gemini Live 1 与首个全双工模型 Gemini Live Duplex 1：Duplex 1 能同时看、听、说，Gemini Live 1 已在手机端 Gemini app 的 Gemini Live 中推送",
+    "summary": "Google DeepMind 发布 Gemini Live 1 与首个全双工模型 Gemini Live Duplex 1：Duplex 1 能同时看、听、说，Gemini Live 1 已在手机端 Gemini app 的 Gemini Live 中推送",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "全双工加实时视频正在成为手机语音助手的新基准：用户可以边说边被回应，也可以边展示画面边交流。做手机端侧语音助手时，可以把「何时开口、何时让出话轮」作为单独的判断来设计，而不是等用户说完再开始处理。另外，缓存输入 token 打 95% 折扣这类计价方式说明，长对话语音会话的成本主要在反复带入的上下文，端侧保留会话状态可以减少这部分开销。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音 Agent",
+      "全双工",
+      "打断与轮次",
+      "多模态"
+    ],
+    "types": [
+      "模型发布"
+    ],
+    "tags": [
+      "语音助手",
+      "全双工",
+      "Gemini Live",
+      "实时视频"
+    ],
+    "source": {
+      "name": "Google",
+      "handle": "",
+      "identity": "Google，The Keyword 官方博客（Slav Petrov、Tara Sainath 撰文）；Google DeepMind 博客"
+    },
+    "links": [
+      {
+        "label": "Google 官方博客：Gemini Live 1 与 Gemini Live Duplex 1",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-21/",
+    "posted_at": "2026-12-16"
+  },
+  {
+    "id": "agent-app-2026-12-21-gpt-live-1-2",
+    "date": "2026-12-21",
+    "seq": 2,
+    "source_brief": "agent-app",
+    "title": "OpenAI 发布 GPT-Live-1.2：把全双工从音频扩展到实时视频，成为 ChatGPT 付费用户的默认语音模型，iOS 和 Android 支持实时视频与屏幕共享",
+    "summary": "OpenAI 发布 GPT-Live-1.2：把全双工从音频扩展到实时视频，成为 ChatGPT 付费用户的默认语音模型，iOS 和 Android 支持实时视频与屏幕共享",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "手机语音助手的输入正在从「一句话」变成「语音加持续画面」。端侧方案如果要跟进，需要处理连续视频帧带来的计算和耗电，并明确告诉用户摄像头何时开启。把屏幕共享作为输入，也意味着语音助手可以直接围绕用户当前看到的 App 界面交流，这对 App 内语音助手的上下文设计有参考价值。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音 Agent",
+      "全双工",
+      "多模态"
+    ],
+    "types": [
+      "模型发布"
+    ],
+    "tags": [
+      "语音助手",
+      "全双工视频",
+      "ChatGPT",
+      "移动端"
+    ],
+    "source": {
+      "name": "OpenAI",
+      "handle": "",
+      "identity": "OpenAI 官方博客"
+    },
+    "links": [
+      {
+        "label": "OpenAI：Introducing GPT-Live-1.2 with full-duplex video",
+        "url": "https://openai.com/index/introducing-gpt-live-1-2"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-21/",
+    "posted_at": "2026-12-18"
+  },
+  {
+    "id": "agent-app-2026-12-21-blinkagent",
+    "date": "2026-12-21",
+    "seq": 3,
+    "source_brief": "agent-app",
+    "title": "BlinkAgent 重构端侧视觉语言模型的推理流程：在 Galaxy S26 Ultra 上把手机 GUI 智能体的每步推理降到平均 2.05 秒",
+    "summary": "BlinkAgent 重构端侧视觉语言模型的推理流程：在 Galaxy S26 Ultra 上把手机 GUI 智能体的每步推理降到平均 2.05 秒",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "手机上操作界面的智能体，慢主要慢在视觉 token 太多和逐 token 解码。如果 App 能提供界面结构信息（例如无障碍信息），就可以大幅减少需要处理的视觉内容；点击、滑动这类动作也可以由分类和定位输出直接给出，不必让模型生成文字。历史步骤用少量压缩 token 保存，能让多步任务在手机上保持速度。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "Agent 架构",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "端侧 Agent",
+      "手机 GUI",
+      "视觉语言模型",
+      "推理延迟"
+    ],
+    "source": {
+      "name": "Chihun Choi、Jungyoon Shin、Hyosu Kim、Sunjae Lee、Sangeun Oh",
+      "handle": "",
+      "identity": "arXiv 论文（Chihun Choi、Jungyoon Shin、Hyosu Kim、Sunjae Lee、Sangeun Oh）"
+    },
+    "links": [
+      {
+        "label": "论文：BlinkAgent（arXiv 2612.26032）",
+        "url": "https://arxiv.org/abs/2612.26032"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-21/",
+    "posted_at": "2026-12-16"
+  },
+  {
+    "id": "agent-app-2026-12-21-espa",
+    "date": "2026-12-21",
+    "seq": 4,
+    "source_brief": "agent-app",
+    "title": "ESPA 论文提出在消费级设备本地运行超大模型的个人助理：在 12 GB 内存的手机上运行 748B 参数模型",
+    "summary": "ESPA 论文提出在消费级设备本地运行超大模型的个人助理：在 12 GB 内存的手机上运行 748B 参数模型",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "在手机上运行远超内存容量的大模型，关键不只是压缩模型，而是如何在内存和闪存之间调度专家权重。对端侧助理来说，后续对话的首 token 时间往往比单次解码速度更影响体验，增量复用上下文缓存是值得关注的方向。不过这类结果需要看完整论文中的手机实测数据，再判断是否适合放进 App。"
+    },
+    "relevance": 4,
+    "domains": [
+      "端侧",
+      "个人 Agent",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "端侧推理",
+      "个人助理",
+      "MoE",
+      "内存分层"
+    ],
+    "source": {
+      "name": "Zhixuan Liu",
+      "handle": "",
+      "identity": "arXiv 论文（第一作者 Zhixuan Liu）"
+    },
+    "links": [
+      {
+        "label": "论文：ESPA（arXiv 2612.29160）",
+        "url": "https://arxiv.org/abs/2612.29160"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-21/",
+    "posted_at": "2026-12-17"
+  },
+  {
+    "id": "agent-app-2026-12-21-litert-apple-core-ai",
+    "date": "2026-12-21",
+    "seq": 5,
+    "source_brief": "agent-app",
+    "title": "Google AI Edge 为 LiteRT 新增桌面 GPU 与 NPU 后端，其中包括通过 Apple Core AI 在 Apple Neural Engine 上运行 Gemma 4 E2B，并支持 iOS App 集成",
+    "summary": "Google AI Edge 为 LiteRT 新增桌面 GPU 与 NPU 后端，其中包括通过 Apple Core AI 在 Apple Neural Engine 上运行 Gemma 4 E2B，并支持 iOS App 集成",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "在 Apple 设备上，Neural Engine 的价值更多体现在省电，而不只是速度。对 iOS 语音助手来说，摘要、索引这类可以放到后台的任务，适合考虑放到 Neural Engine 上，把 GPU 留给界面和其他任务。接入前需要在目标 iPhone 上实测，因为目前公开的数据来自 Mac。"
+    },
+    "relevance": 4,
+    "domains": [
+      "端侧",
+      "苹果生态",
+      "iOS"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "LiteRT",
+      "Apple Neural Engine",
+      "Gemma 4",
+      "端侧推理"
+    ],
+    "source": {
+      "name": "Google",
+      "handle": "",
+      "identity": "Google Developers Blog（Marissa Ikonomidis、Jingjiang Li 撰文）"
+    },
+    "links": [
+      {
+        "label": "Google Developers Blog：Run Gemma 4 faster on desktop with new LiteRT accelerators",
+        "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-21/",
+    "posted_at": "2026-12-17"
+  },
+  {
+    "id": "agent-app-2026-12-21-chatgpt-apple-watch",
+    "date": "2026-12-21",
+    "seq": 6,
+    "source_brief": "agent-app",
+    "title": "OpenAI 推出 Apple Watch 版 ChatGPT：在手表上查看 dot 的消息、听写回复或直接语音通话；iPhone 上的 ChatGPT 和 dot 可以操作提醒事项、闹钟等系统 App",
+    "summary": "OpenAI 推出 Apple Watch 版 ChatGPT：在手表上查看 dot 的消息、听写回复或直接语音通话；iPhone 上的 ChatGPT 和 dot 可以操作提醒事项、闹钟等系统 App",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "个人智能体正在从手机扩展到手表：用户不用掏手机，就能看进度、回复或直接通话。做 iOS 语音助手时，可以把「任务有结果」「需要用户确认」这类时刻通过手表或通知送达，并让用户在手表上直接批准。同时，第三方助手能通过系统能力操作提醒事项和闹钟，说明 iOS 上的语音助手可以把常见的系统操作作为第一批可靠的执行能力。"
+    },
+    "relevance": 4,
+    "domains": [
+      "苹果生态",
+      "iOS",
+      "个人 Agent",
+      "语音 Agent"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "Apple Watch",
+      "语音通话",
+      "个人智能体",
+      "iOS"
+    ],
+    "source": {
+      "name": "9to5Mac",
+      "handle": "",
+      "identity": "9to5Mac（Zac Hall 撰文）；OpenAI 帮助中心"
+    },
+    "links": [
+      {
+        "label": "9to5Mac：ChatGPT for Apple Watch",
+        "url": "https://9to5mac.com/2026/12/17/chatgpt-apple-watch-dots-mac-menu-bar/"
+      },
+      {
+        "label": "OpenAI 帮助中心：在 Apple Watch 上使用 dot",
+        "url": "https://help.openai.com/en/articles/20001746-using-your-dot-on-apple-watch"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-21/",
+    "posted_at": "2026-12-18"
+  },
+  {
+    "id": "agent-app-2026-12-21-hermes-mobile",
+    "date": "2026-12-21",
+    "seq": 7,
+    "source_brief": "agent-app",
+    "title": "Nous Research 发布 Hermes Mobile：iOS 和 Android 官方 App，可在手机上给 Hermes Agent 派任务、语音对话，并在任务完成或需要批准时收到推送",
+    "summary": "Nous Research 发布 Hermes Mobile：iOS 和 Android 官方 App，可在手机上给 Hermes Agent 派任务、语音对话，并在任务完成或需要批准时收到推送",
+    "insight": {
+      "heading": "对移动端 Agent / App 的启发",
+      "body": "手机在这类产品里主要承担「交代任务、接收结果、批准操作」的角色，长时间运行放在电脑或云端。端侧语音助手也可以采用类似分工：本机处理唤醒、识别和简单操作，复杂任务交给远端，再通过推送把结果和确认请求送回手机。通知里直接批准，可以减少用户为了确认而打开 App 的次数。"
+    },
+    "relevance": 4,
+    "domains": [
+      "个人 Agent",
+      "iOS"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "移动端 Agent",
+      "Hermes",
+      "推送通知",
+      "语音"
+    ],
+    "source": {
+      "name": "Nous Research",
+      "handle": "@NousResearch",
+      "identity": "@NousResearch（Nous Research 官方账号）；GIGAZINE 报道"
+    },
+    "links": [
+      {
+        "label": "Nous Research 发布帖",
+        "url": "https://x.com/NousResearch/status/2133245114751295970"
+      },
+      {
+        "label": "GIGAZINE 报道",
+        "url": "https://gigazine.net/gsc_news/en/20261217-hermes-agent-mobile-app/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-21/",
+    "posted_at": "2026-12-16"
+  },
+  {
+    "id": "agent-app-2026-12-21-streaming-contextual-biasing",
+    "date": "2026-12-21",
+    "seq": 8,
+    "source_brief": "agent-app",
+    "title": "论文提出面向端侧流式语音大模型的上下文偏置方法：给模型一份最长 1000 个词条的名单，降低人名等专有词的识别错误",
+    "summary": "论文提出面向端侧流式语音大模型的上下文偏置方法：给模型一份最长 1000 个词条的名单，降低人名等专有词的识别错误",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "手机语音助手经常听错联系人姓名、App 名称和用户自定义的说法。把通讯录或 App 内的专有名词作为偏置名单提供给端侧识别模型，可以明显减少这类错误；同时要控制名单带来的计算开销，每一步只让模型看到最相关的少数词条，是一种适合设备端的做法。"
+    },
+    "relevance": 4,
+    "domains": [
+      "语音识别 ASR",
+      "端侧",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "端侧语音识别",
+      "语音大模型",
+      "上下文偏置",
+      "可穿戴设备"
+    ],
+    "source": {
+      "name": "Mohammad Sadegh Rasooli",
+      "handle": "",
+      "identity": "arXiv 论文（Mohammad Sadegh Rasooli）"
+    },
+    "links": [
+      {
+        "label": "论文：Streaming Contextual Biasing for On-Device Speech LLMs（arXiv 2612.27663）",
+        "url": "https://arxiv.org/abs/2612.27663"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-21/",
+    "posted_at": "2026-12-16"
+  },
+  {
+    "id": "agent-app-2026-12-21-contention-aware-on-device-llm",
+    "date": "2026-12-21",
+    "seq": 9,
+    "source_brief": "agent-app",
+    "title": "论文提出感知资源竞争的端侧大模型推理框架：手机同时运行游戏时，动态调整 GPU 占用和 KV 缓存压缩，减少对其他 App 的拖累",
+    "summary": "论文提出感知资源竞争的端侧大模型推理框架：手机同时运行游戏时，动态调整 GPU 占用和 KV 缓存压缩，减少对其他 App 的拖累",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "端侧模型在真实 App 里不是独占设备运行的。语音助手如果在用户玩游戏、拍视频或使用相机时启动，推理可能拖慢前台 App，也可能被系统因内存不足而终止。把当前设备负载纳入推理策略，并在压缩会明显损害质量时放弃压缩，可以作为端侧推理调度的设计参考。"
+    },
+    "relevance": 4,
+    "domains": [
+      "端侧",
+      "大模型",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "端侧推理",
+      "KV 缓存",
+      "资源调度",
+      "手机性能"
+    ],
+    "source": {
+      "name": "Minyoung Go",
+      "handle": "",
+      "identity": "arXiv 论文（Minyoung Go）"
+    },
+    "links": [
+      {
+        "label": "论文：Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression（arXiv 2612.27983）",
+        "url": "https://arxiv.org/abs/2612.27983"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-21/",
+    "posted_at": "2026-12-17"
+  },
+  {
+    "id": "agent-app-2026-12-21-muse-glimmer-1-5",
+    "date": "2026-12-21",
+    "seq": 10,
+    "source_brief": "agent-app",
+    "title": "Meta 发布 Muse Glimmer 1.5：300 亿参数的开放权重多模态模型，面向在 Mac 或单张消费级 GPU 的 PC 上本地运行的智能体和编程任务",
+    "summary": "Meta 发布 Muse Glimmer 1.5：300 亿参数的开放权重多模态模型，面向在 Mac 或单张消费级 GPU 的 PC 上本地运行的智能体和编程任务",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "300 亿参数的稠密模型加上长上下文，目前的目标设备是 32 GB 以上内存的电脑，离手机还有距离，但它代表了本地智能体模型在工具调用效率和量化部署上的进展。ExecuTorch 支持值得留意，因为这是 Meta 面向设备端部署的运行时；是否有适合手机的更小版本，需要看后续发布。"
+    },
+    "relevance": 3,
+    "domains": [
+      "大模型",
+      "多模态",
+      "开源"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "本地模型",
+      "开放权重",
+      "智能体",
+      "量化"
+    ],
+    "source": {
+      "name": "Meta AI Research",
+      "handle": "@AIatMeta",
+      "identity": "Meta AI Research 博客；@AIatMeta"
+    },
+    "links": [
+      {
+        "label": "Meta AI Research：Muse Glimmer 1.5",
+        "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-21/",
+    "posted_at": "2026-12-18"
+  },
+  {
+    "id": "agent-app-2026-12-21-gemini-helium",
+    "date": "2026-12-21",
+    "seq": 11,
+    "source_brief": "agent-app",
+    "title": "Google 发布 Gemini Helium：主打速度和效率的新模型，默认思考设置下达到上一代轻量模型 Hydrogen 的最高智能得分，输出 token 少 40% 以上",
+    "summary": "Google 发布 Gemini Helium：主打速度和效率的新模型，默认思考设置下达到上一代轻量模型 Hydrogen 的最高智能得分，输出 token 少 40% 以上",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "手机语音助手通常会把复杂推理交给云端。云端模型如果在保持能力的同时减少输出 token、缩短响应时间，直接影响语音交互的等待感和调用成本。评估云端后端时，可以把每个任务的输出 token 数和完成时间与准确率一起比较。"
+    },
+    "relevance": 3,
+    "domains": [
+      "大模型",
+      "Agent 架构"
+    ],
+    "types": [
+      "模型发布"
+    ],
+    "tags": [
+      "Gemini",
+      "模型发布",
+      "效率",
+      "智能体工作流"
+    ],
+    "source": {
+      "name": "Google",
+      "handle": "",
+      "identity": "Google，The Keyword 官方博客（Koray Kavukcuoglu 撰文）"
+    },
+    "links": [
+      {
+        "label": "Google 官方博客：Introducing Gemini Helium",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-21/",
+    "posted_at": "2026-12-18"
+  },
+  {
     "id": "lumi-2026-12-20-cekura-gpt-live-1-2",
     "date": "2026-12-20",
     "seq": 1,
