@@ -1,5 +1,456 @@
 [
   {
+    "id": "lumi-2026-12-26-maai-vap-v3",
+    "date": "2026-12-26",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "MaAI 发布 VAP v3：small、medium、medium+ 可在 CPU 上实时做话轮预测，并新增可解释的附和类型预测；large 仍要 GPU。输入默认是用户和系统两路音频",
+    "summary": "MaAI 发布 VAP v3：small、medium、medium+ 可在 CPU 上实时做话轮预测，并新增可解释的附和类型预测；large 仍要 GPU。输入默认是用户和系统两路音频",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "这是这几天里最接近端侧话轮模型的发布：small 和 medium 的 CPU 耗时低于 80 ms 帧长，可以先在 Mac 上用 CPU 跑通，再评估能否导出到 iPhone。车上通常只有一路混合麦克风，而 v3 说明写的是双声道，接入前要确认能否把系统播报单独作为第二路，或者改用 MaAI 已有的单声道 VAP。附和类型目前只有日语评测，Luna 若要区分“嗯”是附和还是打断，需要用中文或英语车内录音重测。"
+    },
+    "relevance": 5,
+    "domains": [
+      "打断与轮次",
+      "端侧",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "模型发布"
+    ],
+    "tags": [
+      "话轮控制",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Koji Inoue",
+      "handle": "@inokoj",
+      "identity": "@inokoj  Koji Inoue / 井上昂治，京都大学助理教授，MaAI 对话时序模型作者。我读了原帖，以及 MaAI 仓库的 VAP v3 说明、附和类型说明和 README 更新记录。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/inokoj/status/2135909645881663840"
+      },
+      {
+        "label": "VAP v3 说明",
+        "url": "https://github.com/MaAI-Kyoto/MaAI/blob/main/readme/vap_v3.md"
+      },
+      {
+        "label": "附和类型说明",
+        "url": "https://github.com/MaAI-Kyoto/MaAI/blob/main/readme/vap_bc_type.md"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/MaAI-Kyoto/MaAI"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-26/",
+    "posted_at": "2026-12-24"
+  },
+  {
+    "id": "lumi-2026-12-26-llama-voice-cpp-v073",
+    "date": "2026-12-26",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "llama-voice.cpp v0.7.3：蓝牙回声延迟跟踪扩到 180–400 ms，自定义唤醒词增加第二阶段识别确认；发布平台是 Linux、Windows 和 macOS，没有 iOS",
+    "summary": "llama-voice.cpp v0.7.3：蓝牙回声延迟跟踪扩到 180–400 ms，自定义唤醒词增加第二阶段识别确认；发布平台是 Linux、Windows 和 macOS，没有 iOS",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "车里如果走蓝牙音响或 CarPlay，播报回到麦克风的延迟可能到几百毫秒，打断检测要按这个延迟范围重新对齐回声，而不是假设固定的短延迟。自定义唤醒词后面再做一次识别确认，可以减少电视或导航播报造成的误唤醒，但要单独测短指令会不会被这一步误拒。这些结果来自桌面端，不能直接当成 iPhone 上的数字。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "打断与轮次",
+      "开源"
+    ],
+    "types": [
+      "开源"
+    ],
+    "tags": [
+      "话轮控制",
+      "唤醒与声纹",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Arifi Labs",
+      "handle": "@ArifiLabs",
+      "identity": "@ArifiLabs  Arifi Labs，本地语音引擎 llama-voice.cpp 的维护方。我读了发布帖和 v0.7.3 发布说明。数字都是作者自述。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/ArifiLabs/status/2135216645182243032"
+      },
+      {
+        "label": "v0.7.3 发布",
+        "url": "https://github.com/ArifiLabs/llama-voice.cpp/releases/tag/v0.7.3"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-26/",
+    "posted_at": "2026-12-22"
+  },
+  {
+    "id": "lumi-2026-12-26-livekit-wakeword-2",
+    "date": "2026-12-26",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "LiveKit WakeWord 2：自定义唤醒词只需输入文字，训练语音自动生成；在 0.5 次误报/小时下检出率 89%，并提供 iOS / macOS 的 Swift 客户端，模型约 7 MB、走 ONNX Runtime",
+    "summary": "LiveKit WakeWord 2：自定义唤醒词只需输入文字，训练语音自动生成；在 0.5 次误报/小时下检出率 89%，并提供 iOS / macOS 的 Swift 客户端，模型约 7 MB、走 ONNX Runtime",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "如果 Luna 需要可定制的唤醒词，可以先用 Swift 客户端在 iPhone 上跑现成的 ONNX 模型，看待机 CPU 和误唤醒，而不是先接云端训练流程。车内有导航播报、音乐和乘客说话，官方测试集虽包含电视、音乐和多人场景，仍要用车内录音按“每小时误报次数”重测。训练数据生成依赖 LiveKit 的云端 TTS，和端侧优先并不冲突，因为检测本身可以离线。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "iOS",
+      "苹果生态",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "模型发布"
+    ],
+    "tags": [
+      "唤醒与声纹",
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "LiveKit",
+      "handle": "@livekit",
+      "identity": "@livekit  LiveKit，开源语音 agent 框架。我读了原帖、12-22 的博客 LiveKit WakeWord 2，以及 livekit/livekit-wakeword 的 README。准确率是官方在自建测试集上的结果。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/livekit/status/2135421116101394494"
+      },
+      {
+        "label": "博客",
+        "url": "https://livekit.io/blog/livekit-wakeword-2"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/livekit/livekit-wakeword"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-26/",
+    "posted_at": "2026-12-23"
+  },
+  {
+    "id": "lumi-2026-12-26-nextduplex",
+    "date": "2026-12-26",
+    "seq": 4,
+    "source_brief": "lumi",
+    "title": "NextDuplex：面向中文电话客服的三层全双工评测，覆盖目标说话人 VAD、话轮结束、重叠与打断，以及工具和知识库，并规定 1.5 秒的实时预算",
+    "summary": "NextDuplex：面向中文电话客服的三层全双工评测，覆盖目标说话人 VAD、话轮结束、重叠与打断，以及工具和知识库，并规定 1.5 秒的实时预算",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "可以把“停顿与话轮结束”和“重叠与打断”分开做固定前缀回放，避免多轮模拟里双方策略不同、无法逐轮对比。导航里报地址、门牌时的句中停顿，很像这里的 mid-utterance pause，值得单独成套。它是中文电话场景，不是车载麦克风，迁移时要换成车内噪声和导航播报。"
+    },
+    "relevance": 4,
+    "domains": [
+      "全双工",
+      "打断与轮次",
+      "语音 Agent",
+      "评测与榜单",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "话轮控制",
+      "语音 agent 工程",
+      "论文"
+    ],
+    "source": {
+      "name": "NextDuplex（arXiv:2612.39541）",
+      "handle": "",
+      "identity": "arXiv 2612.39541，作者署名为 NextDuplex Team 等。我读了摘要页，没有读 PDF 全文。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.39541"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/zhivita/NextDuplex"
+      },
+      {
+        "label": "数据集",
+        "url": "https://huggingface.co/datasets/ZhiVita/NextDuplex"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-26/",
+    "posted_at": "2026-12-24"
+  },
+  {
+    "id": "lumi-2026-12-26-inworld-voice-isolator-v15",
+    "date": "2026-12-26",
+    "seq": 5,
+    "source_brief": "lumi",
+    "title": "Inworld Voice Isolator v1.5：一个 48 kHz 离线模型可保留主说话人、保留所有说话人，或分离立体声人声；实时通话仍用原来的 realtime 模型",
+    "summary": "Inworld Voice Isolator v1.5：一个 48 kHz 离线模型可保留主说话人、保留所有说话人，或分离立体声人声；实时通话仍用原来的 realtime 模型",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "如果要在通话前清理录音，或做离线数据清洗，v1.5 的“只留主说话人 / 留下所有说话人”可以分开试。实时打断和识别链路不要直接换成 v1.5，因为官方把实时能力留在 v1 realtime。车上还要确认它会不会把乘客说话或导航播报一起留下，以及 CPU 占用是否适合手机。"
+    },
+    "relevance": 3,
+    "domains": [
+      "端侧",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "模型发布"
+    ],
+    "tags": [
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Inworld AI",
+      "handle": "@inworld",
+      "identity": "@inworld  Inworld AI。我读了发布帖、GitHub v1.5 发布说明和仓库 README。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/inworld/status/2135798668892553564"
+      },
+      {
+        "label": "v1.5 发布",
+        "url": "https://github.com/inworld-ai/voice-isolator/releases/tag/v1.5.0"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/inworld-ai/voice-isolator"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-26/",
+    "posted_at": "2026-12-24"
+  },
+  {
+    "id": "lumi-2026-12-26-mlx-audio-v0613-phonon",
+    "date": "2026-12-26",
+    "seq": 6,
+    "source_brief": "lumi",
+    "title": "MLX-Audio v0.6.13 接入 Phonon TTS：作者称在 M5 Max 上最高 387 倍实时、首包音频 1.5 ms；这是 Mac 上的本地数字，不是 iPhone",
+    "summary": "MLX-Audio v0.6.13 接入 Phonon TTS：作者称在 M5 Max 上最高 387 倍实时、首包音频 1.5 ms；这是 Mac 上的本地数字，不是 iPhone",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "Phonon 若要作为 Luna 的本地 TTS 候选，应在目标 iPhone 上测首包延迟和流式稳定性，不能沿用 M5 Max 的倍数。可以同时看这一版对流式 TTS 的修复，确认分句或文本流输入是否适合边生成边播报。"
+    },
+    "relevance": 3,
+    "domains": [
+      "端侧",
+      "语音合成 TTS",
+      "开源",
+      "苹果生态"
+    ],
+    "types": [
+      "开源"
+    ],
+    "tags": [
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Prince Canuma",
+      "handle": "@Prince_Canuma",
+      "identity": "@Prince_Canuma  Prince Canuma，Neywa Labs 创始人，MLX-Audio 作者。我读了原帖和 Neywa-Labs/mlx-audio v0.6.13 的发布说明。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/Prince_Canuma/status/2135067637793304842"
+      },
+      {
+        "label": "v0.6.13 发布",
+        "url": "https://github.com/Neywa-Labs/mlx-audio/releases/tag/v0.6.13"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-26/",
+    "posted_at": "2026-12-22"
+  },
+  {
+    "id": "lumi-2026-12-26-audiocpp-v099",
+    "date": "2026-12-26",
+    "seq": 7,
+    "source_brief": "lumi",
+    "title": "audio.cpp v0.9.9：接入 Fish Audio Realtime1-Mini 和 Haru 全双工，CPU 上 Piper 最高快 57%、PocketTTS 快 31%；这是本地 C++ 运行时，不是 iOS 发布",
+    "summary": "audio.cpp v0.9.9：接入 Fish Audio Realtime1-Mini 和 Haru 全双工，CPU 上 Piper 最高快 57%、PocketTTS 快 31%；这是本地 C++ 运行时，不是 iOS 发布",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "若 Luna 的桌面或 Android 原型用 audio.cpp，可以核对 PocketTTS、Piper 的 CPU 加速是否也出现在自己的构建里。Haru 全双工作为社区模型接入，值得看它的接口，但不要据此认为它已经适合手机。说话人向量的本地实现可以留给唤醒后的声纹复核做对照。"
+    },
+    "relevance": 3,
+    "domains": [
+      "端侧",
+      "全双工",
+      "开源"
+    ],
+    "types": [
+      "开源"
+    ],
+    "tags": [
+      "端上语音",
+      "前沿语音模型",
+      "开源发布"
+    ],
+    "source": {
+      "name": "audio.cpp",
+      "handle": "@0xShug0",
+      "identity": "@0xShug0  audio.cpp 维护者。我读了发布帖和 v0.9.9 发布说明。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/0xShug0/status/2135740963096248741"
+      },
+      {
+        "label": "v0.9.9 发布",
+        "url": "https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.9"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-26/",
+    "posted_at": "2026-12-23"
+  },
+  {
+    "id": "lumi-2026-12-26-livekit-decision-models",
+    "date": "2026-12-26",
+    "seq": 8,
+    "source_brief": "lumi",
+    "title": "LiveKit 把决策模型做成语音 agent 的逐轮检查：DecisionGuardrail 可在用户说完后、以及助手每句话播出前做判断；这些模型通过 LiveKit Inference 调用，不是端侧模型",
+    "summary": "LiveKit 把决策模型做成语音 agent 的逐轮检查：DecisionGuardrail 可在用户说完后、以及助手每句话播出前做判断；这些模型通过 LiveKit Inference 调用，不是端侧模型",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "可以借鉴检查点的位置，而不是接入这套云端服务：在用户说完、工具执行前，用端上小模型或规则判断这句话是不是对 Luna 说的、是不是要打断、工具参数是否完整。真正执行导航或电话动作前，仍应在工具内部再检查一次，因为播出前的检查拦不住已经发出的动作。"
+    },
+    "relevance": 3,
+    "domains": [
+      "语音 Agent",
+      "Agent 架构"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "语音 agent 工程",
+      "端上小模型"
+    ],
+    "source": {
+      "name": "LiveKit",
+      "handle": "@livekit",
+      "identity": "@livekit  LiveKit。我读了原帖和 12-21 的博客 “Add fast, low-cost checks to your voice agent with Decision models”。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/livekit/status/2135067705422061985"
+      },
+      {
+        "label": "博客",
+        "url": "https://livekit.io/blog/decision-models-livekit-inference"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-26/",
+    "posted_at": "2026-12-22"
+  },
+  {
+    "id": "lumi-2026-12-26-tango-realtime",
+    "date": "2026-12-26",
+    "seq": 9,
+    "source_brief": "lumi",
+    "title": "Tango-Realtime：把原本按轮次工作的模型改成全双工，决策分支每个时间片决定保持沉默、开口、打断或委托；模型为 36B 和 9B，不是端侧模型",
+    "summary": "Tango-Realtime：把原本按轮次工作的模型改成全双工，决策分支每个时间片决定保持沉默、开口、打断或委托；模型为 36B 和 9B，不是端侧模型",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "可借鉴的是把“这一刻要不要说、要不要停、要不要把任务交出去”和“具体说什么”分开，而不是把 9B 或 36B 模型放进手机。Luna 的级联里，这个决策可以由端上话轮或意图小模型承担，生成仍交给本地或必要时的云端模型。"
+    },
+    "relevance": 3,
+    "domains": [
+      "全双工",
+      "打断与轮次",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "话轮控制",
+      "前沿语音模型",
+      "论文"
+    ],
+    "source": {
+      "name": "Tango-Realtime（arXiv:2612.40543）",
+      "handle": "",
+      "identity": "arXiv 2612.40543。我读了摘要页，没有读 PDF 全文。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.40543"
+      },
+      {
+        "label": "项目页",
+        "url": "https://tango.today.ai/"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-26/",
+    "posted_at": "2026-12-24"
+  },
+  {
+    "id": "lumi-2026-12-26-lfm3-dflash2",
+    "date": "2026-12-26",
+    "seq": 10,
+    "source_brief": "lumi",
+    "title": "LFM3-DFlash2：给 LFM3-1.7B 和 LFM3-VL-2B 的草稿模型，作者称 4-bit 的 LFM3-1.7B 在 Galaxy S26 Ultra 上达到 178 tokens/s，是不用草稿模型时的 4.5 倍",
+    "summary": "LFM3-DFlash2：给 LFM3-1.7B 和 LFM3-VL-2B 的草稿模型，作者称 4-bit 的 LFM3-1.7B 在 Galaxy S26 Ultra 上达到 178 tokens/s，是不用草稿模型时的 4.5 倍",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "如果 Luna 的端上意图或工具调用模型解码偏慢，可以关注这类投机解码是否支持自己的运行时，但要先确认它不改变输出，并在目标手机上测首 token 延迟。它不能替代话轮、唤醒或流式识别上的改进。"
+    },
+    "relevance": 2,
+    "domains": [
+      "端侧",
+      "大模型",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "模型发布"
+    ],
+    "tags": [
+      "端上小模型",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Liquid AI",
+      "handle": "@liquidai",
+      "identity": "@liquidai  Liquid AI，端侧小模型公司。我读了原帖，以及 Hugging Face 博客 “Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters”（发布于 2026-12-21 18:12 UTC，即新加坡时间 12-22 02:12）。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/liquidai/status/2135087251596202401"
+      },
+      {
+        "label": "博客",
+        "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-26/",
+    "posted_at": "2026-12-22"
+  },
+  {
     "id": "agent-app-2026-12-21-gemini-live-duplex-1",
     "date": "2026-12-21",
     "seq": 1,
