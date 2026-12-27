@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luna 全双工语音日报（2026-12-27） · Fucking Life</title>
+<meta name="description" content="MaAI 补上英语 VAP v3 small，并连续发布 v0.3.2 至 v0.3.4：串音消除支持原生 24/48 kHz，Transformer 注意力改用 PyTorch SDPA">
+<link rel="canonical" href="https://fuCking-Life.github.io/post/lumi-2026-12-27/">
+<meta property="og:title" content="Luna 全双工语音日报（2026-12-27）">
+<meta property="og:description" content="MaAI 补上英语 VAP v3 small，并连续发布 v0.3.2 至 v0.3.4：串音消除支持原生 24/48 kHz，Transformer 注意力改用 PyTorch SDPA">
+<meta property="og:url" content="https://fuCking-Life.github.io/post/lumi-2026-12-27/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fucking Life">
+<link rel="alternate" type="application/rss+xml" href="/index.xml" title="Fucking Life">
+<link rel="icon" href="/favicons/favicon.ico">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a956bdad14">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Fucking<span>·</span>Life</a><nav class="nav" aria-label="栏目"><a href="/">首页</a><a class="on" aria-current="page" href="/daily/">日报</a><a href="/categories/每日交易资讯/">交易资讯</a><a href="/categories/agent-学习笔记/">学习笔记</a><a href="/gjd/">追踪国家队</a><a href="/hyd/">行业 ETF</a><a href="/stock-review/">个股复盘</a><a href="/nasdaq/">纳指100</a><a href="/learn/">学习进度</a><a href="/post/">归档</a></nav><button type="button" class="theme-btn" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></div></header>
+<main class="wrap">
+<header class="post-head"><div class="crumb"><a href="/categories/日报/" style="color:var(--c-daily)">日报</a> · <time datetime="2026-12-27T08:00:00+08:00">2026-12-27</time></div><h1>Luna 全双工语音日报（2026-12-27）</h1><div class="post-meta"><span>约 7 分钟</span><a class="tag" href="/tags/lumi/">#lumi</a></div></header>
+<article class="prose" style="--col:var(--c-daily)">
+<p class="digest-meta">时间窗口：12-26 08:40 – 12-27 08:44（新加坡时间）</p>
+<p>本期 3 条：MaAI 补上英语 VAP v3 small，并连续发布 v0.3.2 至 v0.3.4：串音消除支持原生 24/48 kHz，Transformer 注意力改用 PyTorch SDPA；较早条目：speech.cpp v0.20.1 接入 MaAI VAP v3。本地对照里，句中停顿处提前插话从 14 次降到 6 次，但说完后的回复从平均 0.57 秒变成 0.71 秒；Kwindla 回复：可以用决策模型做话轮检测，但他更倾向让对话用的大模型在输出开头先吐一个 token，用来表达这一轮的判断</p>
+<nav class="toc" aria-label="本期目录"><div class="toc-head">本期 3 条</div><ol><li><a href="#maai-补上英语-vap-v3-small并连续发布-v032-至-v034串音消除支持原生-2448-khztransformer-注意力改用-pytorch-sdpa">MaAI 补上英语 VAP v3 small，并连续发布 v0.3.2 至 v0.3.4：串音消除支持原生 24/48 kHz，Transformer 注意力改用 PyTorch SDPA</a><span class="toc-rel hi" title="相关度 5/5">5</span></li><li><a href="#较早条目speechcpp-v0201-接入-maai-vap-v3本地对照里句中停顿处提前插话从-14-次降到-6-次但说完后的回复从平均-057-秒变成-071-秒">较早条目：speech.cpp v0.20.1 接入 MaAI VAP v3。本地对照里，句中停顿处提前插话从 14 次降到 6 次，但说完后的回复从平均 0.57 秒变成 0.71 秒</a><span class="toc-rel" title="相关度 4/5">4</span></li><li><a href="#kwindla-回复可以用决策模型做话轮检测但他更倾向让对话用的大模型在输出开头先吐一个-token用来表达这一轮的判断">Kwindla 回复：可以用决策模型做话轮检测，但他更倾向让对话用的大模型在输出开头先吐一个 token，用来表达这一轮的判断</a><span class="toc-rel" title="相关度 3/5">3</span></li></ol></nav>
+<section class="item" id="maai-补上英语-vap-v3-small并连续发布-v032-至-v034串音消除支持原生-2448-khztransformer-注意力改用-pytorch-sdpa">
+<h3 class="it-title"><span class="it-no">1</span><span>MaAI 补上英语 VAP v3 small，并连续发布 v0.3.2 至 v0.3.4：串音消除支持原生 24/48 kHz，Transformer 注意力改用 PyTorch SDPA</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 5/5" aria-label="相关度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="it-chip">话轮控制</span><span class="it-chip">端上语音</span><span class="it-chip">开源发布</span></div>
+<p class="it-src">来源：MaAI-Kyoto/MaAI  GitHub 仓库，京都大学井上昂治的实时话轮与附和预测工具。窗口内 @inokoj 没有发布这些版本的原帖；我读了三个 release、对应提交说明、VAP v3 说明和输入说明。 发帖日期：2026-12-26（新加坡时间；v0.3.2 为 10:09，v0.3.3 为 11:55，v0.3.4 为 17:37）。</p>
+<p>12-26 17:36（新加坡时间）的提交把英语 VAP v3 的 small、small mc 和 medium mc 写进准确率表，并注明这些文件已放到 maai-kyoto/vap_en。英语测试上，v3 small 的三项平均 AUC 为 0.851，small mc 为 0.852，高于当前英语 Mimi 模型的 0.836；medium mc 为 0.870。加噪条件下，small mc 为 0.822，当前 Mimi 的 mc 为 0.778。上一份日报写英语 v3 small 仍在训练，这次表里已经有结果。v0.3.2 让实时和离线的串音消除按采样率缩放原来写死给 16 kHz 的块长、边距和 FFT，从而原生处理 24 kHz 和 48 kHz；输入说明把 BleedCancel 定义为去掉两支面对面领夹麦之间的串音，用对方麦克风作参考，重叠说话时仍保留本人声音。v0.3.3 在不需要注意力权重时改用 PyTorch 的 scaled dot product attention。v0.3.4 改进实时和离线串音消除，包括双向 double-talk 校准、更长的自适应滤波，以及说话人移动后的重新收敛。发布说明没有给出 iPhone 或 Core ML 数字，也没有新的每帧耗时。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+英语 small 现在有公开分数，而且说明里 small 在 8 核 CPU 上每个 80 ms 帧约 7 ms，适合先在 Mac 上对比英语 medium，再看能否导出。车上如果要把导航播报单独作为第二路，可以看 BleedCancel 的 24/48 kHz 支持，但它针对的是两支领夹麦互串，不是手机扬声器回声，接入前要用车内播报录音验证。SDPA 加速没有给出新的耗时，不要据此改延迟预算。</p></blockquote>
+<p class="it-links">原帖：<a href="https://github.com/MaAI-Kyoto/MaAI/releases/tag/v0.3.2">v0.3.2</a> · <a href="https://github.com/MaAI-Kyoto/MaAI/releases/tag/v0.3.3">v0.3.3</a> · <a href="https://github.com/MaAI-Kyoto/MaAI/releases/tag/v0.3.4">v0.3.4</a> · <a href="https://github.com/MaAI-Kyoto/MaAI/blob/main/readme/vap_v3.md">VAP v3 说明</a> · <a href="https://github.com/MaAI-Kyoto/MaAI">代码</a></p>
+</section>
+<section class="item" id="较早条目speechcpp-v0201-接入-maai-vap-v3本地对照里句中停顿处提前插话从-14-次降到-6-次但说完后的回复从平均-057-秒变成-071-秒">
+<h3 class="it-title"><span class="it-no">2</span><span>较早条目：speech.cpp v0.20.1 接入 MaAI VAP v3。本地对照里，句中停顿处提前插话从 14 次降到 6 次，但说完后的回复从平均 0.57 秒变成 0.71 秒</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 4/5" aria-label="相关度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="it-chip">话轮控制</span><span class="it-chip">端上语音</span><span class="it-chip">开源发布</span></div>
+<p class="it-src">来源：@makeryinc  makery, inc.，发布了这段本地对照。@inokoj 在本窗口引用该帖，只写了「すごい...!!」。原帖是 12-25 18:28（新加坡时间），speech.cpp v0.20.1 发布于 12-24 17:58（新加坡时间），都早于上一份日报的窗口结束时间，上一份日报没有收录。我读了原帖文字、引用帖和 v0.20.1 发布说明，没有看视频。 发帖日期：2026-12-25（新加坡时间 18:28；由 @inokoj 于 2026-12-26 17:27 引用）。</p>
+<p>发布说明写明，v0.20.1 用 MaAI VAP v3 预测接下来谁说话：每个说话人一路同步的 16 kHz 单声道 WAV，每 80 ms 给出一次预测。原生构建支持 macOS arm64、Windows x64 和 Linux x64，没有列出 iOS。模型说明建议在助手通话里把麦克风放在 A 路，把实际播出的声音放在 B 路。makeryinc 在 Mac 上对照旧版和新版：旧版只根据识别文本的句尾决定等多久；新版同时看声音，若 VAP v3 认为还会继续说，最多再等 0.5 秒。在一段 266 秒的双人对话里，34 处话还在继续的位置上，中途开始回复的次数从 14 降到 6；从说完到回复的平均时间从 0.57 秒增加到 0.71 秒。作者没有采用“预测到说完就提前回复”，因为像「ラーメン。……あと、カレーかな」这种补充会被更早插话；也不把该预测用于打断判断，因为较长的附和有时会被判成对方拿到了话轮。说完之后再补一句的情况，新版仍会插话。作者写明识别、预测、回复和声音都在本地 Mac 上运行，使用 speech.cpp v0.20.1、Gemma 4 26B 和 Irodori-TTS。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+可以把 VAP 的“还会继续说”只用来延长等待，不要用它决定提前回复或判定打断。导航里报地址时的句中停顿，和这里的句中停顿是同一类错误，适合单独统计“话没说完就开口”的次数，同时记录说完后的回复延迟，避免只优化其中一个。speech.cpp 的说明要求麦克风和实际播音分成两路，Luna 若只有一路混合麦克风，需要先确认能否拿到播音参考。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/makeryinc/status/2136408652978479435">原帖</a> · <a href="https://x.com/inokoj/status/2136755687216791933">@inokoj 引用</a> · <a href="https://github.com/nyosegawa/speech.cpp/releases/tag/v0.20.1">v0.20.1 发布</a> · <a href="https://github.com/nyosegawa/speech.cpp/blob/main/docs/models/maai-vap.md">模型说明</a></p>
+</section>
+<section class="item" id="kwindla-回复可以用决策模型做话轮检测但他更倾向让对话用的大模型在输出开头先吐一个-token用来表达这一轮的判断">
+<h3 class="it-title"><span class="it-no">3</span><span>Kwindla 回复：可以用决策模型做话轮检测，但他更倾向让对话用的大模型在输出开头先吐一个 token，用来表达这一轮的判断</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 3/5" aria-label="相关度 3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="it-chip">话轮控制</span><span class="it-chip">语音 agent 工程</span></div>
+<p class="it-src">来源：@kwindla  Kwindla Hultman Kramer，Pipecat 作者。这是一条回复，不是独立原帖，但内容直接谈到话轮检测。我读了这条回复和它回复的那句提问。 发帖日期：2026-12-26（新加坡时间 11:03）。</p>
+<p>有人问 Kwindla，话轮判断能否改用决策模型，以节省费用，并在置信度低时传入原始音频。他回复说可以这样做。他补充的做法是：语音对话通常已经在用一个能力较强的 LLM，可以提示这个 LLM 在输出最开头只生成一个 token；这个模型已经有完整上下文，也可以按场景写话轮标准，他举的例子是客户编号的格式。他说这个单 token 输出不会给回复增加时间。回复没有给出实验数字，也没有提到端侧模型。</p>
+<blockquote class="it-insight">
+<p><strong>对 Luna 的启发</strong>
+Luna 的意图和回复并不总是走大模型，所以不要把话轮判断绑在云端 LLM 的第一个 token 上。可以借用的是“先输出一个很短的决策，再决定是否回复”：在端上用话轮或意图小模型给出继续等待、回复或打断，再进入识别后的工具调用。若以后某轮已经调用了云端模型，再评估让它顺带给出这个短决策是否真的不增加首包延迟。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/kwindla/status/2136659135337050561">原帖</a></p>
+<p>49 个关注账号中，6 个在窗口内发了原创或引用帖（不含纯转发和回复）：@inokoj、@ozgul_oncel、@Prince_Canuma、@ngxson、@andimarafioti、@sgl_project。其中只有 @inokoj 的引用和话轮有关，而且引用文字很短，对应的是上面标为较早的 speech.cpp 对照。其余原创帖与 Luna 的方向无关。@kwindla 在窗口内只有回复，其中一条关于话轮检测，已写入卡片。arXiv 五个查询没有晚于 12-24 的新提交，上一份日报已经覆盖到当天的论文，本期没有新论文。关注仓库里的新发布是 MaAI v0.3.2、v0.3.3 和 v0.3.4；sherpa-onnx 更新了 nightly，fa-models 的 atom 时间有更新，但发布页日期仍是 11-11；audio.cpp 的 v0.9.9 补了 ARM64 构建，原版本已在上一份日报；llama.cpp 和 SGLang Omni 的 Voxt 是例行构建。sherpa-onnx 窗口内有提交，包括拒绝非法 VAD 窗口、给共享 VAD 流加回归测试、修正 Kokoro int8 的音调，以及转义关键词结果 JSON，但没有对应的新版本号。关注的博客在窗口内没有看到新的相关文章。本窗口没有可单列新内容的方向：唤醒与声纹、端上小模型、agent 与界面、前沿语音模型。</p>
+<p>nyosegawa/speech.cpp 再次出现，已加入关注名单。</p>
+</section>
+</article>
+<nav class="post-nav" aria-label="同栏目文章"><a class="prev" href="/post/lumi-2026-12-26/"><small>← 上一篇</small>Luna 全双工语音日报（2026-12-26）</a><span class="next none"><small>下一篇 →</small>没有了</span></nav>
+<section class="comments" id="comments" data-repo="fuCking-Life/fuCking-Life.github.io" data-issue-term="pathname"><h2>评论</h2></section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Ermao · <a href="/index.xml">RSS</a></span><span>交易资讯仅为信息整理，不构成投资建议</span></div></footer>
+<script src="/js/site.js?v=a956bdad14" defer></script>
+</body>
+</html>

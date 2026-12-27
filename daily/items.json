@@ -1,5 +1,149 @@
 [
   {
+    "id": "lumi-2026-12-27-maai-vap-v3-en-small",
+    "date": "2026-12-27",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "MaAI 补上英语 VAP v3 small，并连续发布 v0.3.2 至 v0.3.4：串音消除支持原生 24/48 kHz，Transformer 注意力改用 PyTorch SDPA",
+    "summary": "MaAI 补上英语 VAP v3 small，并连续发布 v0.3.2 至 v0.3.4：串音消除支持原生 24/48 kHz，Transformer 注意力改用 PyTorch SDPA",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "英语 small 现在有公开分数，而且说明里 small 在 8 核 CPU 上每个 80 ms 帧约 7 ms，适合先在 Mac 上对比英语 medium，再看能否导出。车上如果要把导航播报单独作为第二路，可以看 BleedCancel 的 24/48 kHz 支持，但它针对的是两支领夹麦互串，不是手机扬声器回声，接入前要用车内播报录音验证。SDPA 加速没有给出新的耗时，不要据此改延迟预算。"
+    },
+    "relevance": 5,
+    "domains": [
+      "打断与轮次",
+      "端侧",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "模型发布"
+    ],
+    "tags": [
+      "话轮控制",
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "MaAI-Kyoto/MaAI",
+      "handle": "",
+      "identity": "MaAI-Kyoto/MaAI  GitHub 仓库，京都大学井上昂治的实时话轮与附和预测工具。窗口内 @inokoj 没有发布这些版本的原帖；我读了三个 release、对应提交说明、VAP v3 说明和输入说明。"
+    },
+    "links": [
+      {
+        "label": "v0.3.2",
+        "url": "https://github.com/MaAI-Kyoto/MaAI/releases/tag/v0.3.2"
+      },
+      {
+        "label": "v0.3.3",
+        "url": "https://github.com/MaAI-Kyoto/MaAI/releases/tag/v0.3.3"
+      },
+      {
+        "label": "v0.3.4",
+        "url": "https://github.com/MaAI-Kyoto/MaAI/releases/tag/v0.3.4"
+      },
+      {
+        "label": "VAP v3 说明",
+        "url": "https://github.com/MaAI-Kyoto/MaAI/blob/main/readme/vap_v3.md"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/MaAI-Kyoto/MaAI"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-27/",
+    "posted_at": "2026-12-26"
+  },
+  {
+    "id": "lumi-2026-12-27-speech-cpp-v0201-maai-vap",
+    "date": "2026-12-27",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "较早条目：speech.cpp v0.20.1 接入 MaAI VAP v3。本地对照里，句中停顿处提前插话从 14 次降到 6 次，但说完后的回复从平均 0.57 秒变成 0.71 秒",
+    "summary": "较早条目：speech.cpp v0.20.1 接入 MaAI VAP v3。本地对照里，句中停顿处提前插话从 14 次降到 6 次，但说完后的回复从平均 0.57 秒变成 0.71 秒",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "可以把 VAP 的“还会继续说”只用来延长等待，不要用它决定提前回复或判定打断。导航里报地址时的句中停顿，和这里的句中停顿是同一类错误，适合单独统计“话没说完就开口”的次数，同时记录说完后的回复延迟，避免只优化其中一个。speech.cpp 的说明要求麦克风和实际播音分成两路，Luna 若只有一路混合麦克风，需要先确认能否拿到播音参考。"
+    },
+    "relevance": 4,
+    "domains": [
+      "打断与轮次",
+      "端侧",
+      "开源"
+    ],
+    "types": [
+      "开源"
+    ],
+    "tags": [
+      "话轮控制",
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "makery, inc.",
+      "handle": "@makeryinc",
+      "identity": "@makeryinc  makery, inc.，发布了这段本地对照。@inokoj 在本窗口引用该帖，只写了「すごい...!!」。原帖是 12-25 18:28（新加坡时间），speech.cpp v0.20.1 发布于 12-24 17:58（新加坡时间），都早于上一份日报的窗口结束时间，上一份日报没有收录。我读了原帖文字、引用帖和 v0.20.1 发布说明，没有看视频。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/makeryinc/status/2136408652978479435"
+      },
+      {
+        "label": "@inokoj 引用",
+        "url": "https://x.com/inokoj/status/2136755687216791933"
+      },
+      {
+        "label": "v0.20.1 发布",
+        "url": "https://github.com/nyosegawa/speech.cpp/releases/tag/v0.20.1"
+      },
+      {
+        "label": "模型说明",
+        "url": "https://github.com/nyosegawa/speech.cpp/blob/main/docs/models/maai-vap.md"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-27/",
+    "posted_at": "2026-12-25"
+  },
+  {
+    "id": "lumi-2026-12-27-kwindla-turn-decision-token",
+    "date": "2026-12-27",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "Kwindla 回复：可以用决策模型做话轮检测，但他更倾向让对话用的大模型在输出开头先吐一个 token，用来表达这一轮的判断",
+    "summary": "Kwindla 回复：可以用决策模型做话轮检测，但他更倾向让对话用的大模型在输出开头先吐一个 token，用来表达这一轮的判断",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "Luna 的意图和回复并不总是走大模型，所以不要把话轮判断绑在云端 LLM 的第一个 token 上。可以借用的是“先输出一个很短的决策，再决定是否回复”：在端上用话轮或意图小模型给出继续等待、回复或打断，再进入识别后的工具调用。若以后某轮已经调用了云端模型，再评估让它顺带给出这个短决策是否真的不增加首包延迟。"
+    },
+    "relevance": 3,
+    "domains": [
+      "打断与轮次",
+      "语音 Agent"
+    ],
+    "types": [
+      "观点讨论"
+    ],
+    "tags": [
+      "话轮控制",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "Kwindla Hultman Kramer",
+      "handle": "@kwindla",
+      "identity": "@kwindla  Kwindla Hultman Kramer，Pipecat 作者。这是一条回复，不是独立原帖，但内容直接谈到话轮检测。我读了这条回复和它回复的那句提问。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/kwindla/status/2136659135337050561"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-27/",
+    "posted_at": "2026-12-26"
+  },
+  {
     "id": "lumi-2026-12-26-maai-vap-v3",
     "date": "2026-12-26",
     "seq": 1,
