@@ -5,8 +5,15 @@
     <link>https://fuCking-Life.github.io/categories/日报/</link>
     <description>日报 栏目的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 26 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/categories/日报/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Luna 全双工语音日报（2026-12-27）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-12-27/</link>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-12-27/</guid>
+      <description>&lt;p&gt;MaAI 补上英语 VAP v3 small，并连续发布 v0.3.2 至 v0.3.4：串音消除支持原生 24/48 kHz，Transformer 注意力改用 PyTorch SDPA&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Luna 全双工语音日报（2026-12-26）</title>
       <link>https://fuCking-Life.github.io/post/lumi-2026-12-26/</link>
