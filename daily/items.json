@@ -1,5 +1,494 @@
 [
   {
+    "id": "agent-app-2026-12-28-minicpm-o-5-5",
+    "date": "2026-12-28",
+    "seq": 1,
+    "source_brief": "agent-app",
+    "title": "面壁智能与 OpenBMB 发布 MiniCPM-o 5.5 API：35B-A3B 的原生全双工全模态智能体，能边听边看边说并在对话中调用工具；官方称端侧优化后内存从 42.4 GiB 降到 7.58 GiB，权重尚未放出",
+    "summary": "面壁智能与 OpenBMB 发布 MiniCPM-o 5.5 API：35B-A3B 的原生全双工全模态智能体，能边听边看边说并在对话中调用工具；官方称端侧优化后内存从 42.4 GiB 降到 7.58 GiB，权重尚未放出",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "手机语音助手如果要在用户说话的同时看屏幕并调用工具，关键不只是模型大小，而是对话、思考和工具调用能否共用一条实时时间线。MiniCPM-o 5.5 给出的方向是让语音优先、工具调用在后台分片完成。现在只能通过 API 体验，不能当作已经能装进 iPhone 的本地模型；等权重和端侧运行时放出后，再在目标设备上核对 7.58 GiB 内存和 0.88 秒帧判定延迟是否成立。"
+    },
+    "relevance": 5,
+    "domains": [
+      "全双工",
+      "语音 Agent",
+      "多模态",
+      "端侧",
+      "工具与 MCP"
+    ],
+    "types": [
+      "模型发布"
+    ],
+    "tags": [
+      "全双工",
+      "端侧",
+      "语音智能体",
+      "多模态"
+    ],
+    "source": {
+      "name": "OpenBMB / 面壁智能",
+      "handle": "",
+      "identity": "OpenBMB / 面壁智能，MiniCPM 开源社区与面壁智能官方仓库说明"
+    },
+    "links": [
+      {
+        "label": "OpenBMB/MiniCPM-V 中文说明",
+        "url": "https://github.com/OpenBMB/MiniCPM-V/blob/main/README_zh.md"
+      },
+      {
+        "label": "官方体验平台",
+        "url": "https://platform.modelbest.cn/playground/duplex"
+      },
+      {
+        "label": "转述：HOL Blog",
+        "url": "https://hol.org/blog/minicpm-o-5-5"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-28/",
+    "posted_at": "2026-12-23"
+  },
+  {
+    "id": "agent-app-2026-12-28-lm-studio-bionic-ios",
+    "date": "2026-12-28",
+    "seq": 2,
+    "source_brief": "agent-app",
+    "title": "LM Studio 推出 Bionic for iOS：iPhone 和 iPad 可远程操控电脑上的智能体会话，也可在本机使用 Apple 基础模型，并用端侧转写做语音输入",
+    "summary": "LM Studio 推出 Bionic for iOS：iPhone 和 iPad 可远程操控电脑上的智能体会话，也可在本机使用 Apple 基础模型，并用端侧转写做语音输入",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "这是一种“手机做控制和审批，重计算留在自己的电脑上”的形态，适合编程和长任务，但不是手机独立完成操作。做 iOS 语音助手时，可以借鉴它把转写位置做成可选项：短指令走端侧转写，专业术语再交给更强的本地或远端模型。接入 Apple 基础模型时，仍要按机型和系统确认实际可用的模型，不要假设所有 iPhone 都能跑同一档。"
+    },
+    "relevance": 5,
+    "domains": [
+      "iOS",
+      "苹果生态",
+      "语音识别 ASR",
+      "个人 Agent"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "iOS 智能体",
+      "本地模型",
+      "语音输入",
+      "远程控制"
+    ],
+    "source": {
+      "name": "LM Studio",
+      "handle": "@lmstudio",
+      "identity": "LM Studio 官方博客；@lmstudio（LM Studio 官方账号）"
+    },
+    "links": [
+      {
+        "label": "LM Studio 博客：Introducing Bionic for iOS",
+        "url": "https://lmstudio.ai/blog/bionic-ios"
+      },
+      {
+        "label": "原帖",
+        "url": "https://x.com/lmstudio/status/2135466080260804628"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-28/",
+    "posted_at": "2026-12-23"
+  },
+  {
+    "id": "agent-app-2026-12-28-neutts-mini-1",
+    "date": "2026-12-28",
+    "seq": 3,
+    "source_brief": "agent-app",
+    "title": "Neuphonic 发布开源端侧语音合成模型 NeuTTS Mini 1：合成部分约 81 MB，覆盖 9 种语言，并提供 Apple 神经网络引擎用的 Core ML 包；官方称在 iPhone 上听到第一句语音的中位时间是 19 毫秒",
+    "summary": "Neuphonic 发布开源端侧语音合成模型 NeuTTS Mini 1：合成部分约 81 MB，覆盖 9 种语言，并提供 Apple 神经网络引擎用的 Core ML 包；官方称在 iPhone 上听到第一句语音的中位时间是 19 毫秒",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "语音助手的体感延迟，很大一部分取决于用户何时真正听到第一句，而不只是模型何时吐出第一段音频。NeuTTS Mini 1 把开头静音算进“听到”的时间，这个口径值得在自己的 TTS 评测里分开记录。它提供了 Core ML 神经网络引擎包，适合先在 iPhone 上对比首句可听时间、峰值内存和中文效果；商用前要单独看 Neuphonic Open License 的条款。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音合成 TTS",
+      "端侧",
+      "开源",
+      "苹果生态"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "端侧 TTS",
+      "语音合成",
+      "Core ML",
+      "开源"
+    ],
+    "source": {
+      "name": "Neuphonic",
+      "handle": "",
+      "identity": "Neuphonic 官方博客"
+    },
+    "links": [
+      {
+        "label": "Neuphonic 博客：Introducing NeuTTS Mini 1",
+        "url": "https://www.neuphonic.com/blog/introducing-neutts-mini-1"
+      },
+      {
+        "label": "模型",
+        "url": "https://huggingface.co/neuphonic/neutts-mini-1"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-28/",
+    "posted_at": "2026-12-22"
+  },
+  {
+    "id": "agent-app-2026-12-28-livekit-wakeword-2",
+    "date": "2026-12-28",
+    "seq": 4,
+    "source_brief": "agent-app",
+    "title": "LiveKit 发布开源唤醒词引擎 WakeWord 2：自定义唤醒词只需输入文字，训练语音自动生成；官方称在每小时 0.5 次误报下检出率 89%，并提供面向 iOS 的端侧检测",
+    "summary": "LiveKit 发布开源唤醒词引擎 WakeWord 2：自定义唤醒词只需输入文字，训练语音自动生成；官方称在每小时 0.5 次误报下检出率 89%，并提供面向 iOS 的端侧检测",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "手机语音助手如果要做自定义唤醒词，可以先评估端侧检测，而不是把待机音频送到云端。官方数字来自特定测试集和训练流程，车内或口袋场景里有导航、音乐和旁人说话，仍要按每小时误报次数重测。训练数据生成依赖云端语音合成，但检测本身可以离线，这两步不要混在一起评估。"
+    },
+    "relevance": 5,
+    "domains": [
+      "语音 Agent",
+      "端侧",
+      "iOS",
+      "开源"
+    ],
+    "types": [
+      "开源"
+    ],
+    "tags": [
+      "唤醒词",
+      "端侧语音",
+      "iOS",
+      "开源"
+    ],
+    "source": {
+      "name": "LiveKit",
+      "handle": "@livekit",
+      "identity": "LiveKit 官方博客；@livekit（LiveKit 官方账号）"
+    },
+    "links": [
+      {
+        "label": "LiveKit 博客：LiveKit WakeWord 2",
+        "url": "https://livekit.io/blog/livekit-wakeword-2"
+      },
+      {
+        "label": "原帖",
+        "url": "https://x.com/livekit/status/2135421116101394494"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-28/",
+    "posted_at": "2026-12-23"
+  },
+  {
+    "id": "agent-app-2026-12-28-handymem",
+    "date": "2026-12-28",
+    "seq": 5,
+    "source_brief": "agent-app",
+    "title": "HandyMem 论文提出面向边缘设备的对话记忆系统：写入记忆时不调用大模型，可在 Android 手机、iPhone 和 Raspberry Pi 5 上端到端运行",
+    "summary": "HandyMem 论文提出面向边缘设备的对话记忆系统：写入记忆时不调用大模型，可在 Android 手机、iPhone 和 Raspberry Pi 5 上端到端运行",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "端侧个人助理的长期记忆，不一定要在每轮对话后都跑一次大模型来摘要。先存原文、用规则处理日期、检索时再重排，可以减少和回答模型争抢算力与电量。若要接到手机语音助手上，应在目标机型上同时测写入能耗、检索延迟，以及跨天、跨会话的指代是否还能对上。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "个人 Agent",
+      "iOS",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "端侧记忆",
+      "个人助理",
+      "iPhone",
+      "论文"
+    ],
+    "source": {
+      "name": "arXiv",
+      "handle": "",
+      "identity": "arXiv 论文 HandyMem: A Live Conversational Memory System for Edge Devices"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.39825"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-28/",
+    "posted_at": "2026-12-23"
+  },
+  {
+    "id": "agent-app-2026-12-28-cognition-devin-ios",
+    "date": "2026-12-28",
+    "seq": 6,
+    "source_brief": "agent-app",
+    "title": "Cognition 将云端编程智能体 Devin 带到 iPhone 和 iPad：可在手机上启动会话、用语音交流，并在需要决定时收到推送后审查和合并拉取请求",
+    "summary": "Cognition 将云端编程智能体 Devin 带到 iPhone 和 iPad：可在手机上启动会话、用语音交流，并在需要决定时收到推送后审查和合并拉取请求",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "这是手机作为智能体遥控器的产品形态：执行发生在云端，手机负责发起、语音沟通、推送和审批。它和端侧推理不是同一件事，但交互设计可以借用，尤其是“只在需要人决定时推送”和把待审批事项集中展示。若自己的助手也要支持离开屏幕后继续任务，需要把执行位置、通知时机和用户确认分开设计。"
+    },
+    "relevance": 4,
+    "domains": [
+      "iOS",
+      "苹果生态",
+      "Agent 架构"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "iOS App",
+      "编程智能体",
+      "语音会话",
+      "云端执行"
+    ],
+    "source": {
+      "name": "TechCrunch",
+      "handle": "@cognition",
+      "identity": "TechCrunch（Sarah Perez 撰文）；@cognition（Cognition 官方账号）"
+    },
+    "links": [
+      {
+        "label": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
+      },
+      {
+        "label": "原帖",
+        "url": "https://x.com/cognition/status/2135408967232991441"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-28/",
+    "posted_at": "2026-12-23"
+  },
+  {
+    "id": "agent-app-2026-12-28-execdroid",
+    "date": "2026-12-28",
+    "seq": 7,
+    "source_brief": "agent-app",
+    "title": "ExecDroid 论文提出把手机操作轨迹编译成可复用程序：在设备上按状态闭环执行，作者称相对逐步调用多模态模型的方案，延迟降低超过 83%，token 消耗降低超过 99%",
+    "summary": "ExecDroid 论文提出把手机操作轨迹编译成可复用程序：在设备上按状态闭环执行，作者称相对逐步调用多模态模型的方案，延迟降低超过 83%，token 消耗降低超过 99%",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "手机上重复出现的操作，例如固定路径的设置或下单步骤，不必每次都让大模型逐步看屏幕。可以把成功轨迹编译成带状态检查的本地程序，只在界面变化或执行失败时再调用模型。落地时要确认状态约束能否覆盖 App 改版，否则复用程序可能在错误页面上继续点击。"
+    },
+    "relevance": 4,
+    "domains": [
+      "Agent 架构",
+      "端侧",
+      "多模态",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "手机自动化",
+      "GUI 智能体",
+      "端云协同",
+      "论文"
+    ],
+    "source": {
+      "name": "arXiv",
+      "handle": "",
+      "identity": "arXiv 论文 ExecDroid: A State-Aware Compilation and Execution Framework for Efficient Mobile Automation"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.36465"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-28/",
+    "posted_at": "2026-12-22"
+  },
+  {
+    "id": "agent-app-2026-12-28-duplexone",
+    "date": "2026-12-28",
+    "seq": 8,
+    "source_brief": "agent-app",
+    "title": "DuplexOne 论文用单个 9.5B 全双工策略同时处理连续语音、屏幕、工具调用和桌面操作，用户中途改口时可以调整动作",
+    "summary": "DuplexOne 论文用单个 9.5B 全双工策略同时处理连续语音、屏幕、工具调用和桌面操作，用户中途改口时可以调整动作",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "语音驱动的操作智能体，难点是用户说到一半改主意时，动作能否停下来并改道。DuplexOne 用同一个策略按固定节奏同时看声音和屏幕，而不是先转写再交给另一个执行器。它目前面向桌面，迁到手机前要重新评估 9.5B 模型的端侧成本和每秒一次决策是否够用。"
+    },
+    "relevance": 4,
+    "domains": [
+      "全双工",
+      "语音 Agent",
+      "多模态",
+      "工具与 MCP",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "全双工",
+      "语音智能体",
+      "电脑操作",
+      "论文"
+    ],
+    "source": {
+      "name": "arXiv",
+      "handle": "",
+      "identity": "arXiv 论文 DuplexOne；Cybopal Lab 项目页"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.40869"
+      },
+      {
+        "label": "项目页",
+        "url": "https://duplexone.github.io/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-28/",
+    "posted_at": "2026-12-24"
+  },
+  {
+    "id": "agent-app-2026-12-28-nvidia-dory-2-0",
+    "date": "2026-12-28",
+    "seq": 9,
+    "source_brief": "agent-app",
+    "title": "NVIDIA 发布 4B 循环语言模型 Dory 2.0：同一份权重可按请求选择循环 1 到 4 次，官方称四次循环时 AIME25 从 74.8 升到 94.6，并提供 GGUF",
+    "summary": "NVIDIA 发布 4B 循环语言模型 Dory 2.0：同一份权重可按请求选择循环 1 到 4 次，官方称四次循环时 AIME25 从 74.8 升到 94.6，并提供 GGUF",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "端侧智能体可以按任务难度调节计算：简单指令用一次循环，数学或工具规划再增加循环，而不必准备多个模型。代价是每次循环都增加计算，手机上要实测延迟、发热和电量，不能只看准确率上升。GGUF 便于本地试用，但官方结果不是 iPhone 或 Android 上的数字。"
+    },
+    "relevance": 4,
+    "domains": [
+      "大模型",
+      "端侧",
+      "开源",
+      "评测与榜单"
+    ],
+    "types": [
+      "模型发布"
+    ],
+    "tags": [
+      "小模型",
+      "循环架构",
+      "本地推理",
+      "开放权重"
+    ],
+    "source": {
+      "name": "NVIDIA",
+      "handle": "",
+      "identity": "NVIDIA Nemotron 研究页"
+    },
+    "links": [
+      {
+        "label": "NVIDIA：Dory2.0 4B",
+        "url": "https://research.nvidia.com/labs/nemotron/dory2.0/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-28/",
+    "posted_at": "2026-12-22"
+  },
+  {
+    "id": "agent-app-2026-12-28-neutrino-2",
+    "date": "2026-12-28",
+    "seq": 10,
+    "source_brief": "agent-app",
+    "title": "Fermion Research 发布 Neutrino-2：把 26.4B 循环推理模型压到 4.80 GB，官方称在 16 GB 的 M5 MacBook Air 上可持续每秒 102 个 token；早期用户反馈存在陷入循环的情况",
+    "summary": "Fermion Research 发布 Neutrino-2：把 26.4B 循环推理模型压到 4.80 GB，官方称在 16 GB 的 M5 MacBook Air 上可持续每秒 102 个 token；早期用户反馈存在陷入循环的情况",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "把较大的推理模型压到几 GB，主要降低的是笔记本和消费级显卡的本地部署门槛，不等于已经适合手机内存。若考虑类似压缩用于端侧，除了平均分，还要单独看知识类题目的下降，以及长推理是否会重复打转。目前没有手机端数字，不能直接外推到 iOS。"
+    },
+    "relevance": 4,
+    "domains": [
+      "大模型",
+      "苹果生态",
+      "评测与榜单"
+    ],
+    "types": [
+      "模型发布"
+    ],
+    "tags": [
+      "本地模型",
+      "模型压缩",
+      "Apple Silicon",
+      "推理"
+    ],
+    "source": {
+      "name": "Fermion Research",
+      "handle": "",
+      "identity": "Fermion Research 模型页；Tom's Hardware（Shane Downing 撰文）"
+    },
+    "links": [
+      {
+        "label": "Fermion Research：Neutrino-2",
+        "url": "https://www.fermionresearch.com/models/neutrino-2/"
+      },
+      {
+        "label": "Tom's Hardware",
+        "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-startup-crams-26-4b-reasoning-model-into-4-8gb-file-for-fanless-macbook-air-and-8gb-nvidia-gpus-neutrino-2-hits-102-tokens-per-second-but-early-testers-report-endless-loops"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-28/",
+    "posted_at": "2026-12-23"
+  },
+  {
+    "id": "agent-app-2026-12-28-ling-3-3-flash",
+    "date": "2026-12-28",
+    "seq": 11,
+    "source_brief": "agent-app",
+    "title": "蚂蚁 inclusionAI 以 MIT 协议开源 Ling-3.3-flash：原生多模态混合专家模型，总参数 560B、每个 token 激活 25B，上下文 100 万 token，并同时提供面向长任务的 Ling-Harness",
+    "summary": "蚂蚁 inclusionAI 以 MIT 协议开源 Ling-3.3-flash：原生多模态混合专家模型，总参数 560B、每个 token 激活 25B，上下文 100 万 token，并同时提供面向长任务的 Ling-Harness",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "这类开放权重大模型更适合作为云端或服务器上的规划与编程后端，而不是手机本地模型。对端侧产品的意义在于：如果手机助手把复杂任务交给远端，可以关注它在长上下文和工具调用上的官方改进，但仍要自己验证，并且部署成本远高于端侧小模型。"
+    },
+    "relevance": 3,
+    "domains": [
+      "大模型",
+      "多模态",
+      "开源",
+      "Agent 架构"
+    ],
+    "types": [
+      "开源",
+      "模型发布"
+    ],
+    "tags": [
+      "开放权重",
+      "混合专家",
+      "智能体",
+      "大模型"
+    ],
+    "source": {
+      "name": "inclusionAI",
+      "handle": "@AntLingAGI",
+      "identity": "@AntLingAGI（蚂蚁 Ling 官方账号）；Hugging Face 模型页"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/AntLingAGI/status/2136548667024883920"
+      },
+      {
+        "label": "Hugging Face",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-28/",
+    "posted_at": "2026-12-26"
+  },
+  {
     "id": "lumi-2026-12-27-maai-vap-v3-en-small",
     "date": "2026-12-27",
     "seq": 1,
