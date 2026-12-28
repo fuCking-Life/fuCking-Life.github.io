@@ -8,6 +8,13 @@
     <lastBuildDate>Mon, 28 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Luna 全双工语音日报（2026-12-28）</title>
+      <link>https://fuCking-Life.github.io/post/lumi-2026-12-28/</link>
+      <pubDate>Mon, 28 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/lumi-2026-12-28/</guid>
+      <description>&lt;p&gt;ATD-Nano：8.59M 参数的流式打断与话轮模型，单 CPU 核、ONNX，1 秒内停下 78% 的真实打断，但对着别人说话时误停达到 77%&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>每日 AI 与移动端智能体简报（2026-12-28）</title>
       <link>https://fuCking-Life.github.io/post/agent-app-2026-12-28/</link>
       <pubDate>Mon, 28 Dec 2026 08:00:00 +0800</pubDate>
