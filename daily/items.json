@@ -50,6 +50,54 @@
     "posted_at": "2026-12-23"
   },
   {
+    "id": "lumi-2026-12-28-atd-nano",
+    "date": "2026-12-28",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "ATD-Nano：8.59M 参数的流式打断与话轮模型，单 CPU 核、ONNX，1 秒内停下 78% 的真实打断，但对着别人说话时误停达到 77%",
+    "summary": "ATD-Nano：8.59M 参数的流式打断与话轮模型，单 CPU 核、ONNX，1 秒内停下 78% 的真实打断，但对着别人说话时误停达到 77%",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "这是可以直接用 ONNX Runtime 在端上试的打断模型，适合先在 Mac 上用车内录音对照现有打断逻辑，再看 iPhone 上每 320 ms 一块的耗时。车上乘客对司机说话、导航播报漏进麦克风，正好对应它误停最高的两类情况，不能只看 78% 的停下率；应同时统计对别人说话和播报回声造成的误停。commit_turn 没有准确率，不要用它替换现有的说完判断。"
+    },
+    "relevance": 5,
+    "domains": [
+      "打断与轮次",
+      "端侧",
+      "开源"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "话轮控制",
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "Anandhan",
+      "handle": "@anandh8x",
+      "identity": "@anandh8x  Anandhan，简介为 “19 | oss dev”，ATD-Nano 的发布者。不在关注名单里，由全网关键词搜索找到一手原帖。我读了原帖文字、作者一条关于 “yeah” 的回复，以及 Hugging Face 模型卡。原帖附有约 23 秒视频，我没有看视频。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/anandh8x/status/2137152814384394569"
+      },
+      {
+        "label": "作者回复",
+        "url": "https://x.com/anandh8x/status/2137275459067068645"
+      },
+      {
+        "label": "模型卡",
+        "url": "https://huggingface.co/anandh8x/ATD-Nano"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-28/",
+    "posted_at": "2026-12-27"
+  },
+  {
     "id": "agent-app-2026-12-28-lm-studio-bionic-ios",
     "date": "2026-12-28",
     "seq": 2,
@@ -93,6 +141,49 @@
     ],
     "archive_url": "/post/agent-app-2026-12-28/",
     "posted_at": "2026-12-23"
+  },
+  {
+    "id": "lumi-2026-12-28-qwen-audio-jev-sdk-064",
+    "date": "2026-12-28",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "Qwen-Audio-Jev SDK 0.6.4：Pipecat 可以接入 JevTurnAnalyzer，Jev-Tiny 在 CPU 上用 16 kHz 单声道音频做话轮判断",
+    "summary": "Qwen-Audio-Jev SDK 0.6.4：Pipecat 可以接入 JevTurnAnalyzer，Jev-Tiny 在 CPU 上用 16 kHz 单声道音频做话轮判断",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "值得核对的是“同样长的停顿，未说完就继续等，说完才结束”这一点，可以用导航里报地址时的句中停顿做同样的对照。Luna 不跑 Pipecat，接入前要确认 Jev-Tiny 能否脱离 Pipecat、导出到 ONNX 或 Core ML，并在手机 CPU 上测量延迟。发布说明没有手机数字，不要据此改端上预算。"
+    },
+    "relevance": 4,
+    "domains": [
+      "打断与轮次",
+      "语音 Agent",
+      "开源"
+    ],
+    "types": [
+      "开源"
+    ],
+    "tags": [
+      "话轮控制",
+      "语音 agent 工程",
+      "开源发布"
+    ],
+    "source": {
+      "name": "QwenAudio/Qwen-Audio-Jev",
+      "handle": "",
+      "identity": "QwenAudio/Qwen-Audio-Jev  GitHub 仓库，Qwen-Audio-Jev 音频决策模型的 SDK。窗口内关注账号没有发布这个版本的原帖。我读了发布说明，没有看说明里提到的 34 秒回放。"
+    },
+    "links": [
+      {
+        "label": "发布说明",
+        "url": "https://github.com/QwenAudio/Qwen-Audio-Jev/releases/tag/sdk-v0.6.4"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/QwenAudio/Qwen-Audio-Jev"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-28/",
+    "posted_at": "2026-12-27"
   },
   {
     "id": "agent-app-2026-12-28-neutts-mini-1",
@@ -139,6 +230,53 @@
     ],
     "archive_url": "/post/agent-app-2026-12-28/",
     "posted_at": "2026-12-22"
+  },
+  {
+    "id": "lumi-2026-12-28-speech-cpp-v0202-v0203",
+    "date": "2026-12-28",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "speech.cpp 发布 v0.20.2 和 v0.20.3：ZONOS3-Small 的识别和合成先接到 CPU，再接到 Metal 和 Vulkan",
+    "summary": "speech.cpp 发布 v0.20.2 和 v0.20.3：ZONOS3-Small 的识别和合成先接到 CPU，再接到 Metal 和 Vulkan",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "这是本地识别和合成多了一个可跑的小模型，但目前只看到桌面和网页构建，没有 iPhone 或 Core ML 结果。如果要评估 ZONOS3-Small 能否作为 Luna 的端上流式识别或合成候选，需要先找到模型本身的体积和流式延迟，再决定是否值得接到 iOS。它不改变话轮或打断方案。"
+    },
+    "relevance": 3,
+    "domains": [
+      "端侧",
+      "语音识别 ASR",
+      "语音合成 TTS",
+      "开源"
+    ],
+    "types": [
+      "开源"
+    ],
+    "tags": [
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "nyosegawa/speech.cpp",
+      "handle": "",
+      "identity": "nyosegawa/speech.cpp  GitHub 仓库，本地 C++ 语音工具。窗口内没有看到关注账号发布这两个版本的原帖。我读了两个版本的发布说明。"
+    },
+    "links": [
+      {
+        "label": "v0.20.2",
+        "url": "https://github.com/nyosegawa/speech.cpp/releases/tag/v0.20.2"
+      },
+      {
+        "label": "v0.20.3",
+        "url": "https://github.com/nyosegawa/speech.cpp/releases/tag/v0.20.3"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/nyosegawa/speech.cpp"
+      }
+    ],
+    "archive_url": "/post/lumi-2026-12-28/",
+    "posted_at": "2026-12-27"
   },
   {
     "id": "agent-app-2026-12-28-livekit-wakeword-2",
