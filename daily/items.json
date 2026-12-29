@@ -1,5 +1,196 @@
 [
   {
+    "id": "agent-app-2026-12-29-agentish",
+    "date": "2026-12-29",
+    "seq": 1,
+    "source_brief": "agent-app",
+    "title": "AgentiSH 开源：在 iPhone 上用 MLX 跑开放权重模型，并在应用内的 Alpine Linux 环境里装包、写代码和执行命令，不需要服务器",
+    "summary": "AgentiSH 开源：在 iPhone 上用 MLX 跑开放权重模型，并在应用内的 Alpine Linux 环境里装包、写代码和执行命令，不需要服务器",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "这是一个可以直接对照的 iOS 端侧智能体样板：本机模型负责决策，真正的执行环境是应用内的 Linux，而不是去点系统里的其他 App。值得借鉴的是给小模型准备专用工具和纠错，而不是让它自己拼 shell；命令执行前按项目设置权限；多步任务复用 KV cache。落地前要确认 iOS 27 门槛、GPL-3.0 对闭源 App 的约束，以及模拟 Linux 的速度是否够用。"
+    },
+    "relevance": 5,
+    "domains": [
+      "端侧",
+      "iOS",
+      "苹果生态",
+      "个人 Agent",
+      "工具与 MCP",
+      "开源"
+    ],
+    "types": [
+      "开源"
+    ],
+    "tags": [
+      "端侧 Agent",
+      "iOS",
+      "MLX",
+      "本地 Linux"
+    ],
+    "source": {
+      "name": "alex0com/AgentiSH",
+      "handle": "",
+      "identity": "alex0com/AgentiSH，Alex Birkovsky 主导的开源 iPhone 智能体项目；Hacker News Show HN"
+    },
+    "links": [
+      {
+        "label": "GitHub：alex0com/AgentiSH",
+        "url": "https://github.com/alex0com/AgentiSH"
+      },
+      {
+        "label": "Show HN",
+        "url": "https://news.ycombinator.com/item?id=51081559"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-29/",
+    "posted_at": "2026-12-28"
+  },
+  {
+    "id": "agent-app-2026-12-29-codex-cloud-iphone-preview",
+    "date": "2026-12-29",
+    "seq": 2,
+    "source_brief": "agent-app",
+    "title": "OpenAI 让 Codex Cloud 在 iPhone 上构建并预览 iPhone 和 iPad 应用：对话旁出现可交互预览，但预览不会安装到手机，签名和安装仍需要 Mac 上的 Xcode",
+    "summary": "OpenAI 让 Codex Cloud 在 iPhone 上构建并预览 iPhone 和 iPad 应用：对话旁出现可交互预览，但预览不会安装到手机，签名和安装仍需要 Mac 上的 Xcode",
+    "insight": {
+      "heading": "对端侧 Agent / App 的启发",
+      "body": "这降低的是“从手机发起 iOS 原型”的门槛，不是把编译和签名搬到手机上。做移动端编程智能体时，可以把可交互预览放在对话旁边，让用户直接试用再提修改；同时要在产品里说清楚预览、安装和上架是三步，避免用户以为手机上已经得到可安装的原生包。"
+    },
+    "relevance": 4,
+    "domains": [
+      "iOS",
+      "苹果生态",
+      "工具与 MCP"
+    ],
+    "types": [
+      "产品发布"
+    ],
+    "tags": [
+      "iOS 开发",
+      "Codex",
+      "移动端智能体",
+      "云端编程"
+    ],
+    "source": {
+      "name": "OpenAIDevs",
+      "handle": "@OpenAIDevs",
+      "identity": "@OpenAIDevs（OpenAI 开发者官方账号）；9to5Mac"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/OpenAIDevs/status/2137619257206976604"
+      },
+      {
+        "label": "转述：9to5Mac",
+        "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-29/",
+    "posted_at": "2026-12-29"
+  },
+  {
+    "id": "agent-app-2026-12-29-dexmal-dm1-flash",
+    "date": "2026-12-29",
+    "seq": 3,
+    "source_brief": "agent-app",
+    "title": "原力灵机 Dexmal 正式发布并开源 5B 机器人基础模型 DM1-Flash：把推理和灵巧操作放进同一个策略，官方称在 178 项真机任务上的零样本成功率为 62.92%",
+    "summary": "原力灵机 Dexmal 正式发布并开源 5B 机器人基础模型 DM1-Flash：把推理和灵巧操作放进同一个策略，官方称在 178 项真机任务上的零样本成功率为 62.92%",
+    "insight": {
+      "heading": "对物理智能体的启发",
+      "body": "对机器人任务，成功率和完成速度要分开看：更大的通用模型可能更准，但专用的小模型可能在单位时间里做成更多事。若以后把类似策略接到手机或边缘设备，先看它依赖的推理栈是不是 NVIDIA GPU，不要把 5B 的参数量直接理解成可以在手机上跑。"
+    },
+    "relevance": 3,
+    "domains": [
+      "大模型",
+      "多模态",
+      "开源",
+      "评测与榜单"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "具身智能",
+      "机器人",
+      "开放权重",
+      "物理智能体"
+    ],
+    "source": {
+      "name": "原力灵机 Dexmal",
+      "handle": "@Dexmal_AI",
+      "identity": "@Dexmal_AI（原力灵机 Dexmal 官方账号）；OpenDM 仓库"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/Dexmal_AI/status/2137499273877127423"
+      },
+      {
+        "label": "GitHub：dexmal/opendm",
+        "url": "https://github.com/dexmal/opendm"
+      },
+      {
+        "label": "Hugging Face：Dexmal/DM1-Flash",
+        "url": "https://huggingface.co/Dexmal/DM1-Flash"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-29/",
+    "posted_at": "2026-12-28"
+  },
+  {
+    "id": "agent-app-2026-12-29-tencent-hunyuan-hypa",
+    "date": "2026-12-29",
+    "seq": 4,
+    "source_brief": "agent-app",
+    "title": "腾讯混元发布物理世界智能体 Hypa：不改 Codex、Claude Code 这类编程智能体框架，只用 5 个工具连接机器人；后训练得到的 Hy4-Hypa 在两项仿真基准上的平均成功率从 34.0% 升到 64.7%",
+    "summary": "腾讯混元发布物理世界智能体 Hypa：不改 Codex、Claude Code 这类编程智能体框架，只用 5 个工具连接机器人；后训练得到的 Hy4-Hypa 在两项仿真基准上的平均成功率从 34.0% 升到 64.7%",
+    "insight": {
+      "heading": "对物理智能体的启发",
+      "body": "可借鉴的是接口设计：保留原来的智能体框架，把设备能力收成少数结构化工具，并且不把“任务已完成”这种标准答案直接交给模型。对手机端智能体，类似做法是把系统能力做成少量稳定工具，让模型根据可见状态判断是否完成。Hypa 目前主要是仿真，且开源仍是计划，不宜当成已经能在真机或手机上复现的方案。"
+    },
+    "relevance": 3,
+    "domains": [
+      "Agent 架构",
+      "工具与 MCP",
+      "大模型",
+      "多模态"
+    ],
+    "types": [
+      "技术解读",
+      "产品发布"
+    ],
+    "tags": [
+      "物理智能体",
+      "Agent Harness",
+      "机器人",
+      "腾讯混元"
+    ],
+    "source": {
+      "name": "腾讯混元",
+      "handle": "@TencentHunyuan",
+      "identity": "@TencentHunyuan（腾讯混元官方账号）；混元研究博客"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/TencentHunyuan/status/2137539261385826754"
+      },
+      {
+        "label": "研究博客：Hypa",
+        "url": "https://hy.tencent.com/research/hypa"
+      },
+      {
+        "label": "转述：IT之家",
+        "url": "https://www.ithome.com/1/048/787.htm"
+      }
+    ],
+    "archive_url": "/post/agent-app-2026-12-29/",
+    "posted_at": "2026-12-28"
+  },
+  {
     "id": "agent-app-2026-12-28-minicpm-o-5-5",
     "date": "2026-12-28",
     "seq": 1,

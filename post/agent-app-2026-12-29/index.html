@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日 AI 与移动端智能体简报（2026-12-29） · Fucking Life</title>
+<meta name="description" content="AgentiSH 开源：在 iPhone 上用 MLX 跑开放权重模型，并在应用内的 Alpine Linux 环境里装包、写代码和执行命令，不需要服务器">
+<link rel="canonical" href="https://fuCking-Life.github.io/post/agent-app-2026-12-29/">
+<meta property="og:title" content="每日 AI 与移动端智能体简报（2026-12-29）">
+<meta property="og:description" content="AgentiSH 开源：在 iPhone 上用 MLX 跑开放权重模型，并在应用内的 Alpine Linux 环境里装包、写代码和执行命令，不需要服务器">
+<meta property="og:url" content="https://fuCking-Life.github.io/post/agent-app-2026-12-29/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fucking Life">
+<link rel="alternate" type="application/rss+xml" href="/index.xml" title="Fucking Life">
+<link rel="icon" href="/favicons/favicon.ico">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a956bdad14">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Fucking<span>·</span>Life</a><nav class="nav" aria-label="栏目"><a href="/">首页</a><a class="on" aria-current="page" href="/daily/">日报</a><a href="/categories/每日交易资讯/">交易资讯</a><a href="/categories/agent-学习笔记/">学习笔记</a><a href="/gjd/">追踪国家队</a><a href="/hyd/">行业 ETF</a><a href="/stock-review/">个股复盘</a><a href="/nasdaq/">纳指100</a><a href="/learn/">学习进度</a><a href="/post/">归档</a></nav><button type="button" class="theme-btn" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></div></header>
+<main class="wrap">
+<header class="post-head"><div class="crumb"><a href="/categories/日报/" style="color:var(--c-daily)">日报</a> · <time datetime="2026-12-29T08:00:00+08:00">2026-12-29</time></div><h1>每日 AI 与移动端智能体简报（2026-12-29）</h1><div class="post-meta"><span>约 8 分钟</span><a class="tag" href="/tags/agent-app/">#agent-app</a></div></header>
+<article class="prose" style="--col:var(--c-daily)">
+<p class="digest-meta">时间窗口：2026-12-28 08:33 – 2026-12-29 08:32（新加坡时间）</p>
+<p>本期 4 条：AgentiSH 开源：在 iPhone 上用 MLX 跑开放权重模型，并在应用内的 Alpine Linux 环境里装包、写代码和执行命令，不需要服务器；OpenAI 让 Codex Cloud 在 iPhone 上构建并预览 iPhone 和 iPad 应用：对话旁出现可交互预览，但预览不会安装到手机，签名和安装仍需要 Mac 上的 Xcode；原力灵机 Dexmal 正式发布并开源 5B 机器人基础模型 DM1-Flash：把推理和灵巧操作放进同一个策略，官方称在 178 项真机任务上的零样本成功率为 62.92%；腾讯混元发布物理世界智能体 Hypa：不改 Codex、Claude Code 这类编程智能体框架，只用 5 个工具连接机器人；后训练得到的 Hy4-Hypa 在两项仿真基准上的平均成功率从 34.0% 升到 64.7%</p>
+<nav class="toc" aria-label="本期目录"><div class="toc-head">本期 4 条</div><ol><li><a href="#agentish-开源在-iphone-上用-mlx-跑开放权重模型并在应用内的-alpine-linux-环境里装包写代码和执行命令不需要服务器">AgentiSH 开源：在 iPhone 上用 MLX 跑开放权重模型，并在应用内的 Alpine Linux 环境里装包、写代码和执行命令，不需要服务器</a><span class="toc-rel hi" title="相关度 5/5">5</span></li><li><a href="#openai-让-codex-cloud-在-iphone-上构建并预览-iphone-和-ipad-应用对话旁出现可交互预览但预览不会安装到手机签名和安装仍需要-mac-上的-xcode">OpenAI 让 Codex Cloud 在 iPhone 上构建并预览 iPhone 和 iPad 应用：对话旁出现可交互预览，但预览不会安装到手机，签名和安装仍需要 Mac 上的 Xcode</a><span class="toc-rel" title="相关度 4/5">4</span></li><li><a href="#原力灵机-dexmal-正式发布并开源-5b-机器人基础模型-dm1-flash把推理和灵巧操作放进同一个策略官方称在-178-项真机任务上的零样本成功率为-6292">原力灵机 Dexmal 正式发布并开源 5B 机器人基础模型 DM1-Flash：把推理和灵巧操作放进同一个策略，官方称在 178 项真机任务上的零样本成功率为 62.92%</a><span class="toc-rel" title="相关度 3/5">3</span></li><li><a href="#腾讯混元发布物理世界智能体-hypa不改-codexclaude-code-这类编程智能体框架只用-5-个工具连接机器人后训练得到的-hy4-hypa-在两项仿真基准上的平均成功率从-340-升到-647">腾讯混元发布物理世界智能体 Hypa：不改 Codex、Claude Code 这类编程智能体框架，只用 5 个工具连接机器人；后训练得到的 Hy4-Hypa 在两项仿真基准上的平均成功率从 34.0% 升到 64.7%</a><span class="toc-rel" title="相关度 3/5">3</span></li></ol></nav>
+<section class="item" id="agentish-开源在-iphone-上用-mlx-跑开放权重模型并在应用内的-alpine-linux-环境里装包写代码和执行命令不需要服务器">
+<h3 class="it-title"><span class="it-no">1</span><span>AgentiSH 开源：在 iPhone 上用 MLX 跑开放权重模型，并在应用内的 Alpine Linux 环境里装包、写代码和执行命令，不需要服务器</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 5/5" aria-label="相关度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="it-chip">端侧 Agent</span><span class="it-chip">iOS</span><span class="it-chip">MLX</span><span class="it-chip">本地 Linux</span></div>
+<p class="it-src">来源：alex0com/AgentiSH，Alex Birkovsky 主导的开源 iPhone 智能体项目；Hacker News Show HN。发帖日期：2026-12-28。</p>
+<p>12 月 28 日，AgentiSH 以 Show HN 形式公开，仓库首批提交在新加坡时间 12 月 28 日清晨。它把三件事放进同一个 iPhone / iPad 应用：用 MLX 在本机运行 Qwen3.5、Gemma 4、LFM2.5 等开放权重模型；内置 iSH，提供模拟的 Alpine Linux；再配一套面向小模型的工具。作者称，在 iPhone 17 Pro Max 上 Qwen3.5 4B 约为每秒 24 个 token，这是作者自测。智能体可以读写项目文件、用 apk 安装软件、运行命令，并通过手机网络读取网页。也可以改用自己的服务器或兼容 OpenAI、Anthropic 接口的云端模型。针对小模型常见错误，工具会把 apt、brew 等命令改写成 Alpine 的做法，并容忍编辑时的行号和缩进偏差。每个项目可设为每次询问、允许改文件或全部允许；读取始终允许。长任务会复用 KV cache，上下文满了先缩短旧的工具输出，再做摘要。限制也写得很清楚：早期版本，需要 iOS / iPadOS 27；iSH 模拟 32 位 x86 且没有 JIT，跑程序比电脑慢；Linux 只在应用打开时运行。因为包含 iSH，项目采用 GPL-3.0。README 写明源码由 Claude 编写，Alex Birkovsky 负责指导。</p>
+<blockquote class="it-insight">
+<p><strong>对端侧 Agent / App 的启发</strong>
+这是一个可以直接对照的 iOS 端侧智能体样板：本机模型负责决策，真正的执行环境是应用内的 Linux，而不是去点系统里的其他 App。值得借鉴的是给小模型准备专用工具和纠错，而不是让它自己拼 shell；命令执行前按项目设置权限；多步任务复用 KV cache。落地前要确认 iOS 27 门槛、GPL-3.0 对闭源 App 的约束，以及模拟 Linux 的速度是否够用。</p></blockquote>
+<p class="it-links">原帖：<a href="https://github.com/alex0com/AgentiSH">GitHub：alex0com/AgentiSH</a> · <a href="https://news.ycombinator.com/item?id=51081559">Show HN</a></p>
+</section>
+<section class="item" id="openai-让-codex-cloud-在-iphone-上构建并预览-iphone-和-ipad-应用对话旁出现可交互预览但预览不会安装到手机签名和安装仍需要-mac-上的-xcode">
+<h3 class="it-title"><span class="it-no">2</span><span>OpenAI 让 Codex Cloud 在 iPhone 上构建并预览 iPhone 和 iPad 应用：对话旁出现可交互预览，但预览不会安装到手机，签名和安装仍需要 Mac 上的 Xcode</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 4/5" aria-label="相关度 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="it-chip">iOS 开发</span><span class="it-chip">Codex</span><span class="it-chip">移动端智能体</span><span class="it-chip">云端编程</span></div>
+<p class="it-src">来源：@OpenAIDevs（OpenAI 开发者官方账号）；9to5Mac。发帖日期：2026-12-29。</p>
+<p>@OpenAIDevs 在 12 月 28 日 18:38 UTC（新加坡时间 12 月 29 日 02:38）宣布，可以在 iPhone 上构建并预览 iPhone 应用。用户在桌面或手机上的 Codex Cloud 里描述想做的 iOS 应用，旁边会出现实时预览，可以边试边改，官方称不需要先配置 Xcode。演示里，用户要求给滑雪游戏加上后空翻，Codex 修改代码并加上 Flip 按钮，用户再在预览里操作。9to5Mac 根据 OpenAI 支持文档补充：预览跑在浏览器里，只支持 Apple SwiftUI 的一部分；在聊天里打开这个私有链接，不会把应用安装到 iPhone。要构建、签名并安装原生应用，仍然需要一台运行 Xcode 的 Mac。该功能面向有 Codex Cloud 权限的 ChatGPT Plus、Pro 和 Business 用户。Greg Brockman 随后发帖说，自己写了近 20 年代码，但此前没有真正做过 iOS 应用，这次是在手机上完成的第一个。</p>
+<blockquote class="it-insight">
+<p><strong>对端侧 Agent / App 的启发</strong>
+这降低的是“从手机发起 iOS 原型”的门槛，不是把编译和签名搬到手机上。做移动端编程智能体时，可以把可交互预览放在对话旁边，让用户直接试用再提修改；同时要在产品里说清楚预览、安装和上架是三步，避免用户以为手机上已经得到可安装的原生包。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/OpenAIDevs/status/2137619257206976604">原帖</a> · <a href="https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/">转述：9to5Mac</a></p>
+</section>
+<section class="item" id="原力灵机-dexmal-正式发布并开源-5b-机器人基础模型-dm1-flash把推理和灵巧操作放进同一个策略官方称在-178-项真机任务上的零样本成功率为-6292">
+<h3 class="it-title"><span class="it-no">3</span><span>原力灵机 Dexmal 正式发布并开源 5B 机器人基础模型 DM1-Flash：把推理和灵巧操作放进同一个策略，官方称在 178 项真机任务上的零样本成功率为 62.92%</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 3/5" aria-label="相关度 3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="it-chip">具身智能</span><span class="it-chip">机器人</span><span class="it-chip">开放权重</span><span class="it-chip">物理智能体</span></div>
+<p class="it-src">来源：@Dexmal_AI（原力灵机 Dexmal 官方账号）；OpenDM 仓库。发帖日期：2026-12-28。</p>
+<p>OpenDM 仓库把 2026-12-28 标为 DM1-Flash 正式发布日，@Dexmal_AI 当天 10:41 UTC（新加坡时间 18:41）发帖介绍。Hugging Face 上的 Dexmal/DM1-Flash 仓库创建于 12 月 25 日，代码仓库的发布提交在 12 月 27 日，正式对外介绍落在本期窗口内。DM1-Flash 是 5B 参数的机器人基础模型，用带推理过程的机器人示范，同时学习“做什么”和“怎么动”。它可以读场景中的文字、处理多步任务，并根据视觉反馈纠正动作。同一模型支持显式推理的 Thinking 模式，以及直接出动作的低延迟 Non-Thinking 模式。官方称预训练使用了超过 100 万小时机器人数据和多模态语料，在 178 项真机任务上的零样本成功率为 62.92%，上一代 DM0.5 为 24.16%；按成功完成的任务计，每小时完成量是 GPT-6.3 Astra 的 11 倍。同一模型可跨 8 种机器人形态。仓库中的 RoboChallenge Zero 表显示，DM1-Flash 零样本成功率 35.00%，低于 GPT-6.3 Astra 的 70.00%，但平均耗时 166 秒，短于后者的 754 秒。权重和推理代码以 Apache-2.0 放出。官方推理栈 Dexinf 面向 Linux x86-64 和 NVIDIA GPU，示例验证过 RTX 4090，并不是手机端部署。vLLM-Omni 同日提供了原生支持。以上成功率均为官方自报。</p>
+<blockquote class="it-insight">
+<p><strong>对物理智能体的启发</strong>
+对机器人任务，成功率和完成速度要分开看：更大的通用模型可能更准，但专用的小模型可能在单位时间里做成更多事。若以后把类似策略接到手机或边缘设备，先看它依赖的推理栈是不是 NVIDIA GPU，不要把 5B 的参数量直接理解成可以在手机上跑。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/Dexmal_AI/status/2137499273877127423">原帖</a> · <a href="https://github.com/dexmal/opendm">GitHub：dexmal/opendm</a> · <a href="https://huggingface.co/Dexmal/DM1-Flash">Hugging Face：Dexmal/DM1-Flash</a></p>
+</section>
+<section class="item" id="腾讯混元发布物理世界智能体-hypa不改-codexclaude-code-这类编程智能体框架只用-5-个工具连接机器人后训练得到的-hy4-hypa-在两项仿真基准上的平均成功率从-340-升到-647">
+<h3 class="it-title"><span class="it-no">4</span><span>腾讯混元发布物理世界智能体 Hypa：不改 Codex、Claude Code 这类编程智能体框架，只用 5 个工具连接机器人；后训练得到的 Hy4-Hypa 在两项仿真基准上的平均成功率从 34.0% 升到 64.7%</span></h3>
+<div class="it-meta"><span class="it-rel" title="相关度 3/5" aria-label="相关度 3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="it-chip">物理智能体</span><span class="it-chip">Agent Harness</span><span class="it-chip">机器人</span><span class="it-chip">腾讯混元</span></div>
+<p class="it-src">来源：@TencentHunyuan（腾讯混元官方账号）；混元研究博客。发帖日期：2026-12-28。</p>
+<p>腾讯混元在 12 月 28 日公布 Hypa（Hunyuan Physical Agent）。他们的判断是，在物理世界行动可以建立在通用数字智能体之上，不必另起一套智能。做法是保持 Claude Code、Codex 等编程智能体框架不变，只通过工具暴露机器人的观察、状态和动作。五个接口是：/spec 返回机器人结构和相机参数等固定信息，/status 返回当前姿态和剩余预算，/observe 返回多视角图像、深度和标定，/act 批量执行末端位姿、增量移动或关节角指令，/finish 由智能体判断成功、失败或放弃。仿真器不会提供物体真实位姿或任务是否完成，模型必须根据画面自己判断。工具可以用标准调用，也可以写代码把多次调用串在一轮里。训练环境方面，AutoRoboTask 让编程智能体搭建仿真场景、设计任务并写评分代码。官方称用 30 万条通用智能体轨迹和 10 万条机器人轨迹，从 Hy4 Base 后训练出 Hy4-Hypa。在 RoboDojo 与 RoboTwin 2.0 的保留任务和场景上，平均成功率从 34.0% 升到 64.7%，单任务平均成本从 1.28 美元降到 0.52 美元。训练数据来自固定双臂桌面任务；在未见过的 RoboCasa365 移动单臂厨房仿真中，整体成功率从 23% 升到 46%。消融显示，只去掉深度图时成功率降幅不超过 25%，同时去掉深度和相机标定则下降 48.1% 到 86.8%。官方表示希望向社区开源这套框架，下一步才做真机验证。这些数字是仿真结果和官方自报。</p>
+<blockquote class="it-insight">
+<p><strong>对物理智能体的启发</strong>
+可借鉴的是接口设计：保留原来的智能体框架，把设备能力收成少数结构化工具，并且不把“任务已完成”这种标准答案直接交给模型。对手机端智能体，类似做法是把系统能力做成少量稳定工具，让模型根据可见状态判断是否完成。Hypa 目前主要是仿真，且开源仍是计划，不宜当成已经能在真机或手机上复现的方案。</p></blockquote>
+<p class="it-links">原帖：<a href="https://x.com/TencentHunyuan/status/2137539261385826754">原帖</a> · <a href="https://hy.tencent.com/research/hypa">研究博客：Hypa</a> · <a href="https://www.ithome.com/1/048/787.htm">转述：IT之家</a></p>
+</section>
+</article>
+<nav class="post-nav" aria-label="同栏目文章"><a class="prev" href="/post/lumi-2026-12-28/"><small>← 上一篇</small>Luna 全双工语音日报（2026-12-28）</a><span class="next none"><small>下一篇 →</small>没有了</span></nav>
+<section class="comments" id="comments" data-repo="fuCking-Life/fuCking-Life.github.io" data-issue-term="pathname"><h2>评论</h2></section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Ermao · <a href="/index.xml">RSS</a></span><span>交易资讯仅为信息整理，不构成投资建议</span></div></footer>
+<script src="/js/site.js?v=a956bdad14" defer></script>
+</body>
+</html>
