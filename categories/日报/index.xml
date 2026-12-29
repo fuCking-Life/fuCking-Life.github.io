@@ -5,8 +5,15 @@
     <link>https://fuCking-Life.github.io/categories/日报/</link>
     <description>日报 栏目的文章</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 28 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://fuCking-Life.github.io/categories/日报/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>每日 AI 与移动端智能体简报（2026-12-29）</title>
+      <link>https://fuCking-Life.github.io/post/agent-app-2026-12-29/</link>
+      <pubDate>Tue, 29 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://fuCking-Life.github.io/post/agent-app-2026-12-29/</guid>
+      <description>&lt;p&gt;AgentiSH 开源：在 iPhone 上用 MLX 跑开放权重模型，并在应用内的 Alpine Linux 环境里装包、写代码和执行命令，不需要服务器&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Luna 全双工语音日报（2026-12-28）</title>
       <link>https://fuCking-Life.github.io/post/lumi-2026-12-28/</link>
