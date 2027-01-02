@@ -1,5 +1,415 @@
 [
   {
+    "id": "lumi-2027-01-02-maai-v036",
+    "date": "2027-01-02",
+    "seq": 1,
+    "source_brief": "lumi",
+    "title": "MaAI v0.3.6 给话轮输出加上 p_eot 和 p_int；MaAI-SDS 用它接手时，面接录音上接到的换手从 71% 升到 78%，误接仍是 22%。v0.3.5 另加了日语 v3 点头模型",
+    "summary": "MaAI v0.3.6 给话轮输出加上 p_eot 和 p_int；MaAI-SDS 用它接手时，面接录音上接到的换手从 71% 升到 78%，误接仍是 22%。v0.3.5 另加了日语 v3 点头模型",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "p_eot 是在停顿内部判断“说完了没有”，适合拿来对照 Luna 现在靠静音时长收尾的做法。可以在车内导航录音上并排记录：句中想词的停顿会不会把 p_eot 抬过 0.75，以及接到换手的比例。点头模型目前只有日语，而且是给虚拟形象做倾听动作，不要直接当成中文附和信号。small 是否能在手机 CPU 上实时跑，这次说明没有给新的耗时。"
+    },
+    "relevance": 5,
+    "domains": [
+      "打断与轮次",
+      "语音 Agent",
+      "开源"
+    ],
+    "types": [
+      "开源",
+      "模型发布"
+    ],
+    "tags": [
+      "话轮控制",
+      "开源发布"
+    ],
+    "source": {
+      "name": "MaAI-Kyoto/MaAI",
+      "handle": "",
+      "identity": "MaAI-Kyoto/MaAI  GitHub 仓库，京都大学井上昂治的实时话轮与附和预测工具；配套对话系统在 MaAI-Kyoto/MaAI-SDS。窗口内没有看到 @inokoj 发布这些版本的原帖。我读了 v0.3.5、v0.3.6 的提交说明、点头模型说明，以及 MaAI-SDS 接入 p_eot 的提交说明。没有运行模型。"
+    },
+    "links": [
+      {
+        "label": "v0.3.6 提交",
+        "url": "https://github.com/MaAI-Kyoto/MaAI/commit/f8674462a898624038ecf5975a394b476b07005c"
+      },
+      {
+        "label": "v0.3.5 提交",
+        "url": "https://github.com/MaAI-Kyoto/MaAI/commit/f7c1df8a7d08fbf47d0eefdfe6562a4e5f85e52a"
+      },
+      {
+        "label": "MaAI-SDS 接入说明",
+        "url": "https://github.com/MaAI-Kyoto/MaAI-SDS"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/MaAI-Kyoto/MaAI"
+      }
+    ],
+    "archive_url": "/post/lumi-2027-01-02/",
+    "posted_at": "2026-12-30"
+  },
+  {
+    "id": "lumi-2027-01-02-smallest-ai-controller",
+    "date": "2027-01-02",
+    "seq": 2,
+    "source_brief": "lumi",
+    "title": "Smallest AI 发布 Controller：把语音活动、附和和话轮结束放进同一个模型；在 LiveKit 的端点基准上，5% 误切断预算下平均延迟 736 ms",
+    "summary": "Smallest AI 发布 Controller：把语音活动、附和和话轮结束放进同一个模型；在 LiveKit 的端点基准上，5% 误切断预算下平均延迟 736 ms",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "把附和和话轮结束放在同一个判断里，对应车上“嗯”“对”被当成说完的问题。先核对 LiveKit eot-bench 上 Controller 的条目和它是否开放权重；如果只能走对方的云端 agent，就只把它的 736 ms 和 5% 误切断当作对照数字，不要改 Luna 的端侧链路。"
+    },
+    "relevance": 4,
+    "domains": [
+      "打断与轮次",
+      "语音 Agent"
+    ],
+    "types": [
+      "模型发布"
+    ],
+    "tags": [
+      "话轮控制"
+    ],
+    "source": {
+      "name": "smallest.ai",
+      "handle": "@smallest_AI",
+      "identity": "@smallest_AI  smallest.ai，做实时语音的公司。我读了发布原帖的文字。原帖附有图片，我没有看图。没有找到并打开单独的模型卡、论文或可下载权重，所以不知道参数量、是否开源，以及能否在端上运行。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/smallest_AI/status/2137766668944421259"
+      }
+    ],
+    "archive_url": "/post/lumi-2027-01-02/",
+    "posted_at": "2026-12-29"
+  },
+  {
+    "id": "lumi-2027-01-02-fd-toolbench",
+    "date": "2027-01-02",
+    "seq": 3,
+    "source_brief": "lumi",
+    "title": "FD-ToolBench：1,420 个实时对话场景，分开检查全双工语音 agent 在调用工具和异步送回结果时的对错与时机",
+    "summary": "FD-ToolBench：1,420 个实时对话场景，分开检查全双工语音 agent 在调用工具和异步送回结果时的对错与时机",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "Luna 用函数工具办事，用户可能在工具还没返回时插话、改口或取消。可以把这七类决定对照成车内用例：导航请求发出后用户改目的地、结果晚到时用户已经在说下一句。先打开仓库看场景是否包含中文和能否离线回放，再决定要不要纳入回归测试。"
+    },
+    "relevance": 4,
+    "domains": [
+      "全双工",
+      "语音 Agent",
+      "工具与 MCP",
+      "评测与榜单",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "话轮控制",
+      "语音 agent 工程",
+      "论文"
+    ],
+    "source": {
+      "name": "FD-ToolBench（arXiv:2612.50110）",
+      "handle": "",
+      "identity": "arXiv 论文《FD-ToolBench: Benchmarking Full-Duplex Voice Agents Across Live Tool Calling and Asynchronous Result Delivery》。我读了摘要。摘要给出代码地址 https://github.com/RoyZYWei/FD-ToolBench，我没有打开仓库，也没有读全文。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.50110"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/RoyZYWei/FD-ToolBench"
+      }
+    ],
+    "archive_url": "/post/lumi-2027-01-02/",
+    "posted_at": "2026-12-31"
+  },
+  {
+    "id": "lumi-2027-01-02-minicpm-o-55",
+    "date": "2027-01-02",
+    "seq": 4,
+    "source_brief": "lumi",
+    "title": "MiniCPM-o 5.5 在 12-29 开放权重：35B-A3B 全双工模型，官方写可在 M4 iPad 上本地实时运行，内存从 42.4 GiB 降到 7.58 GiB",
+    "summary": "MiniCPM-o 5.5 在 12-29 开放权重：35B-A3B 全双工模型，官方写可在 M4 iPad 上本地实时运行，内存从 42.4 GiB 降到 7.58 GiB",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "7.58 GiB 和 iPad 实时，说明它仍不是手机导航助手能常驻的模型，但“前台继续听和说、后台跑工具、用户中途改口”这个分工值得对照 Luna 的级联。若要本地试，先在 Mac 上按官方部署说明跑，记录打断后多久停下，以及工具执行中改口会不会重复调用。不要把 0.88 秒的 P95 决策延迟当成端到端开口延迟。"
+    },
+    "relevance": 4,
+    "domains": [
+      "全双工",
+      "打断与轮次",
+      "多模态",
+      "端侧",
+      "开源"
+    ],
+    "types": [
+      "模型发布",
+      "开源"
+    ],
+    "tags": [
+      "前沿语音模型",
+      "开源发布"
+    ],
+    "source": {
+      "name": "OpenBMB",
+      "handle": "@OpenBMB",
+      "identity": "@OpenBMB  OpenBMB 官方账号。12-29 日报写过它的权重仍是即将发布。我读了“现已开源”的原帖、OpenBMB/MiniCPM-o 的 README，以及 CPM-o Desktop 的发布帖。没有下载权重，也没有在设备上运行。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/OpenBMB/status/2137930266375340216"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/OpenBMB/MiniCPM-o"
+      },
+      {
+        "label": "模型",
+        "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+      },
+      {
+        "label": "CPM-o Desktop",
+        "url": "https://x.com/OpenBMB/status/2138104001665310735"
+      }
+    ],
+    "archive_url": "/post/lumi-2027-01-02/",
+    "posted_at": "2026-12-29"
+  },
+  {
+    "id": "lumi-2027-01-02-qwen-audio-4-live",
+    "date": "2027-01-02",
+    "seq": 5,
+    "source_brief": "lumi",
+    "title": "Qwen-Audio-4-Live 作为托管全双工服务发布：用上下文、语调和停顿区分犹豫、附和、补充和有意打断，前台说话、后台做任务",
+    "summary": "Qwen-Audio-4-Live 作为托管全双工服务发布：用上下文、语调和停顿区分犹豫、附和、补充和有意打断，前台说话、后台做任务",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "可以借鉴的是语义上的话轮判断：犹豫、附和、补充和有意打断要分开，而不是一律按有没有声音处理。它是云端 API，Luna 只应把它当作云端兜底的对照，不要替换端侧话轮模型。若以后试用，优先看车内噪声下附和是否被当成打断，以及工具执行中取消是否生效。"
+    },
+    "relevance": 3,
+    "domains": [
+      "全双工",
+      "打断与轮次",
+      "语音 Agent",
+      "端到端语音",
+      "Agent 架构"
+    ],
+    "types": [
+      "模型发布",
+      "产品发布"
+    ],
+    "tags": [
+      "话轮控制",
+      "前沿语音模型"
+    ],
+    "source": {
+      "name": "Qwen",
+      "handle": "@Alibaba_Qwen",
+      "identity": "@Alibaba_Qwen  Qwen / 通义官方账号。同日 @TONGYI_SpeechAI 发了同一系列的介绍。我读了官方原帖和 QwenCloud 上 Qwen-Audio-4-Live 的模型页。页面提供的是 API，我没有看到可下载权重，也没有调用接口。"
+    },
+    "links": [
+      {
+        "label": "原帖",
+        "url": "https://x.com/Alibaba_Qwen/status/2138470285439598687"
+      },
+      {
+        "label": "模型页",
+        "url": "https://www.qwencloud.com/models/qwen-audio-4-live"
+      }
+    ],
+    "archive_url": "/post/lumi-2027-01-02/",
+    "posted_at": "2026-12-31"
+  },
+  {
+    "id": "lumi-2027-01-02-speech-cpp-v0210",
+    "date": "2027-01-02",
+    "seq": 6,
+    "source_brief": "lumi",
+    "title": "speech.cpp v0.21.0 接入 chibi-asr-v2：25M 参数的日语识别，Q8_0 文件 28.8 MB，可按 320 ms 一块边听边识别",
+    "summary": "speech.cpp v0.21.0 接入 chibi-asr-v2：25M 参数的日语识别，Q8_0 文件 28.8 MB，可按 320 ms 一块边听边识别",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "体积适合作为端侧流式识别的日语对照，但 Luna 首先要中文，这个模型不能直接替换现有识别。值得记下的是静音上的幻觉：没有 VAD 时，它会在静音里写出短词。若做对照，先确认许可证，再用带静音的录音看会不会冒出不存在的字。"
+    },
+    "relevance": 3,
+    "domains": [
+      "端侧",
+      "语音识别 ASR",
+      "开源"
+    ],
+    "types": [
+      "开源"
+    ],
+    "tags": [
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "nyosegawa/speech.cpp",
+      "handle": "",
+      "identity": "nyosegawa/speech.cpp  GitHub 仓库，本地 C++ 语音工具。窗口内没有看到关注账号发布这个版本的原帖。我读了 v0.21.0 发布说明和 chibi-asr-v2 的模型说明。"
+    },
+    "links": [
+      {
+        "label": "发布说明",
+        "url": "https://github.com/nyosegawa/speech.cpp/releases/tag/v0.21.0"
+      },
+      {
+        "label": "模型说明",
+        "url": "https://github.com/nyosegawa/speech.cpp/blob/main/docs/models/chibi-asr-v2.md"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/nyosegawa/speech.cpp"
+      }
+    ],
+    "archive_url": "/post/lumi-2027-01-02/",
+    "posted_at": "2027-01-01"
+  },
+  {
+    "id": "lumi-2027-01-02-audiocpp-v0910",
+    "date": "2027-01-02",
+    "seq": 7,
+    "source_brief": "lumi",
+    "title": "audio.cpp v0.9.10-preview 接入 TinyASR、NeuTTS Mini 1 等本地模型；随后作者称把内置 Silero VAD 放到单条 CPU 线程后，RTX 5090 上端到端识别实时率最多下降 33%",
+    "summary": "audio.cpp v0.9.10-preview 接入 TinyASR、NeuTTS Mini 1 等本地模型；随后作者称把内置 Silero VAD 放到单条 CPU 线程后，RTX 5090 上端到端识别实时率最多下降 33%",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "VAD 这种很小、调用很勤的模型，不一定适合放到 GPU 或 Neural Engine 上和识别抢调度。可以在 iPhone 上分别测：VAD 留在 CPU，和 VAD 与流式识别放在同一加速路径，看端点和首字延迟。TinyASR 已在 12-29 日报作为较早条目写过，这次只是被接进 audio.cpp，许可证问题没有变化。"
+    },
+    "relevance": 3,
+    "domains": [
+      "端侧",
+      "语音识别 ASR",
+      "语音合成 TTS",
+      "开源"
+    ],
+    "types": [
+      "开源"
+    ],
+    "tags": [
+      "端上语音",
+      "开源发布"
+    ],
+    "source": {
+      "name": "audio.cpp",
+      "handle": "@0xShug0",
+      "identity": "@0xShug0  0xShugo，audio.cpp 作者。我读了 v0.9.10-preview 的发布帖和发布说明，以及他把 Silero VAD 改到 CPU 的原帖。这些是桌面和 GPU 数字。"
+    },
+    "links": [
+      {
+        "label": "发布帖",
+        "url": "https://x.com/0xShug0/status/2137915290109235591"
+      },
+      {
+        "label": "发布说明",
+        "url": "https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.10-preview"
+      },
+      {
+        "label": "VAD 调整原帖",
+        "url": "https://x.com/0xShug0/status/2138342347846865307"
+      }
+    ],
+    "archive_url": "/post/lumi-2027-01-02/",
+    "posted_at": "2026-12-29"
+  },
+  {
+    "id": "lumi-2027-01-02-sophon-realtime-v210",
+    "date": "2027-01-02",
+    "seq": 8,
+    "source_brief": "lumi",
+    "title": "Sophon-Realtime 的 v2.1.0 提交：句间停顿处先用短附和顶住，避免把第一句的高“说完”概率当成整轮结束；被用户盖住的工具结果会在没人说话时补说",
+    "summary": "Sophon-Realtime 的 v2.1.0 提交：句间停顿处先用短附和顶住，避免把第一句的高“说完”概率当成整轮结束；被用户盖住的工具结果会在没人说话时补说",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "句间停顿和真正说完，在“说完概率”上可能一样高。Luna 若在停顿处直接开口，就会盖住用户的下一句。可以试一种更轻的做法：停顿处先不播完整回复，只给很短的附和或继续等，确认没有接着说再播报。工具结果被插话盖住时，也应在安静下来后补说，而不是丢掉。"
+    },
+    "relevance": 3,
+    "domains": [
+      "全双工",
+      "打断与轮次",
+      "语音 Agent",
+      "工具与 MCP",
+      "开源"
+    ],
+    "types": [
+      "开源"
+    ],
+    "tags": [
+      "话轮控制",
+      "语音 agent 工程"
+    ],
+    "source": {
+      "name": "adventists-ai/sophon-realtime",
+      "handle": "",
+      "identity": "adventists-ai/sophon-realtime  GitHub 仓库，开源全双工语音模型。窗口内没有对应的关注账号原帖。我读了 12-29 至 12-31 的提交说明。没有看到单独的 v2.1.0 release 页面，也没有运行模型。"
+    },
+    "links": [
+      {
+        "label": "附和提交",
+        "url": "https://github.com/adventists-ai/sophon-realtime/commit/d7783006d82e6615e0f70127c2242ea7fac742cf"
+      },
+      {
+        "label": "工具结果提交",
+        "url": "https://github.com/adventists-ai/sophon-realtime/commit/0672532b27f66b616e189282740db71bba7272e1"
+      },
+      {
+        "label": "代码",
+        "url": "https://github.com/adventists-ai/sophon-realtime"
+      }
+    ],
+    "archive_url": "/post/lumi-2027-01-02/",
+    "posted_at": "2026-12-29"
+  },
+  {
+    "id": "lumi-2027-01-02-flaxspeaker",
+    "date": "2027-01-02",
+    "seq": 9,
+    "source_brief": "lumi",
+    "title": "较早条目：FlaxSpeaker 提供可导出 ONNX 的声纹框架；紧凑模型 Base-Diar 为 7.25M 参数，INT8 ONNX 为 8.20 MB",
+    "summary": "较早条目：FlaxSpeaker 提供可导出 ONNX 的声纹框架；紧凑模型 Base-Diar 为 7.25M 参数，INT8 ONNX 为 8.20 MB",
+    "insight": {
+      "heading": "对 Luna 的启发",
+      "body": "8.20 MB 的 INT8 声纹模型可以作为“是不是车主在说话”的体积参照。先找到导出文件和许可证，再用车内录音看乘客说话、广播和导航播报时的误接受，不要只看 VoxCeleb 的 EER。"
+    },
+    "relevance": 3,
+    "domains": [
+      "语音识别 ASR",
+      "端侧",
+      "开源",
+      "论文"
+    ],
+    "types": [
+      "论文"
+    ],
+    "tags": [
+      "唤醒与声纹",
+      "论文"
+    ],
+    "source": {
+      "name": "FlaxSpeaker（arXiv:2612.45261）",
+      "handle": "",
+      "identity": "arXiv 论文《FlaxSpeaker: An Open-Source Speaker Verification Framework in JAX and Flax》，作者 Quan Wang。提交时间是 2026-12-28，早于本窗口，但上一份日报没有收录，因此标为较早条目。我读了摘要，没有打开代码，也没有核对导出的模型。"
+    },
+    "links": [
+      {
+        "label": "论文",
+        "url": "https://arxiv.org/abs/2612.45261"
+      }
+    ],
+    "archive_url": "/post/lumi-2027-01-02/",
+    "posted_at": "2026-12-28"
+  },
+  {
     "id": "agent-app-2026-12-29-agentish",
     "date": "2026-12-29",
     "seq": 1,

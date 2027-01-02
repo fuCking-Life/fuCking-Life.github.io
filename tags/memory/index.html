@@ -25,7 +25,7 @@
 <header class="page-head"><div class="crumb">标签</div><h1><i class="dot" style="background:var(--c-other)"></i>#Memory</h1></header>
 <div class="listing"><article class="entry"><div class="meta">2026-11-29 周日 · learn-claude-code · Memory</div><h3><a href="/post/learn-agent-2026-11-29/">记忆双路径写入打架、无时间戳冲突、静默空召回与记忆投毒</a></h3><p>今天最大的收获是： 记忆系统的写入所有权必须单一，且内部子调用同样绝不能静默失败。 实测里，因为没在工具层禁止主模型直写 .memory/ ，主模型自己动手覆写记忆文件、与后台提取逻辑打架，甚至无沙盒用 bash 跑到全局配置文件里写规矩；而入口的 select_relevant_memories 写死 200 token 被推理模型思考吃光后，静默返回空数组，连关键词兜底都没触发。</p></article></div>
 </main>
-<footer class="site-footer"><div class="wrap"><span>© 2026 Ermao · <a href="/index.xml">RSS</a></span><span>交易资讯仅为信息整理，不构成投资建议</span></div></footer>
+<footer class="site-footer"><div class="wrap"><span>© 2027 Ermao · <a href="/index.xml">RSS</a></span><span>交易资讯仅为信息整理，不构成投资建议</span></div></footer>
 <script src="/js/site.js?v=a956bdad14" defer></script>
 </body>
 </html>
